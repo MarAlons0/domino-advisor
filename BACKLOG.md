@@ -34,6 +34,7 @@ _Nothing open — next items come from Medium._
 - [ ] **Bonus scoring / regional variants (8)** — support regional scoring rules. `[feature]`
 - [ ] **Glossary tooltips (9)** — inline definitions for domino terms. `[chore]`
 - [ ] **AI personalities (UX-C)** — distinct play styles per AI opponent. `[feature]`
+- [ ] **Chat in Multiplayer Games** — let players at a multiplayer table send text messages to each other, beyond today's quick reactions. `[idea]` 🤖 2026-12-01
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
