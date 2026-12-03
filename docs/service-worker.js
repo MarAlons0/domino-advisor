@@ -1,10 +1,11 @@
 // Update CACHE_NAME whenever the app version bumps (keep in sync with index.html and translations.js)
-const CACHE_NAME = '7fichas-v1.22.4';
+const CACHE_NAME = '7fichas-v1.23.0';
 
 const CORE_ASSETS = [
     './',
     './css/styles.css',
     './js/main.js',
+    './js/usage.js',
     './img/genin-advising.png',
     './img/genin-celebrating.png',
     './img/genin-questioning.png',
@@ -66,7 +67,8 @@ async function fetchWithRetry(request, init) {
 self.addEventListener('fetch', event => {
     const { request } = event;
 
-    // Skip non-GET and cross-origin requests
+    // Skip non-GET and cross-origin requests (the usage counter's beacon is both:
+    // a POST to the Project Dashboard, js/usage.js)
     if (request.method !== 'GET') return;
     if (!request.url.startsWith(self.location.origin)) return;
 

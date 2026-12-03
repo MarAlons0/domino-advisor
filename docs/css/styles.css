@@ -68,6 +68,14 @@ h1 .version {
     text-decoration: underline;
 }
 
+/* Small print at the bottom of the page: the visit counter (js/usage.js) */
+.site-note {
+    margin: 16px 0 6px;
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+}
+
 .header-buttons {
     position: absolute;
     right: 0;
@@ -4446,6 +4454,24 @@ body.in-hand .suggest-fab,
     padding-top: 10px;
     border-top: 1px solid #0f3460;
     text-align: center;
+}
+
+/* Settings: leave this device out of the visit counter (js/usage.js) */
+.usage-optout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 0 2px;
+    font-size: 12px;
+    color: #888;
+    cursor: pointer;
+    user-select: none;
+}
+
+.usage-optout input[type="checkbox"] {
+    accent-color: #00d4ff;
+    cursor: pointer;
 }
 
 /* Admin inbox */

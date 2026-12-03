@@ -3,6 +3,22 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.23.0] – 2026-12-03
+
+### Added
+- **A visit counter for the Project Dashboard.** Each page load sends one hit to the dashboard's shared usage counter (`project-dashboard`'s `USAGE.md`, protocol v1), so its weekly Usage section can show who other than Mario plays: people, visits, when, devices and browsers, and where visits came from. The hit carries the app (`domino-coach`), the page's path, a random id kept in the browser, the name from a personal link if there is one, and the referring site's host. No cookies; the counter keeps no IP address or User-Agent string. It only accepts hits from `https://maralons0.github.io`, so local and test copies are never counted.
+  - **Personal links:** `…/domino-advisor/?f=ana` names that browser's visits "ana" from then on.
+  - **Mario's own browsers:** open the app once with `?me=1` and that browser never sends again.
+  - Both are kept in the browser and taken out of the address bar, so a copied link doesn't pass the name on. Anything else in the address stays, such as a `#sync=` share link.
+  - A small line at the bottom of the page says so, in English and Spanish: "This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept." The random ID isn't a cookie, but it does the job of one, so the line names it.
+  - **Settings → "Don't count my visits on this device"**, at the bottom under the suggestions inbox: the same as `?me=1`, for a browser where nothing can be typed in the address bar. An iPhone or iPad Home Screen app keeps its own storage, apart from Safari, and always opens at the plain address, so `?me=1` in Safari never reaches it. Unticking counts the device again. It takes effect from the next time the app opens, and anyone can use it. Help → *Settings, Language & Stats* explains it.
+- Under the hood:
+  - The client is `docs/js/usage.js`, a classic script loaded before `main.js`. The service worker pre-caches it, so a launch from the Home Screen or offline from the saved app counts like any other visit. The worker already left cross-origin and non-GET requests alone, so the beacon (a POST to the dashboard) is never intercepted or cached.
+  - The app's own reloads aren't counted as a new visit: when a new version takes over or the app failed to start, `index.html` marks the reload and the client skips it once. A reload by hand counts.
+  - The app has no routes (`location.pathname` never changes), so it's one hit per page load.
+  - No `Referrer-Policy` or Content-Security-Policy on the page or from GitHub Pages; either could make every hit arrive as `Origin: null` and be refused.
+  - Tests: `server/test/usage.test.mjs` runs the client in a stand-in page (the fields, `?f=` and `?me=1`, the address bar, the skipped reloads, the Settings switch) and checks the page and service-worker wiring. Checked in the browser too, at phone size in both languages.
+
 ## [1.22.4] – 2026-11-27
 
 ### Fixed

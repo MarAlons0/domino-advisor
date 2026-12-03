@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-11-27 (round ? buttons on phones, v1.22.4)_
+_Last updated: 2026-12-03 (visit counter for the dashboard, v1.23.0)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -17,8 +17,9 @@ _Nothing open — next items come from Medium._
 - [ ] **Pass indicators on UI (5)** — keep showing, next to each player, which numbers they have passed on. Today a "Pass" badge flashes for 4 seconds and after that the pass is only in the log. `[feature]`
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
 - [ ] **Re-run the max-cerrado harness numbers** — before v1.5.1 the harness dropped every match-ending hand, so the empirical maxima in [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) and the white paper (≈92 rigged / ≈78 natural) were sampled without the hands most likely to carry big hauls. Re-run `--max-cerrado` (with `--max-disparity-deals`, `--cooperative-losers`, `--random-losers --force-cerrar`) and update both docs if the maxima move. The exhaustive 103-pip ceiling (`tools/cerrado-search.js`) is unaffected. `[chore]`
-- [ ] **Weekly Usage Statistics** — weekly count of people other than me who use the site; ideally who, how and when as well. `[feature]` 🤖 2026-12-03
+- [ ] 🚧 **Weekly Usage Statistics** — weekly count of people other than me who use the site; ideally who, how and when as well. `[feature]` 🤖 2026-12-03
   - Static site on GitHub Pages, so there are no server logs; counting needs a client-side beacon or analytics service.
+  - App side shipped in v1.23.0: `docs/js/usage.js` sends one hit per page load to the Project Dashboard's shared counter (`USAGE.md`, protocol v1); personal links `?f=<name>`, `?me=1` for my own browsers, and Settings → "Don't count my visits on this device" for the iPhone Home Screen app. Done once the dashboard's counter is deployed and its Usage section shows these visits.
 
 ## 🟢 Low / Nice to have
 - [ ] **Cross-device record extras (P3)** — a QR code for the sync link, a "new code" option, deleting records nobody has synced for 2 years, and keeping several open tabs in step (`storage` event). See [docs/CROSS_DEVICE_STATS.md](docs/CROSS_DEVICE_STATS.md). `[feature]`

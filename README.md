@@ -30,6 +30,7 @@ docs/
 
 docs/js/
 ├── main.js                 # Application entry point, UI controller
+├── usage.js                # Visit counter for the Project Dashboard (classic script, see "Visit counter")
 ├── ai/
 │   ├── SmartAI.js          # Strategic AI decision engine
 │   ├── MonteCarloEvaluator.js # Probability-weighted look-ahead simulation (Experienced)
@@ -567,7 +568,23 @@ Two further references that informed the integration design:
 - **Suggestions & Bug Reports**: A 💬 button (hidden while a hand is being played) sends an idea or a bug report to the organizers, with the app version, screen, AI levels and language. Each one is saved on the `domino-rooms` Cloudflare Worker and emailed; organizers read them under Settings → *Suggestions inbox* (admin PIN) and mark them done. The Worker's secrets are listed in `server/wrangler.toml`.
 - **PWA / Installable**: Add to home screen on iPhone (Safari) or Android (Chrome) — runs full-screen with no browser chrome and works offline after first load
 - **Bilingual**: Full English/Spanish support
+- **Visit counter**: Each page load sends one hit to the Project Dashboard's usage counter, with a random ID kept in the browser: no cookies and no IP addresses kept. See [Visit counter](#visit-counter).
 - **Mobile-Optimized**: Portrait-mode layout stacks the header vertically so buttons never overlap the title
+
+---
+
+# Visit counter
+
+7 Fichas reports its visits to the Project Dashboard's shared usage counter, so the dashboard's **Usage** section can show each week who other than me played, how and when. The standard (protocol v1) is `USAGE.md` in the `project-dashboard` repo; the client here is [`docs/js/usage.js`](docs/js/usage.js), with the app id `domino-coach`.
+
+- **One hit per page load**, sent with `navigator.sendBeacon` to `https://project-dashboard-bonv.onrender.com/usage/hit`: the app, the page's path, a random id kept in the browser (`localStorage`), the name from a personal link (or nothing), and the referring site's host. No cookies; the counter keeps no IP address. Nothing on the page waits for it.
+- **Personal links:** give each person their own link, e.g. `https://maralons0.github.io/domino-advisor/?f=ana`. That browser reports as "ana" from then on. Names are lowercased (`?f=Ana` → "ana").
+- **My own browsers:** open `https://maralons0.github.io/domino-advisor/?me=1` once in each browser on each device. That browser never sends again.
+  - Where you can't type in the address bar, tick **Settings → Don't count my visits on this device** instead (same effect; untick to be counted again). On iPhone and iPad, an app added to the Home Screen keeps its own storage, apart from Safari, and always opens at the plain address, so `?me=1` in Safari doesn't cover it: use the switch there.
+- Both `?f=` and `?me=1` are taken out of the address bar right away (anything else stays, such as a `#sync=` link), so a copied link doesn't carry a name on to someone else.
+- **Not counted:** the page's own automatic reloads (a new version taking over, a start that failed), and any copy not served from `https://maralons0.github.io` (localhost, test servers), since the counter only accepts that origin.
+- Don't add a `Referrer-Policy` of `no-referrer` or `same-origin`, or a Content-Security-Policy without `connect-src https://project-dashboard-bonv.onrender.com`: every hit would be refused.
+- Tests: `cd server && node --test test/usage.test.mjs`.
 
 ---
 

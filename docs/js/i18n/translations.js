@@ -7,8 +7,9 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Partnership Dominoes vs. AI',
-        'app.version': 'v1.22.4',
+        'app.version': 'v1.23.0',
         'app.createdBy': 'Created by',
+        'app.usageNote': 'This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept.',
 
         // Players
         'player.you': 'You',
@@ -297,6 +298,7 @@ export const translations = {
         'help.settings.difficulty': '<strong>AI strength</strong> - In Settings (⚙), set each AI player — your partner and both opponents — to Beginner, Experienced or Master. With friends, the host sets the AI seats in the room.',
         'help.settings.language': '<strong>Language</strong> - Tap <em>EN / ES</em> at the top to switch between English and Spanish.',
         'help.settings.stats': '<strong>Stats &amp; badges</strong> - Tap the trophy for your lifetime results — matches, hands, cerrados, your agreement with Genín — and the badges you\'ve earned. Matches with friends count too. <em>Your signals</em> shows how much your leads, new numbers and cuadrars tell the table about your hand, compared with Master. <em>Reset stats</em> at the bottom starts the count over; badges stay. <em>Your devices</em> keeps one record across your phone, tablet and computer — see <a href="#help-devices">Play on more than one device</a>.',
+        'help.settings.visits': '<strong>Visit counter</strong> - The page counts visits for the organizers, with a random ID kept in your browser. No cookies, and no IP addresses are kept. To leave this device out, tick <em>Don\'t count my visits on this device</em> at the bottom of Settings. On iPhone and iPad, an app on the Home Screen counts apart from Safari, so tick it there too.',
         'help.devices.title': 'Play on more than one device',
         'help.devices.link': '<strong>Link them</strong> - On the device you play on most, open Stats (the trophy) and, under <em>Your devices</em>, tap <em>Link my devices</em>. Its stats start one shared record, and you get a sync code like <em>K7QM-4RTX-9HPB</em>. <em>Show code</em> shows it again later.',
         'help.devices.join': '<strong>Add another device</strong> - On it, open Stats → <em>Your devices</em> → <em>I have a code</em>, type the code, tap <em>Next</em>, then <em>Link</em>. Or tap <em>Share link</em> on the first device and open the link on the other one. The stats already on the device that joins are added to the record; it tells you how many matches before you confirm.',
@@ -371,6 +373,7 @@ export const translations = {
         'settings.title': 'Settings',
         'settings.difficulty.title': 'Player Difficulty',
         'settings.difficulty.description': 'Set the skill level for each AI player.',
+        'settings.usageOptOut': 'Don\'t count my visits on this device',
         'settings.difficulty.beginner': 'Beginner',
         'settings.difficulty.experienced': 'Experienced',
         'settings.difficulty.master': 'Master',
@@ -745,8 +748,9 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Dominó de Parejas vs. AI',
-        'app.version': 'v1.22.4',
+        'app.version': 'v1.23.0',
         'app.createdBy': 'Creado por',
+        'app.usageNote': 'Esta página cuenta las visitas con un identificador aleatorio guardado en tu navegador, sin cookies y sin guardar direcciones IP.',
 
         // Players
         'player.you': 'Tú',
@@ -1035,6 +1039,7 @@ export const translations = {
         'help.settings.difficulty': '<strong>Fuerza de la IA</strong> - En Configuración (⚙), pon a cada jugador de la IA — tu pareja y los dos rivales — en Principiante, Experimentado o Maestro. Con amigos, el anfitrión elige los asientos de la IA en la sala.',
         'help.settings.language': '<strong>Idioma</strong> - Toca <em>EN / ES</em> arriba para cambiar entre inglés y español.',
         'help.settings.stats': '<strong>Estadísticas e insignias</strong> - Toca el trofeo para ver tus resultados de siempre — partidas, manos, cerrados, tu coincidencia con Genín — y las insignias que has ganado. Las partidas con amigos también cuentan. <em>Tus señales</em> muestra cuánto dicen tus salidas, los números nuevos que sacas y tus cuadres sobre tu mano, comparado con Maestro. <em>Reiniciar estadísticas</em>, al final, empieza la cuenta de nuevo; las insignias se quedan. <em>Tus dispositivos</em> lleva un solo historial en tu teléfono, tableta y computadora — mira <a href="#help-devices">Jugar en más de un dispositivo</a>.',
+        'help.settings.visits': '<strong>Contador de visitas</strong> - La página cuenta las visitas para los organizadores, con un identificador aleatorio guardado en tu navegador. Sin cookies y sin guardar direcciones IP. Para dejar fuera este dispositivo, marca <em>No contar mis visitas en este dispositivo</em> al final de Configuración. En iPhone y iPad, la app de la pantalla de inicio cuenta aparte de Safari, así que márcalo también allí.',
         'help.devices.title': 'Jugar en más de un dispositivo',
         'help.devices.link': '<strong>Vincularlos</strong> - En el dispositivo donde más juegas, abre las estadísticas (el trofeo) y, en <em>Tus dispositivos</em>, toca <em>Vincular mis dispositivos</em>. Sus estadísticas empiezan un historial compartido y recibes un código de sincronización como <em>K7QM-4RTX-9HPB</em>. <em>Mostrar código</em> lo vuelve a mostrar más tarde.',
         'help.devices.join': '<strong>Sumar otro dispositivo</strong> - En él, abre las estadísticas → <em>Tus dispositivos</em> → <em>Tengo un código</em>, escribe el código, toca <em>Siguiente</em> y luego <em>Vincular</em>. O toca <em>Compartir enlace</em> en el primero y abre el enlace en el otro. Las estadísticas que ya tenga el dispositivo que se suma se agregan al historial; antes de confirmar te dice cuántas partidas son.',
@@ -1109,6 +1114,7 @@ export const translations = {
         'settings.title': 'Configuración',
         'settings.difficulty.title': 'Dificultad de Jugadores',
         'settings.difficulty.description': 'Elige el nivel de cada jugador de IA.',
+        'settings.usageOptOut': 'No contar mis visitas en este dispositivo',
         'settings.difficulty.beginner': 'Principiante',
         'settings.difficulty.experienced': 'Experimentado',
         'settings.difficulty.master': 'Maestro',
