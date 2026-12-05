@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-03 (Weekly Usage Statistics shipped: the dashboard counts the visits)_
+_Last updated: 2026-12-05 (Pass indicators on UI shipped: pass marks by each seat)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -14,7 +14,6 @@ _Nothing open — next items come from Medium._
 - [ ] **Team-contextual play inference (0b)** — infer partner/opponent hands from play to sharpen advice. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
 - [ ] **Design of experiments for scoring weights (0d)** — structured tuning of AI scoring weights. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
 - [ ] **Position analyzer (3)** — analyze a board position for the best plays. `[feature]`
-- [ ] **Pass indicators on UI (5)** — keep showing, next to each player, which numbers they have passed on. Today a "Pass" badge flashes for 4 seconds and after that the pass is only in the log. `[feature]`
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
 - [ ] **Re-run the max-cerrado harness numbers** — before v1.5.1 the harness dropped every match-ending hand, so the empirical maxima in [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) and the white paper (≈92 rigged / ≈78 natural) were sampled without the hands most likely to carry big hauls. Re-run `--max-cerrado` (with `--max-disparity-deals`, `--cooperative-losers`, `--random-losers --force-cerrar`) and update both docs if the maxima move. The exhaustive 103-pip ceiling (`tools/cerrado-search.js`) is unaffected. `[chore]`
 
@@ -38,6 +37,7 @@ _Nothing open — next items come from Medium._
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Pass indicators on UI (5)** — the numbers each player passed on stay by their seat as red chips until the hand ends (before, a "Pass" badge flashed for 4 s and the pass was only in the log) — v1.24.0
 - [x] **Weekly Usage Statistics** — one hit per page load to the Project Dashboard's shared counter, which shows each week's visits by people other than me (who, device, browser, day and hour); personal links `?f=<name>`, `?me=1` or Settings → "Don't count my visits on this device" for my own browsers — v1.23.0
 - [x] **Round ? buttons on phones** — the help buttons were tall ovals on narrow screens; round again, with a 44 px tap area — v1.22.4
 - [x] **Retry a file the server fails to send** — the service worker retries a 5xx or a failed request twice, and the page reloads once if the app still didn't start (a 503 right after the v1.22.2 deploy left it blank) — v1.22.3

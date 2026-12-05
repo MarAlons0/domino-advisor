@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7 Fichas v1.23.0</title>
+    <title>7 Fichas v1.24.0</title>
     <meta name="theme-color" content="#00d4ff">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/styles.css?v=53">
+    <link rel="stylesheet" href="css/styles.css?v=54">
 </head>
 <body>
     <header class="app-header">
         <div class="brand">
-            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.23.0</span></h1>
+            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.24.0</span></h1>
             <p class="subtitle" data-i18n="app.subtitle">Partnership Dominoes vs. AI</p>
         </div>
         <p class="attribution"><span data-i18n="app.createdBy">Created by</span> <a href="https://looking4nature.com" target="_blank" rel="noopener">Mario Alonso</a></p>
@@ -85,6 +85,7 @@
                         <div class="player-name player-color-2" id="player-2-name" data-i18n="player.partner">Partner</div>
                         <div class="diff-badge" id="diff-badge-2"></div>
                         <div class="tile-count horizontal" id="player-2-tiles"></div>
+                        <div class="pass-marks" id="pass-marks-2" role="img" hidden></div>
                     </div>
                 </div>
 
@@ -94,6 +95,7 @@
                         <div class="player-name player-color-3" id="player-3-name" data-i18n="player.opp2">Opp 2</div>
                         <div class="diff-badge" id="diff-badge-3"></div>
                         <div class="tile-count vertical" id="player-3-tiles"></div>
+                        <div class="pass-marks" id="pass-marks-3" role="img" hidden></div>
                     </div>
                 </div>
 
@@ -113,6 +115,7 @@
                         <div class="player-name player-color-1" id="player-1-name" data-i18n="player.opp1">Opp 1</div>
                         <div class="diff-badge" id="diff-badge-1"></div>
                         <div class="tile-count vertical" id="player-1-tiles"></div>
+                        <div class="pass-marks" id="pass-marks-1" role="img" hidden></div>
                     </div>
                 </div>
 
@@ -120,6 +123,7 @@
                 <div class="player-position player-bottom">
                     <div class="player-info">
                         <div class="player-name player-color-0" id="player-0-name" data-i18n="player.you">You</div>
+                        <div class="pass-marks" id="pass-marks-0" role="img" hidden></div>
                     </div>
                 </div>
             </div>
@@ -758,7 +762,7 @@
 
     <!-- Usage counter (see js/usage.js): a classic script, so it runs before main.js -->
     <script src="js/usage.js"></script>
-    <script type="module" src="js/main.js?v=51"></script>
+    <script type="module" src="js/main.js?v=52"></script>
     <script>
       if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
         // On the first visit after a release, the previous version's service worker may have

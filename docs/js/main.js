@@ -30,6 +30,7 @@ import { HelpUI } from './ui/HelpUI.js';
 import { SuggestUI } from './ui/SuggestUI.js';
 import { SuggestionsAdminUI } from './ui/SuggestionsAdminUI.js';
 import { REACTIONS, reactionText } from './multiplayer/reactions.js';
+import { passedNumbers } from './ui/passMarks.js';
 
 // Check for debug mode via URL parameter (?debug=ai)
 const DEBUG_AI = new URLSearchParams(window.location.search).get('debug') === 'ai';
@@ -388,6 +389,9 @@ class DominoApp {
             document.getElementById('player-3-name')
         ];
 
+        // Numbers each player has passed on this hand, kept by their seat
+        this.passMarks = [0, 1, 2, 3].map(i => document.getElementById(`pass-marks-${i}`));
+
         // Player tile count containers
         this.playerTiles = [
             null, // Player 0's tiles shown in hand area
@@ -508,6 +512,7 @@ class DominoApp {
             if (state && state.chain) {
                 this.updateOpenEnds(state.chain);
             }
+            this.updatePassMarks();
         });
     }
 
@@ -859,6 +864,9 @@ class DominoApp {
 
         // Update other players' tile counts
         this.updatePlayerTileCounts(state);
+
+        // Numbers each player has passed on, by their seat
+        this.updatePassMarks();
 
         // Update chain display
         this.renderChain(state.chain);
@@ -1700,6 +1708,42 @@ class DominoApp {
 
         // Remove after animation completes
         setTimeout(() => badge.remove(), 4000);
+    }
+
+    /**
+     * Keep, by each seat, the numbers that player has passed on this hand (a pass
+     * is public: they hold neither end). Read from the hand's history, so a reload
+     * or a reconnect shows them too; a new hand starts with none.
+     */
+    updatePassMarks() {
+        if (!this.passMarks) return;
+        const plays = this.game.getMatchHistory()?.currentHand?.plays || [];
+        const passed = passedNumbers(plays);
+        for (let i = 0; i < 4; i++) {
+            const el = this.passMarks[i];
+            if (!el) continue;
+            const nums = passed[i];
+            const list = nums.join(', ');
+            const label = !nums.length ? ''
+                : i === 0 ? t('table.youPassedOn', list) : t('table.passedOn', GameState.getPlayerName(i), list);
+            const key = `${nums.join(',')}|${label}`;
+            if (el.dataset.key === key) continue;
+            const before = new Set((el.dataset.nums || '').split(',').filter(Boolean).map(Number));
+            el.dataset.key = key;
+            el.dataset.nums = nums.join(',');
+            el.hidden = nums.length === 0;
+            if (!nums.length) {
+                el.innerHTML = '';
+                el.removeAttribute('aria-label');
+                el.removeAttribute('title');
+                continue;
+            }
+            el.innerHTML = nums.map(n =>
+                `<span class="pass-mark${before.has(n) ? '' : ' new'}">${n}</span>`
+            ).join('');
+            el.setAttribute('aria-label', label);
+            el.title = label;
+        }
     }
 
     logHandSeparator() {

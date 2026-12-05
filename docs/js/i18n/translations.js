@@ -7,7 +7,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Partnership Dominoes vs. AI',
-        'app.version': 'v1.23.0',
+        'app.version': 'v1.24.0',
         'app.createdBy': 'Created by',
         'app.usageNote': 'This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept.',
 
@@ -41,6 +41,8 @@ export const translations = {
         'table.openEnds': 'Open ends:',
         'table.left': 'Left',
         'table.right': 'Right',
+        'table.passedOn': '{0} passed on {1}',
+        'table.youPassedOn': 'You passed on {0}',
 
         // Hand area
         'hand.yourHand': 'Your Hand',
@@ -319,7 +321,7 @@ export const translations = {
         'help.multiplayer.rematch': '<strong>Rematch or leave</strong> - After the match, everyone taps <em>Rematch</em> (on the match-end card or in the debrief); the new match deals, same seats, once all have. The host can also <em>Start now</em> from the room. <em>Room</em> (top) lets you change seats first; <em>Leave room</em> takes you back to playing on your own.',
         'help.scoring.title': 'Scoring',
         'help.strategy.title': 'Strategy Tips',
-        'help.strategy.track': '<strong>Track passes</strong> - When someone passes, they lack both open-end values. Remember this!',
+        'help.strategy.track': '<strong>Track passes</strong> - When someone passes, they lack both open-end values. The red numbers by each seat keep them until the hand ends.',
         'help.strategy.support': '<strong>Support your partner</strong> - Notice what suits your partner plays and try to keep those open.',
         'help.strategy.doubles': '<strong>Manage doubles</strong> - Play doubles when you have "cover" (other tiles in that suit).',
         'help.strategy.count': '<strong>Count tiles</strong> - There are 7 tiles per suit. Track what\'s been played.',
@@ -748,7 +750,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Dominó de Parejas vs. AI',
-        'app.version': 'v1.23.0',
+        'app.version': 'v1.24.0',
         'app.createdBy': 'Creado por',
         'app.usageNote': 'Esta página cuenta las visitas con un identificador aleatorio guardado en tu navegador, sin cookies y sin guardar direcciones IP.',
 
@@ -782,6 +784,8 @@ export const translations = {
         'table.openEnds': 'Puntas abiertas:',
         'table.left': 'Izquierda',
         'table.right': 'Derecha',
+        'table.passedOn': '{0} se pasó a {1}',
+        'table.youPassedOn': 'Te pasaste a {0}',
 
         // Hand area
         'hand.yourHand': 'Tu Mano',
@@ -1060,7 +1064,7 @@ export const translations = {
         'help.multiplayer.rematch': '<strong>Revancha o salir</strong> - Al terminar la partida, todos tocan <em>Revancha</em> (en la tarjeta del final o en el resumen); la nueva partida se reparte, con los mismos asientos, cuando todos lo han hecho. El anfitrión también puede <em>Empezar ya</em> desde la sala. <em>Sala</em> (arriba) te deja cambiar de asiento antes; <em>Salir de la sala</em> te devuelve a jugar solo.',
         'help.scoring.title': 'Puntuación',
         'help.strategy.title': 'Consejos Estratégicos',
-        'help.strategy.track': '<strong>Rastrea los pasos</strong> - Cuando alguien pasa, no tiene ningún valor de las puntas abiertas. ¡Recuérdalo!',
+        'help.strategy.track': '<strong>Rastrea los pasos</strong> - Cuando alguien pasa, no tiene ningún valor de las puntas abiertas. Los números en rojo junto a cada jugador los guardan hasta que termina la mano.',
         'help.strategy.support': '<strong>Apoya a tu pareja</strong> - Observa qué palos juega tu pareja e intenta mantenerlos abiertos.',
         'help.strategy.doubles': '<strong>Maneja los dobles</strong> - Juega dobles cuando tengas "cobertura" (otras fichas en ese palo).',
         'help.strategy.count': '<strong>Cuenta las fichas</strong> - Hay 7 fichas por palo. Rastrea lo que se ha jugado.',

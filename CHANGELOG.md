@@ -3,6 +3,20 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.24.0] – 2026-12-05
+
+### Added
+- **Pass marks at the table.** When a player passes, the numbers they passed on (the two open ends) now stay by their seat as small red chips until the hand ends, so you don't have to remember them or look back through the log. Before, a "Pass" badge flashed for 4 seconds and then the pass was only in the Game Log. The badge still flashes; the chips stay.
+  - Chips are in number order and add up through the hand: pass on 0 and 4, later on 6, and the seat shows `0 4 6`. A newly added number pops in briefly (no animation with reduced motion).
+  - Placement: beside the name for the top and bottom seats (on the left, so the multiplayer turn timer keeps the right side), under the tiles for the side seats, wrapping onto a second row on phones. The name and tiles don't move when chips appear.
+  - Shown for every seat, yours included: a pass is public, and your partner reads yours too.
+  - They stay on through the hand-end card and clear when the next hand starts.
+  - Hover or a screen reader gives the sentence: "Opponent 2 passed on 0, 4" / "You passed on 4, 5"; in Spanish "Oponente 2 se pasó a 0, 4" / "Te pasaste a 4, 5".
+  - Help → Strategy → *Track passes* now points to them.
+- Under the hood:
+  - The marks are read from the hand's play history (`docs/js/ui/passMarks.js`, `passedNumbers`), not from pass events, so a reload or a multiplayer reconnect mid-hand shows the same marks.
+  - Tests: `server/test/pass-marks.test.mjs` (in `npm test`) covers the helper and checks it against every pass the real engine reports through a full match. Checked in the browser at desktop and phone width, in both languages.
+
 ## [1.23.0] – 2026-12-03
 
 ### Added
