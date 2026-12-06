@@ -6,13 +6,7 @@
 // the strategic reason resolve in the CURRENT language at render time.
 
 import { t } from '../i18n/i18n.js';
-
-function resolveArg(arg) {
-    if (arg && typeof arg === 'object' && arg.i18n) {
-        return t(arg.i18n, ...(arg.args || []).map(resolveArg));
-    }
-    return arg;
-}
+import { say as resolveArg } from '../i18n/phrase.js';
 
 /**
  * @param {{outcome:{result:string, margin:number}, verdict:{key:string, args:Array}, moment:{key:string, args:Array}|null}} fb

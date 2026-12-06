@@ -3,6 +3,20 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.26.1] – 2026-12-05
+
+### Fixed
+- **The Debrief's move notes follow the language you pick.** Genín's short notes ("Partner support", "Double with cover", "Only legal move", "La salida (doble 4)"…) stayed in the language in use when each move was made. Play in Spanish and open the Debrief in English, and Your Plays and Full Match still said "Genín coincide — Apoyo al compañero" and "Doble con tapa". They now read in the language picked when the Debrief is shown.
+- **The Debrief redraws when you switch language while it's open.** Before, it kept the old language until you closed it and opened it again. It now changes at once and stays on the tab you were reading. A Claude analysis you already asked for stays as it is.
+- When Genín agrees with a move his own note warns about ("Plays opponent's suit", "Ahorcado (risky double)"…), Your Plays says just "Genín agrees". That check now looks at the note itself, not its wording, so it also holds for a match played in the other language.
+- Matches played before this version keep their notes as they were written.
+
+### Under the hood
+- `docs/js/i18n/phrase.js`: `phrase(key, …values)` keeps a translation key and its values (`{ i18n, args }`, plain JSON), and `say(p)` turns it into text in the current language. Values may be phrases themselves. The end-of-hand card already worked this way; `feedbackText.js` now uses the shared helper.
+- SmartAI and StrategicExplainer save each note as a phrase next to its text (`reasoningI18n` with `reasoning`). Game and MatchHistory store it with each play (`actualReasoningI18n`) and with Genín's pick for yours (`aiRecommendation.reasoningI18n`). No change to how Genín plays, so the rooms server needs no redeploy.
+- `server/test/move-notes.test.mjs`: phrases in English and Spanish, nested and after a JSON round trip; whole hands at Master and Beginner where every saved note is a phrase that reads exactly as its text, and in Spanish has a translation with every value filled in. 90 tests.
+- Checked in the browser: a match played in Spanish and reviewed in English, and switching language with the Debrief open on Your Plays and on Full Match.
+
 ## [1.26.0] – 2026-12-05
 
 ### Added

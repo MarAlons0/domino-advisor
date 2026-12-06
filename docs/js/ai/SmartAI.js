@@ -3,6 +3,13 @@ import { GameState } from '../models/GameState.js';
 import { StrategicExplainer } from './StrategicExplainer.js';
 // Imported as `tr`: `t` is a common local tile variable in this file.
 import { t as tr } from '../i18n/i18n.js';
+import { phrase, say } from '../i18n/phrase.js';
+
+/**
+ * A move's note: its text now, and the same as a phrase ({ i18n, args }) that is
+ * saved with the move, so the Debrief can show it in the language picked later.
+ */
+const because = (key, ...args) => ({ reasoning: tr(key, ...args), reasoningI18n: phrase(key, ...args) });
 
 // ISMCTS budget for the search that GRADES a human's play at Master — larger than
 // the AI's own (1000) so the win-rate grade is steadier (measured: fewer grade
@@ -555,7 +562,7 @@ export class SmartAI {
         }
 
         if (validMoves.length === 1) {
-            const move = { ...validMoves[0], reasoning: tr('reason.onlyMove') };
+            const move = { ...validMoves[0], ...because('reason.onlyMove') };
             if (DEBUG_AI) {
                 debugInfo.chosen = validMoves[0].tile.toString();
                 debugInfo.chosenReason = 'Only valid move';
@@ -581,7 +588,7 @@ export class SmartAI {
                 this._logDebug(debugInfo, activeView);
             }
             this._emitDecision({ playerIndex, priority: 'winning', validMovesCount: validMoves.length, handSize: hand.size(), playCount: this.playCount });
-            return { ...winningMove, reasoning: tr('reason.winning') };
+            return { ...winningMove, ...because('reason.winning') };
         }
 
         // Pure-ISMCTS mode (0g.4): skip P2/P3/P4 so the tree search sees every
@@ -740,7 +747,7 @@ export class SmartAI {
                         // randomization band, leaving band empty and
                         // bestMove = undefined. v1.2.1 hotfix.
                         move.finalScore = 1e6;
-                        move.reasoning = tr('reason.simulation');
+                        Object.assign(move, because('reason.simulation'));
                         // Attach the root visit distribution so debug mode
                         // can render the ISMCTS confidence breakdown.
                         move.ismctsStats = ismctsResult.rootStats;
@@ -809,13 +816,14 @@ export class SmartAI {
             bestMove = band[Math.floor(Math.random() * band.length)];
         }
         // Use strategic explainer for rich reasoning
-        bestMove.reasoning = this.explainer.explainBrief(
+        bestMove.reasoningI18n = this.explainer.briefPhrase(
             bestMove,
             bestMove.score,
             gameState,
             playerIndex,
             this
         );
+        bestMove.reasoning = say(bestMove.reasoningI18n);
 
         if (DEBUG_AI) {
             debugInfo.chosen = bestMove.tile.toString();
@@ -987,7 +995,7 @@ export class SmartAI {
         const chain = gameState.chain;
         const validMoves = Rules.getValidMoves(hand, chain);
         if (!validMoves.length) return null;
-        if (validMoves.length === 1) return { ...validMoves[0], reasoning: tr('reason.onlyMove') };
+        if (validMoves.length === 1) return { ...validMoves[0], ...because('reason.onlyMove') };
 
         let best = validMoves[0], bestScore = -Infinity;
         for (const move of validMoves) {
@@ -1000,7 +1008,7 @@ export class SmartAI {
             const score = connecting + move.tile.pipCount() * 0.1;
             if (score > bestScore) { bestScore = score; best = move; }
         }
-        return { ...best, reasoning: tr('reason.beginner') };
+        return { ...best, ...because('reason.beginner') };
     }
 
     /**
@@ -1363,7 +1371,7 @@ export class SmartAI {
             const best = cerrarMoves[0];
             this._pendingCerrar = { playerIndex, expectedPipEdge: pipAdvantage, defensive: false };
             return {
-                move: { ...best, reasoning: tr('reason.cerrar', Math.round(pipAdvantage)) },
+                move: { ...best, ...because('reason.cerrar', Math.round(pipAdvantage)) },
                 excludeCerrar: false
             };
         }
@@ -1374,7 +1382,7 @@ export class SmartAI {
                 const best = cerrarMoves[0];
                 this._pendingCerrar = { playerIndex, expectedPipEdge: pipAdvantage, defensive: true };
                 return {
-                    move: { ...best, reasoning: tr('reason.cerrarDefensive', minOppTiles, Math.round(pipAdvantage)) },
+                    move: { ...best, ...because('reason.cerrarDefensive', minOppTiles, Math.round(pipAdvantage)) },
                     excludeCerrar: false
                 };
             }
@@ -1597,13 +1605,13 @@ export class SmartAI {
             // We have fewer pips - blocking is profitable
             bestBlockMove.blockType = 'offensive';
             bestBlockMove.pipAdvantage = pipAdvantage;
-            bestBlockMove.reasoning = tr('reason.block', Math.round(bestBlockMove.blockProb * 100), Math.round(pipAdvantage));
+            Object.assign(bestBlockMove, because('reason.block', Math.round(bestBlockMove.blockProb * 100), Math.round(pipAdvantage)));
             return bestBlockMove;
         } else if (minOppTiles <= this.defensiveCloseThreshold[playerIndex]) {
             // Opponent about to win - block defensively even with pip disadvantage
             bestBlockMove.blockType = 'defensive';
             bestBlockMove.pipAdvantage = pipAdvantage;
-            bestBlockMove.reasoning = tr('reason.blockDefensive', Math.round(bestBlockMove.blockProb * 100), Math.round(-pipAdvantage));
+            Object.assign(bestBlockMove, because('reason.blockDefensive', Math.round(bestBlockMove.blockProb * 100), Math.round(-pipAdvantage)));
             return bestBlockMove;
         } else {
             // We have more pips - blocking would give opponents points
@@ -1648,7 +1656,7 @@ export class SmartAI {
         if (partnerSupportMoves.length === 1) {
             return {
                 ...partnerSupportMoves[0],
-                reasoning: tr('reason.partnerSalida', partnerSuit)
+                ...because('reason.partnerSalida', partnerSuit)
             };
         }
 
@@ -1661,7 +1669,7 @@ export class SmartAI {
 
         return {
             ...scoredMoves[0],
-            reasoning: tr('reason.partnerSalida', partnerSuit)
+            ...because('reason.partnerSalida', partnerSuit)
         };
     }
 
@@ -1731,6 +1739,7 @@ export class SmartAI {
             tile: move.tile,
             end: move.end,
             reasoning: move.reasoning || tr('reason.best'),
+            reasoningI18n: move.reasoningI18n ?? (move.reasoning ? null : phrase('reason.best')),
             score: score.total,
             // The underlying chosen move (with .score / .reasoning / .ismctsStats),
             // so the UI can hand the advice it showed to analyzeHumanTurn.
@@ -1820,6 +1829,7 @@ export class SmartAI {
                 tile: recMove.tile,
                 end: recMove.end,
                 reasoning: recMove.reasoning || tr('reason.best'),
+                reasoningI18n: recMove.reasoningI18n ?? (recMove.reasoning ? null : phrase('reason.best')),
                 score: recScoreObj.total,
             };
         }

@@ -1328,7 +1328,7 @@ class DominoApp {
 
         if (move) {
             this._checkSlamCondition(move.tile);
-            this.game.playTurn(move.tile, move.end, { reasoning: move.reasoning });
+            this.game.playTurn(move.tile, move.end, { reasoning: move.reasoning, reasoningI18n: move.reasoningI18n });
         } else {
             this.game.pass();
         }

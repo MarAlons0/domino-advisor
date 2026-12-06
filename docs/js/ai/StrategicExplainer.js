@@ -1,5 +1,6 @@
 import { GameState } from '../models/GameState.js';
 import { t } from '../i18n/i18n.js';
+import { phrase, say } from '../i18n/phrase.js';
 
 /** The 10 SmartAI scoring factors, each with an explain.contrast.<factor> phrase. */
 export const CONTRAST_FACTORS = [
@@ -187,10 +188,19 @@ export class StrategicExplainer {
     }
 
     /**
-     * Generate a concise explanation for AI moves in the game log.
+     * A concise explanation for AI moves (the game log, Genín's pick, the Debrief).
      * Priority order: most distinctive strategic reason wins.
+     * @returns {string} in the current language
      */
     explainBrief(move, score, gameState, playerIndex, smartAI) {
+        return say(this.briefPhrase(move, score, gameState, playerIndex, smartAI));
+    }
+
+    /**
+     * The same, as a phrase ({ i18n, args }): saved with the move, so the Debrief
+     * shows it in the language picked when it's opened.
+     */
+    briefPhrase(move, score, gameState, playerIndex, smartAI) {
         this.setContext(gameState, smartAI);
 
         const { tile, end } = move;
@@ -200,17 +210,17 @@ export class StrategicExplainer {
 
         // 1. Opening play
         if (chain.isEmpty()) {
-            if (tile.isDouble()) return t('brief.salidaDouble', tile.high);
-            return t('brief.salidaSignals', tile.high);
+            if (tile.isDouble()) return phrase('brief.salidaDouble', tile.high);
+            return phrase('brief.salidaSignals', tile.high);
         }
 
         // 2. Double management
         if (tile.isDouble()) {
             const hasCover = this._hasCoverForDouble(hand, tile);
             if (!hasCover && !smartAI.isSuitNearlyDead(tile.high)) {
-                return t('brief.ahorcado');
+                return phrase('brief.ahorcado');
             }
-            return t('brief.doubleWithCover');
+            return phrase('brief.doubleWithCover');
         }
 
         // 3. Cuadrar / Cerrar (squaring / locking the board)
@@ -222,18 +232,18 @@ export class StrategicExplainer {
             const afterCount = currentCount + tileAdds;
             const doubleOnChain = chain.getTiles().some(ti => ti.isDouble() && ti.high === squaredValue);
             const isCerrar = afterCount >= 7 || (afterCount >= 6 && !doubleOnChain);
-            return isCerrar ? t('brief.cerrar', squaredValue) : t('brief.cuadrar', squaredValue);
+            return isCerrar ? phrase('brief.cerrar', squaredValue) : phrase('brief.cuadrar', squaredValue);
         }
 
         // 4. Firme (guaranteed plays)
-        if (factors.firmeProtection >= 15) return t('brief.preserveFirme');
-        if (factors.firmeProtection <= -25) return t('brief.spendFirme');
+        if (factors.firmeProtection >= 15) return phrase('brief.preserveFirme');
+        if (factors.firmeProtection <= -25) return phrase('brief.spendFirme');
 
         // 5. Blocking
-        if (factors.blockingPotential >= 20) return t('brief.darlePase');
+        if (factors.blockingPotential >= 20) return phrase('brief.darlePase');
 
         // 5b. Opponent suit avoidance
-        if (factors.oppSuitAvoidance <= -20) return t('brief.playsOppSuit');
+        if (factors.oppSuitAvoidance <= -20) return phrase('brief.playsOppSuit');
 
         // 6. Pace control (defensive/aggressive)
         if (factors.paceControl >= 10) {
@@ -242,30 +252,30 @@ export class StrategicExplainer {
                 gameState.hands[opponents[0]].size(),
                 gameState.hands[opponents[1]].size()
             );
-            if (minOppTiles <= 2) return t('brief.defensive');
-            return t('brief.openForPartner');
+            if (minOppTiles <= 2) return phrase('brief.defensive');
+            return phrase('brief.openForPartner');
         }
 
         // 7. Partner support
-        if (factors.partnerSupport >= 15) return t('brief.partnerSupport');
+        if (factors.partnerSupport >= 15) return phrase('brief.partnerSupport');
 
         // 8. Own suit protection
-        if (factors.ownSuitProtection >= 15) return t('brief.protectOwnSuit');
-        if (factors.ownSuitProtection <= -15) return t('brief.killsOwnSuit');
+        if (factors.ownSuitProtection >= 15) return phrase('brief.protectOwnSuit');
+        if (factors.ownSuitProtection <= -15) return phrase('brief.killsOwnSuit');
 
         // 9. Suit dominance
-        if (factors.suitDominance >= 25) return t('brief.teamControlsSuit');
-        if (factors.suitDominance <= -25) return t('brief.avoidOppSuit');
+        if (factors.suitDominance >= 25) return phrase('brief.teamControlsSuit');
+        if (factors.suitDominance <= -25) return phrase('brief.avoidOppSuit');
 
         // 10. Pip management
         if (factors.pipManagement >= 10 && this.context.phase !== 'late') {
-            return t('brief.highPips', tile.pipCount());
+            return phrase('brief.highPips', tile.pipCount());
         }
 
         // 11. Flexibility
-        if (factors.handFlexibility >= 18) return t('brief.flexibility');
+        if (factors.handFlexibility >= 18) return phrase('brief.flexibility');
 
-        return t('brief.bestOption');
+        return phrase('brief.bestOption');
     }
 
     /**

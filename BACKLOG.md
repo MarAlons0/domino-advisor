@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-05 (Glossary tooltips shipped)_
+_Last updated: 2026-12-05 (Debrief notes follow the language shipped)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -36,6 +36,7 @@ _Nothing open — next items come from Medium._
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Debrief notes follow the language** — Genín's move notes in Your Plays and Full Match read in the language picked when the Debrief is shown (they stayed in the one used during play), and the Debrief redraws at once on a language switch — v1.26.1
 - [x] **Glossary tooltips (9)** — the table's words (salida, puntas, cuadrar, darle pase, firme, ahorcado, tranque, cerrado, capicú, zapato) get a dotted underline in Genín's advice, the hand card, Debrief and Stats; tap for a definition, in English and Spanish, plus Help → Glossary — v1.26.0
 - [x] **"You" in the game log; friends window language** — "You play / You pass / You have the double-six" (was "You plays…"; Spanish "Juegas", "Pasas"…), and Play with friends redraws at once on a language switch — v1.25.1
 - [x] **How-to Hints for Users** — step-by-step tips (amber numbered badge + short tip with Got it; the 💡 switch turns them all off or back on; on for new players), a "?" on Quiz Me, Stats and the end-of-hand/match cards, and one remembered **Memory aids** switch for the tile tint and pass marks (off for players who have already played) — v1.25.0

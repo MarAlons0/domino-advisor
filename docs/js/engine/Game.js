@@ -84,6 +84,7 @@ export class Game {
      * @param {object} [options] - Optional parameters
      * @param {object} [options.aiRecommendation] - AI recommendation for this play (for human moves)
      * @param {string} [options.reasoning] - AI reasoning for this play (for AI moves)
+     * @param {{i18n: string, args: Array}} [options.reasoningI18n] - the same as a phrase, so the Debrief can translate it
      * @returns {boolean} True if play was successful
      */
     playTurn(tile, end, options = {}) {
@@ -123,6 +124,7 @@ export class Game {
             stateSnapshot: stateSnapshot,
             aiRecommendation: options.aiRecommendation || null,
             actualReasoning: options.reasoning || null,
+            actualReasoningI18n: options.reasoningI18n || null,
             turnAnalysis: options.turnAnalysis || null,
             isHuman: isHuman
         });

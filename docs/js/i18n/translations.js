@@ -7,7 +7,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Partnership Dominoes vs. AI',
-        'app.version': 'v1.26.0',
+        'app.version': 'v1.26.1',
         'app.createdBy': 'Created by',
         'app.usageNote': 'This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept.',
 
@@ -808,7 +808,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Dominó de Parejas vs. AI',
-        'app.version': 'v1.26.0',
+        'app.version': 'v1.26.1',
         'app.createdBy': 'Creado por',
         'app.usageNote': 'Esta página cuenta las visitas con un identificador aleatorio guardado en tu navegador, sin cookies y sin guardar direcciones IP.',
 

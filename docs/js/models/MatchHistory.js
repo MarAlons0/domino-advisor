@@ -32,8 +32,9 @@ export function winRateDropPts(turnAnalysis) {
  *       end: string | null,
  *       timestamp: number,
  *       stateSnapshot: { chain, leftEnd, rightEnd, handSizes, matchScores },
- *       aiRecommendation: { tile, end, reasoning, score } | null,
- *       actualReasoning: string | null,
+ *       aiRecommendation: { tile, end, reasoning, reasoningI18n, score } | null,
+ *       actualReasoning: string | null,       // the AI's note, in the language of the moment
+ *       actualReasoningI18n: { i18n, args } | null,   // the same as a phrase (i18n/phrase.js)
  *       isHuman: boolean,
  *       evaluation: 'optimal' | 'good' | 'questionable' | 'mistake' | null
  *     }],
@@ -95,6 +96,7 @@ export class MatchHistory {
             stateSnapshot: playRecord.stateSnapshot || null,
             aiRecommendation: playRecord.aiRecommendation || null,
             actualReasoning: playRecord.actualReasoning || null,
+            actualReasoningI18n: playRecord.actualReasoningI18n || null,
             // Per-turn coaching instrumentation (human plays only): played-move
             // score, cerrar availability/decision, and the ground-truth cerrar
             // counterfactual. Consumed by the mano-level hand feedback generator.

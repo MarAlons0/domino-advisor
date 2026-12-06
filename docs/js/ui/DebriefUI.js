@@ -6,6 +6,7 @@ import { buildHandFeedback } from '../coach/HandFeedback.js';
 import { feedbackTexts } from './feedbackText.js';
 import { createDominoElement, createDominoHalf } from './dominoRender.js';
 import { t, i18n } from '../i18n/i18n.js';
+import { say } from '../i18n/phrase.js';
 
 /**
  * Minimal Markdown-to-HTML renderer for the v1.2.4 analysis output.
@@ -137,6 +138,22 @@ export class DebriefUI {
         // Tab switching
         this.tabBtns.forEach(btn => {
             btn.addEventListener('click', () => this._switchTab(btn.dataset.tab));
+        });
+
+        // A language switch with the Debrief open redraws it in the new language,
+        // on the same tab. The Claude analysis is left as it is (it's written in
+        // the language it was asked in, and redrawing that section would hide it).
+        i18n.onLanguageChange(() => {
+            if (!this.modal?.classList.contains('visible') || !this.matchHistory) return;
+            const tab = [...this.tabBtns].find(btn => btn.classList.contains('active'))?.dataset.tab || 'overview';
+            this.lessons = buildMatchLessons(this.matchHistory);
+            this._updateSummary();
+            this._updateStats();
+            this._updateLessons();
+            this._updateKeyMoments();
+            this._updateHandRecap();
+            this._updateYourPlays();
+            this._switchTab(tab);
         });
 
         // Hand-by-hand recap: a row opens Full Match at that hand
@@ -463,11 +480,15 @@ export class DebriefUI {
     /** Genín's view of a human play: agreement, or the pick and why. @private */
     _geninLine(play) {
         const rec = play.aiRecommendation;
-        const reason = rec.reasoning || t('reason.best');
+        // Saved as a phrase since v1.26.1, so it reads in the language picked now;
+        // older matches only have the text, in the language they were played in.
+        const reason = rec.reasoningI18n ? say(rec.reasoningI18n) : (rec.reasoning || t('reason.best'));
         if (rec.tile && play.tile.equals(rec.tile) && play.end === rec.end) {
             // The AI's one-line tag can be a caution about its own move ("plays
             // the opponent's suit"); as the reason for agreeing it reads backwards.
-            const caution = CAUTION_TAGS.some(key => reason === t(key));
+            const caution = rec.reasoningI18n
+                ? CAUTION_TAGS.includes(rec.reasoningI18n.i18n)
+                : CAUTION_TAGS.some(key => reason === t(key));
             return caution ? t('debrief.geninAgreesPlain') : t('debrief.geninAgrees', reason);
         }
         // When you played something else, give the contrast reason (why Genín's
@@ -602,7 +623,8 @@ export class DebriefUI {
                     : t('debrief.timeline.pick', pick)}</span>`;
             }
         } else if (!isPass && play.actualReasoning) {
-            tail = `<span class="tl-reason">${play.actualReasoning}</span>`;
+            const note = play.actualReasoningI18n ? say(play.actualReasoningI18n) : play.actualReasoning;
+            tail = `<span class="tl-reason">${note}</span>`;
         }
 
         return `
