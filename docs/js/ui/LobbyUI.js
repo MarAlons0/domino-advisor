@@ -107,6 +107,8 @@ export class LobbyUI {
         btn.textContent = t('mp.creating');
         try {
             const code = await MultiplayerSession.createRoom();
+            // The visit counter (js/usage.js) reports this room's first visit as "friends/create".
+            try { sessionStorage.setItem('usage.created', code); } catch { /* counted as a join */ }
             location.href = MultiplayerSession.roomUrl(code);
         } catch {
             btn.disabled = false;

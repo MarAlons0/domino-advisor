@@ -125,6 +125,73 @@ test("the app's own reloads (index.html's markReload) aren't a new visit", () =>
     assert.equal(stale.getItem('usage.reload'), null);
 });
 
+test('Play with friends: a room\'s first visit is friends/create or friends/join, later ones are ordinary', () => {
+    const local = storage();
+    const path = (url, opts = {}) => load(url, { local, ...opts }).beacons[0]?.body.path;
+
+    // An invite link, or a code typed in: a join. Back in the same room (a reload): a plain visit.
+    assert.equal(path(`${SITE}?room=K7Q2XM`), '/domino-advisor/friends/join');
+    assert.equal(path(`${SITE}?room=K7Q2XM`), '/domino-advisor/');
+    assert.equal(path(SITE), '/domino-advisor/');
+
+    // The lobby marks the room it just made: a create. The mark is used once.
+    const session = storage({ 'usage.created': 'P3RW9A' });
+    assert.equal(path(`${SITE}?room=P3RW9A`, { session }), '/domino-advisor/friends/create');
+    assert.equal(session.getItem('usage.created'), null);
+
+    // A mark for another room (a create that never loaded) doesn't make this one a create.
+    const other = storage({ 'usage.created': 'P3RW9A' });
+    assert.equal(path(`${SITE}?room=HJKMN2`, { session: other }), '/domino-advisor/friends/join');
+    assert.equal(other.getItem('usage.created'), null);
+
+    // Lowercase in the address is the same room; not a room code, not a room.
+    assert.equal(path(`${SITE}?room=hjkmn2`), '/domino-advisor/');
+    assert.equal(path(`${SITE}?room=ABCD`), '/domino-advisor/');
+    assert.equal(path(`${SITE}?room=AB1CD0`), '/domino-advisor/', 'no 0, 1, I or O in a code');
+
+    // Served as …/index.html: the same friends path.
+    assert.equal(path('https://maralons0.github.io/domino-advisor/index.html?room=QRSTUV'), '/domino-advisor/friends/join');
+
+    // A personal link entering a room: the name and the room both count, and the name leaves the address.
+    const named = load(`${SITE}?room=WXYZ23&f=Ana`, { local });
+    assert.equal(named.beacons[0].body.path, '/domino-advisor/friends/join');
+    assert.equal(named.beacons[0].body.who, 'ana');
+    assert.equal(named.href, `${SITE}?room=WXYZ23`);
+});
+
+test('Play with friends: the last 20 rooms are remembered', () => {
+    const local = storage();
+    const codes = [...'ABCDEFGHJKLMNPQRSTUVW'].map(c => `AAAAA${c}`);   // 21 rooms
+    for (const code of codes) assert.equal(load(`${SITE}?room=${code}`, { local }).beacons[0].body.path, '/domino-advisor/friends/join');
+    assert.equal(local.getItem('usage.rooms').split(' ').length, 20);
+    assert.equal(load(`${SITE}?room=${codes[20]}`, { local }).beacons[0].body.path, '/domino-advisor/', 'a recent room');
+    assert.equal(load(`${SITE}?room=${codes[0]}`, { local }).beacons[0].body.path, '/domino-advisor/friends/join', 'forgotten after 20');
+});
+
+test('Play with friends: my own browsers and the app\'s reloads leave no room behind', () => {
+    const me = storage({ 'usage.me': '1' });
+    assert.equal(load(`${SITE}?room=K7Q2XM`, { local: me }).beacons.length, 0);
+    assert.equal(me.getItem('usage.rooms'), null);
+
+    // A room entered by an automatic reload isn't counted yet, so the next load is the join.
+    const now = 1_800_000_000_000;
+    const local = storage();
+    const session = storage({ 'usage.reload': String(now - 2000) });
+    assert.equal(load(`${SITE}?room=K7Q2XM`, { local, session, now }).beacons.length, 0);
+    assert.equal(load(`${SITE}?room=K7Q2XM`, { local, session, now }).beacons[0].body.path, '/domino-advisor/friends/join');
+});
+
+test('Play with friends: the lobby marks the room it creates, with the same key and room code rule', () => {
+    const lobby = readFileSync(new URL('js/ui/LobbyUI.js', docs), 'utf8');
+    const session = readFileSync(new URL('js/multiplayer/MultiplayerSession.js', docs), 'utf8');
+    assert.match(lobby, /createRoom\(\);\s*\n(\s*\/\/.*\n)*\s*try \{ sessionStorage\.setItem\('usage\.created', code\); \}[^\n]*\n\s*location\.href = MultiplayerSession\.roomUrl\(code\);/,
+        'set right after the room is made, before going to it');
+    assert.match(SOURCE, /CREATED_KEY = 'usage\.created'/);
+    const rule = (src, name) => src.match(new RegExp(`${name} = (\\/\\^[^;,]+\\$\\/)`))?.[1];
+    assert.ok(rule(session, 'CODE_RE'));
+    assert.equal(rule(SOURCE, 'ROOM_RE'), rule(session, 'CODE_RE'), 'usage.js knows a room code the way the app does');
+});
+
 test('never breaks the page', () => {
     assert.equal(load(SITE, { beacon: false }).beacons.length, 0);
     assert.equal(load(SITE, { referrer: 'not a url' }).beacons[0].body.ref, '');

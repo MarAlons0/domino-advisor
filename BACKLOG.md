@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-05 (Debrief notes follow the language shipped)_
+_Last updated: 2026-12-06 (Play with friends in the visit counter shipped)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -33,9 +33,14 @@ _Nothing open — next items come from Medium._
 - [ ] **Bonus scoring / regional variants (8)** — support regional scoring rules. `[feature]`
 - [ ] **AI personalities (UX-C)** — distinct play styles per AI opponent. `[feature]`
 - [ ] **Chat in Multiplayer Games** — let players at a multiplayer table send text messages to each other, beyond today's quick reactions. `[idea]` 🤖 2026-12-01
+- [ ] **Play with friends stats on the rooms server** — the visit counter (v1.26.2) shows rooms entered (`friends/create`, `friends/join`), not whether games were played. The rooms Worker sees the whole game, so it could keep daily totals: rooms created, matches started, people vs Genín seats, hands played, matches finished vs rooms abandoned. `[feature]`
+  - Where to see them: the admin screen behind the existing admin PIN (like Suggestions), or sent on to the Project Dashboard.
+  - My own test rooms need leaving out, e.g. the app passes the `usage.me` mark when it creates a room.
+  - Needs a `domino-rooms` deploy (a small counting Durable Object or storage in `GameRoom`); no change to how games play.
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Play with friends in the visit counter** — the first visit to each room shows in the Project Dashboard's Top pages as `friends/create` or `friends/join` (with the name from a personal link); reloads stay ordinary visits, and no extra hit is sent — v1.26.2
 - [x] **Debrief notes follow the language** — Genín's move notes in Your Plays and Full Match read in the language picked when the Debrief is shown (they stayed in the one used during play), and the Debrief redraws at once on a language switch — v1.26.1
 - [x] **Glossary tooltips (9)** — the table's words (salida, puntas, cuadrar, darle pase, firme, ahorcado, tranque, cerrado, capicú, zapato) get a dotted underline in Genín's advice, the hand card, Debrief and Stats; tap for a definition, in English and Spanish, plus Help → Glossary — v1.26.0
 - [x] **"You" in the game log; friends window language** — "You play / You pass / You have the double-six" (was "You plays…"; Spanish "Juegas", "Pasas"…), and Play with friends redraws at once on a language switch — v1.25.1

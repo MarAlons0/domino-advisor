@@ -3,6 +3,16 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.26.2] – 2026-12-06
+
+### Changed
+- **The visit counter now shows Play with friends.** Creating or joining a room already loaded the page again, and that load was counted as an ordinary visit. Now, the first time a browser enters a room, that visit shows in the Project Dashboard's **Top pages** as `/domino-advisor/friends/create` or `/domino-advisor/friends/join`. A personal link (`?f=ana`) names who it was. A reload, or going back to the same room later, is still an ordinary visit. No extra hit is sent, so visit totals don't change, and nothing changes on screen. It counts rooms entered, not matches finished.
+
+### Under the hood
+- `docs/js/usage.js`: a page loaded with a valid `?room=CODE` (the app's own code rule) is reported with the friends path the first time this browser enters that room. The last 20 rooms are kept in `localStorage` (`usage.rooms`). LobbyUI marks the room it just created in `sessionStorage` (`usage.created`), and the counter uses the mark once. My own browsers (`?me=1` or the Settings switch) still send nothing and keep no rooms. The app's automatic reloads still aren't counted, and don't use up a room's first visit. Within protocol v1 of the dashboard's USAGE.md (one hit per page load); no change on the dashboard or the rooms server.
+- `server/test/usage.test.mjs`: create, join, reloads, lowercase and invalid codes, `index.html` paths, personal links, the 20-room memory, my own browsers, the automatic reloads, and that the lobby's mark and the room code rule match the app's. 94 tests.
+- Checked in the browser against the local rooms server: creating a room, then the real counter script on that page reports create, then an ordinary visit on a reload, and join for a friend.
+
 ## [1.26.1] – 2026-12-05
 
 ### Fixed
