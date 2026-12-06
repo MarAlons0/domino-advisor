@@ -3,7 +3,7 @@
 // Run: node --test server/test/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RoomEngine, DISCONNECT_GRACE_MS, cleanName, REACTIONS } from '../src/RoomEngine.js';
+import { RoomEngine, DISCONNECT_GRACE_MS, cleanName, REACTIONS, cleanChat, MAX_CHAT, CHAT_KEEP, CHAT_GAP_MS } from '../src/RoomEngine.js';
 import { REACTIONS as APP_REACTIONS } from '../../docs/js/multiplayer/reactions.js';
 import { Chain } from '../../docs/js/models/Chain.js';
 import { Hand } from '../../docs/js/models/Hand.js';
@@ -38,6 +38,8 @@ class Bot {
             case 'matchEnd': this.phase = 'matchOver'; this.matchEnd = msg; break;
             case 'error': this.errors.push(msg.code); break;
             case 'reaction': (this.reactions ||= []).push(msg); break;
+            case 'chat': (this.chat ||= []).push(msg); break;
+            case 'chatLog': (this.chatLogs ||= []).push(msg.lines); break;
         }
         // Secrecy: outside a hand-end reveal, nothing names a tile I may not know.
         if (msg.type !== 'handEnd') {
@@ -287,6 +289,77 @@ test('turn timer: host-only setting (off / 30 / 60 s), kept in the saved room', 
     const old = t.engine.snapshot(); delete old.turnTimer; delete old.rematch;
     const r = RoomEngine.fromSnapshot(old);
     assert.deepEqual([r.meta.turnTimer, r.meta.rematch], [0, []]);
+});
+
+test('cleanChat: printable text, spaces collapsed, 100 characters, emoji whole', () => {
+    assert.equal(cleanChat('  hola   que\ttal \n '), 'hola que tal');
+    assert.equal(cleanChat('a\u0000b‮c​d⁦e﻿'), 'a b c d e');     // controls, direction overrides, zero-width
+    assert.equal(cleanChat('👨‍👩‍👧 3 < 5 & "ok"'), '👨‍👩‍👧 3 < 5 & "ok"', 'the emoji joiner and plain symbols stay (the app shows text, never HTML)');
+    assert.equal(cleanChat('x'.repeat(150)).length, MAX_CHAT);
+    const emoji = cleanChat('😂'.repeat(150));
+    assert.equal(Array.from(emoji).length, MAX_CHAT);
+    assert.ok(!/[\uD800-\uDBFF]$/.test(emoji), 'never ends on half an emoji');
+    assert.equal(cleanChat('   '), '');
+    assert.equal(cleanChat(42), '');
+    assert.equal(cleanChat(undefined), '');
+});
+
+test('chat: sent to everyone with the sender\'s seat and name, numbered, rate-limited', () => {
+    const t = new Table();
+    const ana = t.join('Ana'), ben = t.join('Ben');
+    t.send(ana, { type: 'chat', text: '  ¿Listos?  ' });
+    assert.deepEqual(ben.chat, [{ type: 'chat', n: 1, seat: 0, name: 'Ana', text: '¿Listos?' }]);
+    assert.equal(ana.chat.length, 1, 'the sender sees it too');
+    t.send(ana, { type: 'chat', text: 'too soon' });       // within the gap: dropped
+    assert.equal(ben.chat.length, 1);
+    t.clock += CHAT_GAP_MS;
+    t.send(ana, { type: 'chat', text: 'ok now' });
+    t.send(ben, { type: 'chat', text: 'me too' });         // each player has their own gap
+    assert.deepEqual(ben.chat.map(c => [c.n, c.seat, c.text]), [[1, 0, '¿Listos?'], [2, 0, 'ok now'], [3, 1, 'me too']]);
+    t.send(ben, { type: 'chat', text: ' \u0000 ' });
+    t.send(ben, { type: 'chat' });
+    assert.deepEqual(ben.errors, ['bad-request', 'bad-request'], 'nothing to say is refused');
+    assert.equal(ben.chat.length, 3);
+});
+
+test('chat: anyone in the room, during a match too; a player without a seat has seat null', () => {
+    const t = new Table();
+    const [a, b, c, d] = ['Ana', 'Ben', 'Cy', 'Di'].map(n => t.join(n));
+    const eve = t.join('Eve');                                // the table is full
+    assert.equal(eve.seat, null);
+    t.send(eve, { type: 'chat', text: 'mirando' });
+    assert.deepEqual(a.chat.at(-1), { type: 'chat', n: 1, seat: null, name: 'Eve', text: 'mirando' });
+    t.send(a, { type: 'start' });
+    assert.equal(a.phase, 'playing');
+    t.clock += CHAT_GAP_MS;
+    t.send(c, { type: 'chat', text: '¡Capicú!' });
+    assert.equal(d.chat.at(-1).seat, 2);
+    assert.deepEqual([...a.leaks, ...b.leaks, ...c.leaks, ...d.leaks, ...eve.leaks], []);
+});
+
+test('chat: the last 20 lines are kept, sent on joining and reconnecting, and survive a reload', () => {
+    const t = new Table();
+    const ana = t.join('Ana');
+    assert.equal(ana.chatLogs, undefined, 'nothing said yet: no log sent');
+    for (let i = 1; i <= CHAT_KEEP + 5; i++) { t.clock += CHAT_GAP_MS; t.send(ana, { type: 'chat', text: `line ${i}` }); }
+    const ben = t.join('Ben');
+    const log = ben.chatLogs.at(-1);
+    assert.equal(log.length, CHAT_KEEP);
+    assert.deepEqual([log[0].n, log[0].text, log.at(-1).n], [6, 'line 6', 25]);
+    assert.equal(ana.chatLogs, undefined, 'only the one connecting gets it');
+
+    t.reload();
+    ben.connected = false; t.engine.disconnect(ben.pid); t.deliver();
+    ben.connected = true; t.engine.connect({ token: ben.token }); t.deliver();
+    assert.equal(ben.chatLogs.at(-1).at(-1).text, 'line 25', 'kept in the saved room');
+    t.clock += CHAT_GAP_MS;
+    t.send(ben, { type: 'chat', text: 'back' });
+    assert.equal(ana.chat.at(-1).n, 26, 'numbering carries on');
+
+    // Rooms saved before chat load with none.
+    const old = t.engine.snapshot(); delete old.chat; delete old.chatNext;
+    const r = RoomEngine.fromSnapshot(old);
+    assert.deepEqual([r.meta.chat, r.meta.chatNext], [[], 1]);
 });
 
 test('the app offers exactly the reactions the room accepts', () => {

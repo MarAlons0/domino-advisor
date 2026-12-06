@@ -27,6 +27,7 @@ import { aboutPlayer } from './i18n/aboutPlayer.js';
 import { RemoteGame } from './multiplayer/RemoteGame.js';
 import { MultiplayerSession } from './multiplayer/MultiplayerSession.js';
 import { LobbyUI } from './ui/LobbyUI.js';
+import { ChatUI } from './ui/ChatUI.js';
 import { HelpUI } from './ui/HelpUI.js';
 import { TipsUI } from './ui/TipsUI.js';
 import { GlossaryUI } from './ui/GlossaryUI.js';
@@ -161,6 +162,8 @@ class DominoApp {
             this._renderRematchState();
         };
         this._initReactions();
+        this.chatUI = new ChatUI(this, s);
+        s.onChat = (lines, opts) => this.chatUI.receive(lines, opts);
 
         s.onLobby = () => {
             this.lobbyUI.render();
@@ -287,7 +290,8 @@ class DominoApp {
     _initReactions() {
         this.reactBtn = document.getElementById('react-btn');
         this.reactPalette = document.getElementById('react-palette');
-        if (!this.reactBtn || !this.reactPalette) return;
+        this.reactChoices = document.getElementById('react-choices');
+        if (!this.reactBtn || !this.reactPalette || !this.reactChoices) return;
         this._renderReactionPalette();
         this.reactBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -308,8 +312,8 @@ class DominoApp {
     }
 
     _renderReactionPalette() {
-        if (!this.reactPalette) return;
-        this.reactPalette.innerHTML = REACTIONS.map(r =>
+        if (!this.reactChoices) return;
+        this.reactChoices.innerHTML = REACTIONS.map(r =>
             `<button type="button" role="menuitem" class="react-choice${r.emoji ? ' emoji' : ''}" data-reaction="${r.id}">${reactionText(r.id)}</button>`
         ).join('');
         this.reactBtn?.setAttribute('aria-label', t('mp.react'));
@@ -326,16 +330,30 @@ class DominoApp {
         const text = reactionText(id);
         if (me === null || me === undefined || !text) return;
         const local = (seat - me + 4) % 4;
-        const info = document.getElementById(`player-${local}-name`)?.parentElement;
-        if (info) {
-            info.querySelector('.reaction-bubble')?.remove();
-            const bubble = document.createElement('div');
-            bubble.className = `reaction-bubble${REACTIONS.find(r => r.id === id)?.emoji ? ' emoji' : ''}`;
-            bubble.textContent = text;
-            info.appendChild(bubble);
-            setTimeout(() => bubble.remove(), 3000);
-        }
+        this._seatBubble(local, text, REACTIONS.find(r => r.id === id)?.emoji ? 'emoji' : '', 3000);
         this.log(`${GameState.getPlayerName(local)}: ${text}`, `player-${local} reaction-entry`);
+    }
+
+    /** A chat line said now: a bubble by the sender's seat (5 s), and a line in the log. @private */
+    _showChat({ seat, name, text }) {
+        const me = this.multiplayer?.mySeat();
+        const local = seat !== null && me !== null && me !== undefined ? (seat - me + 4) % 4 : null;
+        if (local !== null) this._seatBubble(local, text, 'chat', 5000);
+        // Someone without a seat (a full table) shows by the name they chose.
+        const who = local !== null ? GameState.getPlayerName(local) : name;
+        this.log(`${who}: ${text}`, local !== null ? `player-${local} chat-entry` : 'chat-entry');
+    }
+
+    /** A bubble by a seat (local index), replacing the one there; gone after `ms`. @private */
+    _seatBubble(local, text, kind, ms) {
+        const info = document.getElementById(`player-${local}-name`)?.parentElement;
+        if (!info) return;
+        info.querySelector('.reaction-bubble')?.remove();
+        const bubble = document.createElement('div');
+        bubble.className = `reaction-bubble${kind ? ` ${kind}` : ''}`;
+        bubble.textContent = text;
+        info.appendChild(bubble);
+        setTimeout(() => bubble.remove(), ms);
     }
 
     // ---- Turn timer (host setting): a countdown on the seat whose turn it is, then a

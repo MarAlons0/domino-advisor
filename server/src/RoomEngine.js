@@ -27,9 +27,25 @@ export const TURN_TIMERS = [0, 30, 60];     // seconds; 0 = off. A nudge only �
 export const REACTIONS = ['thumbs', 'clap', 'laugh', 'wow', 'grimace', 'fire',
     'nice', 'lucky', 'yourMove', 'wellPlayed', 'ouch', 'toldYou'];
 export const REACTION_GAP_MS = 1500;        // per player; faster taps are dropped
+// Chat: free text between the people in the room (invite-only friends), kept short.
+export const MAX_CHAT = 100;                // characters
+export const CHAT_GAP_MS = 700;             // per player; faster messages are dropped (the app waits 1 s)
+export const CHAT_KEEP = 20;                // lines kept, sent to anyone who (re)connects
 
 const TILE_BY_KEY = new Map(TileSet.create().map(t => [t.toKey(), t]));
 const tileOf = (key) => TILE_BY_KEY.get(key);
+
+/**
+ * A chat line as typed: control characters, zero-width spaces and text-direction
+ * overrides out (the joiner that builds 👨‍👩‍👧 stays), spaces collapsed, max 100
+ * characters (code points, so an emoji is never split in half); '' if nothing is left.
+ */
+export function cleanChat(text) {
+    if (typeof text !== 'string') return '';
+    const s = text.replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+    return Array.from(s).slice(0, MAX_CHAT).join('').trim();
+}
 
 /** Trim a display name to printable text, max 12 characters. */
 export function cleanName(name) {
@@ -61,6 +77,8 @@ export class RoomEngine {
             ready: [],                     // playerIds ready for the next hand
             rematch: [],                   // playerIds who tapped Rematch after the match
             turnTimer: 0,                  // seconds per turn (host setting); 0 = off
+            chat: [],                      // the last CHAT_KEEP lines: {n, seat, name, text}
+            chatNext: 1,                   // number of the next line (clients skip ones they have)
             lastActivity: now(),
         };
         this.out = [];
@@ -78,6 +96,8 @@ export class RoomEngine {
         r.meta = JSON.parse(JSON.stringify(meta));
         r.meta.rematch ??= [];                 // rooms saved before v1.12
         r.meta.turnTimer ??= 0;
+        r.meta.chat ??= [];                    // rooms saved before chat (v1.27)
+        r.meta.chatNext ??= 1;
         if (r.meta.phase !== 'lobby' && r.meta.deals.length) {
             const { phase, ready } = r.meta;
             r._rebuild();
@@ -148,6 +168,7 @@ export class RoomEngine {
         this.out.push({ to: pid, msg: { type: 'welcome', playerId: pid, token: this.meta.players[pid].token, code: this.meta.code } });
         this._emitLobby();
         if (this.meta.phase !== 'lobby') this._pushSync([pid]);
+        if (this.meta.chat.length) this.out.push({ to: pid, msg: { type: 'chatLog', lines: this.meta.chat.slice() } });
         return { playerId: pid, token: this.meta.players[pid].token };
     }
 
@@ -241,6 +262,17 @@ export class RoomEngine {
                 if (t - (p.lastReactAt || 0) < REACTION_GAP_MS) return;
                 p.lastReactAt = t;
                 this.out.push({ to: 'all', msg: { type: 'reaction', seat: p.seat, id: msg.id } });
+                return;
+            }
+            case 'chat': {
+                const text = cleanChat(msg.text);
+                if (!text) return this._error(pid, 'bad-request');
+                const t = this.now();
+                if (t - (p.lastChatAt || 0) < CHAT_GAP_MS) return;
+                p.lastChatAt = t;
+                const line = { n: this.meta.chatNext++, seat: p.seat, name: p.name, text };
+                this.meta.chat = [...this.meta.chat, line].slice(-CHAT_KEEP);
+                this.out.push({ to: 'all', msg: { type: 'chat', ...line } });
                 return;
             }
             case 'replaceWithAI': {

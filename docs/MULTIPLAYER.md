@@ -1,6 +1,6 @@
 # Multiplayer (networked) — Design
 
-**Status:** complete — P1 (rooms and play) v1.10.0; P2 (Genín in multiplayer) v1.11.0; P3 (rematch, reactions, turn timer) v1.12.0, 2026-10-24. Backlog: 🔴 High "Multiplayer game".
+**Status:** complete — P1 (rooms and play) v1.10.0; P2 (Genín in multiplayer) v1.11.0; P3 (rematch, reactions, turn timer) v1.12.0, 2026-10-24; chat v1.27.0, 2026-12-06. Backlog: 🔴 High "Multiplayer game".
 
 **Decided:**
 - Networked play — each human on their own device — not hot-seat; 2–4 humans, same or opposing
@@ -22,7 +22,7 @@
 - Survive a dropped connection: rejoin the same seat.
 - Keep every player's hand secret from the others (no peeking via browser dev tools).
 
-**Not in v1:** accounts or logins, matchmaking with strangers, chat, spectators, ranked play,
+**Not in v1:** accounts or logins, matchmaking with strangers, spectators, ranked play,
 server-side history across matches.
 
 ---
@@ -140,11 +140,14 @@ a hand's last move always reaches clients before `handEnd`.
   `start` (host; after a match it starts the rematch at once), `play {tile, end}`, `pass`,
   `ready` (next hand), `rematch` (after a match; deals when every connected seated player has
   sent it), `setTimer {seconds}` (host: 0 / 30 / 60), `react {id}` (fixed ids, ≥ 1.5 s apart),
+  `chat {text}` (cleaned and cut to 100 characters, ≥ 0.7 s apart; anyone in the room),
   `replaceWithAI {seat}` (host).
 - Server → client: `welcome {playerId, token}`, `lobby {lobby}`, `sync {matchNumber, handNumber,
   yourHand, plays, counts, currentPlayer, matchScores, …}`, `played {seat, tile, end}`,
   `passed {seat}`, `handEnd {reason, points, matchScores, hands, …}`, `matchEnd {winner,
-  finalScores}`, `reaction {seat, id}`, `error {code}`. `lobby` carries `rematch` (who has
+  finalScores}`, `reaction {seat, id}`, `chat {n, seat, name, text}` (`seat` null for someone without one),
+  `chatLog {lines}` (the last 20 chat lines, sent to whoever connects; the app skips numbers it
+  has), `error {code}`. `lobby` carries `rematch` (who has
   tapped it) and `turnTimer`, and is re-sent at each hand and match end. No Genín messages: he
   runs in the browser. The turn timer has no server part: each screen counts down from when the
   turn shows there (after the AI's paced moves), so it never eats into anyone's time.
@@ -173,6 +176,7 @@ each player's browser, from their own seat's perspective).
 | **P1 — Rooms and play** ✅ v1.10.0 | `domino-rooms` Worker + `GameRoom`; lobby (create / join / seats / AI levels); `RemoteGame` adapter; seat rotation and names; AI seats at every level; reconnect. | MINOR |
 | **P2 — Genín in multiplayer** ✅ v1.11.0 | Advice, grading, hand-end card and debrief for each player, computed in their own browser from their own information; coaching kept across a reload; stats. | MINOR |
 | **P3 — Polish** ✅ v1.12.0 | Rematch when everyone taps it (host can start now); quick reactions (6 emojis + 6 phrases, fixed choices); optional turn timer (off / 30 / 60 s, a nudge only — counted on each screen, nothing is auto-played). | MINOR |
+| **Chat** ✅ v1.27.0 | Free text between the people in the room: typed at the bottom of the 😀 menu or in the Room window; a bubble by the sender's seat (5 s) and a line in the game log; the room keeps the last 20 lines (saved with the room, sent on (re)connect, so a reload keeps them). Invite-only friends, so no moderation beyond the length (100) and speed (0.7 s) limits. Messages aren't translated. | MINOR |
 
 ## How it's built
 
@@ -187,6 +191,7 @@ each player's browser, from their own seat's perspective).
 | Multiplayer mode in the app (only when the URL has `?room=`) | `docs/js/main.js` |
 | Your coaching record across a reload (current room only) | `docs/js/multiplayer/MatchHistoryStore.js` |
 | Quick reactions (same ids as the room's `REACTIONS`) | `docs/js/multiplayer/reactions.js` |
+| Chat: the message field in the 😀 menu and the Room window, the room's last 20 lines | `docs/js/ui/ChatUI.js` (bubbles and log lines: `_showChat` in `main.js`) |
 
 The engine is shared: `Game.newMatch(tiles)` / `newHand(tiles)` accept a fixed deal (for replay),
 and the browser-only lines (`i18n`, `?debug=ai`) are guarded so the same modules run on the server.

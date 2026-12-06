@@ -4,7 +4,8 @@
 //    point of view (your team cyan, opponents red), seat and AI-level controls,
 //    Start (host), "Give seat to AI" (host, after the grace period), the turn
 //    timer (host), and after a match Rematch for everyone (it deals when all have
-//    tapped it; the host can also start right away).
+//    tapped it; the host can also start right away). The room's chat shows under
+//    the room view (js/ui/ChatUI.js).
 // See docs/MULTIPLAYER.md.
 
 import { t, i18n } from '../i18n/i18n.js';
@@ -54,6 +55,10 @@ export class LobbyUI {
 
     render() {
         if (!this.body) return;
+        // The room's chat sits under the room view, once you're in it under a name.
+        const s = this.session;
+        this.app.chatUI?.setVisible(this.mode === 'room' && !!s && !!MultiplayerSession.savedName
+            && s.status !== 'gone' && s.status !== 'replaced');
         if (this.mode === 'entry') return this._renderEntry();
         return this._renderRoom();
     }

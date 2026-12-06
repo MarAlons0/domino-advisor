@@ -14,6 +14,7 @@ const WS_URL = ROOMS_URL.replace(/^http/, 'ws');
 const CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 const NAME_KEY = '7fichas_mp_name';
 const RETRY_MS = [500, 1000, 2000, 4000, 8000];
+export const CHAT_KEEP = 20;      // as the room server keeps
 
 export class MultiplayerSession {
     /** The room code in the page URL (…/?room=K7Q2XM), or null. */
@@ -59,6 +60,8 @@ export class MultiplayerSession {
         this.onStatus = null;     // (status)
         this.onError = null;      // (code)
         this.onReaction = null;   // ({seat, id}) — shown at once, not queued behind paced AI moves
+        this.chatLines = [];      // the room's last chat lines, oldest first: {n, seat, name, text}
+        this.onChat = null;       // (newLines, {fromLog}) — fromLog: sent on (re)connecting, not just said
         game.send = (msg) => this.send(msg);
         game.store = new MatchHistoryStore(code);
     }
@@ -109,13 +112,30 @@ export class MultiplayerSession {
                 return this.onError?.(msg.code);
             case 'reaction':
                 return this.onReaction?.(msg);
+            case 'chat':
+                return this._addChat([msg], false);
+            case 'chatLog':
+                return this._addChat(msg.lines || [], true);
             default:
                 return this.game.receive(msg);
         }
     }
 
+    /** @returns {boolean} whether it went out (not while connecting or reconnecting) */
     send(msg) {
-        if (this.ws && this.ws.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
+        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return false;
+        this.ws.send(JSON.stringify(msg));
+        return true;
+    }
+
+    /** Chat lines from the room, kept in order; ones already here (a reconnect's log) are skipped. @private */
+    _addChat(lines, fromLog) {
+        const last = this.chatLines.at(-1)?.n ?? 0;
+        const fresh = lines.filter(l => l && Number.isInteger(l.n) && l.n > last && typeof l.text === 'string')
+            .map(({ n, seat, name, text }) => ({ n, seat: Number.isInteger(seat) ? seat : null, name: String(name ?? ''), text }));
+        if (!fresh.length) return;
+        this.chatLines = [...this.chatLines, ...fresh].slice(-CHAT_KEEP);
+        this.onChat?.(fresh, { fromLog });
     }
 
     _setStatus(s) {
@@ -140,6 +160,8 @@ export class MultiplayerSession {
     rematch() { this.send({ type: 'rematch' }); }
     setTimer(seconds) { this.send({ type: 'setTimer', seconds }); }
     react(id) { this.send({ type: 'react', id }); }
+    /** @returns {boolean} sent (the room cleans it and caps it at 100 characters) */
+    chat(text) { return this.send({ type: 'chat', text: String(text ?? '') }); }
 
     /** Players at the table who haven't tapped Rematch yet (connected humans). */
     rematchWaitingFor() {

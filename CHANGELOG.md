@@ -3,6 +3,28 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.27.0] – 2026-12-06
+
+### Added
+- **Chat in Play with friends.** Type a message to the people at your table, up to 100 characters. There are two places to write:
+  - **At the table:** the bottom of the 😀 menu (now *Reactions and chat*) has a message field. Type and press *Send* or Enter; the menu closes, and so does the phone keyboard, so the table shows again.
+  - **In the Room window:** a chat under the seats, so you can talk while you wait for the host to start, or any time from *Room*.
+- A message pops up by the sender's seat for 5 seconds (it wraps, like a speech bubble) and goes in the *Game Log* with their name. The Room window lists the room's last 20 messages, and they're still there after a reload or a dropped connection.
+- Messages show exactly as typed, in whatever language people write. Only the field, the button and the empty-chat note follow the language picked.
+- Help → *Play with friends* → **Reactions, chat and timer** explains it, and the Help index asks "Send a reaction or a message, or set a turn timer".
+
+### Under the hood
+- **Rooms server** (`server/src/RoomEngine.js`, needs a `domino-rooms` deploy before the app): a `chat {text}` message from anyone in the room, seated or not. The text is cleaned by `cleanChat`: control characters, zero-width spaces and text-direction overrides out (the joiner that builds 👨‍👩‍👧 stays), spaces collapsed, cut to 100 characters without splitting an emoji. One line per player every 0.7 s; faster ones are dropped. It goes to everyone as `chat {n, seat, name, text}`. The room keeps the last 20 lines (saved with the room) and sends them as `chatLog` to whoever connects. Rooms saved before this load with an empty chat.
+- **App:** `MultiplayerSession` keeps the room's lines in order and skips numbers it already has, so a reconnect adds only what was missed. `chat(text)` sends only while connected, so a message typed while reconnecting stays in the field. New `docs/js/ui/ChatUI.js` runs both message fields and the Room window's list, which sits outside the part of the window that redraws on every room change, so typing isn't lost. The app waits 1 s between sends. Bubbles and log lines (`_showChat` in `main.js`) share `_seatBubble` with reactions. Names and messages are always shown as text, never as HTML.
+- A browser still on an older version just ignores chat messages, so mixed versions at a table don't break.
+- `docs/MULTIPLAYER.md`: chat in the protocol, the phases table and the file map, and no longer under "Not in v1".
+- Tests: `room-engine.test.mjs` (cleaning, sending, the speed limit, a player without a seat, chat during a match with hands still secret, the last 20 lines on joining, reconnecting and reloading) and the new `chat.test.mjs` (the app's ordering and dedup, sending only while connected, the page's fields and limits, texts in both languages). 103 tests.
+- Checked in the browser with two players (one on `127.0.0.1`, one on `localhost`) against the local rooms server:
+  - Chatting in the Room window before the match, and a late joiner seeing the earlier lines.
+  - Chatting from the 😀 menu during the match, with bubbles at the right seats and log lines on both screens.
+  - A reload keeping all the lines without repeating them.
+  - Markup shown as text, both languages, and the phone layout of the menu and the Room window.
+
 ## [1.26.2] – 2026-12-06
 
 ### Changed
