@@ -3,6 +3,16 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.25.1] – 2026-12-05
+
+### Fixed
+- **The game log and the end-of-hand card say "you" correctly.** Lines about you put "You" in front of the verb meant for the others: "You has the double-six and starts", "You plays [6|4]", "You passes". In Spanish they read "Tú juega", "Tú pasa", "¡Tú se va!", "Tú cerró el juego". They now read "You have the double-six and start", "You play", "You pass" ("Tienes el doble seis y comienzas", "Juegas", "Pasas", "¡Te vas!", "Cerraste el juego"). The other players' lines are unchanged.
+- **Play with friends switches language while it's open.** The first window (your name, Create a room, Join) stayed in the old language until you closed and reopened it. It now redraws at once, keeping the name or code you were typing, and an error note under the buttons changes language too. The room view already did this; LobbyUI now handles the redraw for both views.
+
+### Under the hood
+- `docs/js/i18n/aboutPlayer.js`: `aboutPlayer(key, seat, …)` picks the version of a line for you (`YOU_KEYS`, e.g. `log.plays` → `log.youPlay`) or puts the player's name in. Seat 0 is always you, in a room too.
+- `server/test/about-player.test.mjs`: each line about a player has a version for you in English and Spanish, taking the same values without the name, and the log reads right in both languages. 82 tests.
+
 ## [1.25.0] – 2026-12-05
 
 ### Added

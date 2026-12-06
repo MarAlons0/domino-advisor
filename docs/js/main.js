@@ -23,6 +23,7 @@ import { feedbackTexts } from './ui/feedbackText.js';
 import { isCapicu, matchHighlights } from './coach/MatchMoments.js';
 import { PIP_POSITIONS, createDominoElement, createDominoFromTile } from './ui/dominoRender.js';
 import { t, i18n } from './i18n/i18n.js';
+import { aboutPlayer } from './i18n/aboutPlayer.js';
 import { RemoteGame } from './multiplayer/RemoteGame.js';
 import { MultiplayerSession } from './multiplayer/MultiplayerSession.js';
 import { LobbyUI } from './ui/LobbyUI.js';
@@ -177,7 +178,6 @@ class DominoApp {
             this._renderReactionPalette();
             this._renderRematchState();
             this._applyTableLabels();
-            if (this.lobbyUI.isOpen()) this.lobbyUI.render();
         });
 
         this.lobbyUI.openRoom();
@@ -260,7 +260,7 @@ class DominoApp {
             else this._trackPass(p.player, ...ends);
         }
         if (info.newMatch && info.isFirstHand) {
-            this.log(t('log.starterHasDouble', GameState.getPlayerName(info.starter)), 'system');
+            this.log(aboutPlayer('log.starterHasDouble', info.starter), 'system');
         }
         // Back to the table — a new hand, or a reconnect mid-hand (reload / lost signal).
         if (this.lobbyUI.isOpen()) this.lobbyUI.close();
@@ -687,17 +687,16 @@ class DominoApp {
         this.game.onStateChange = (state) => this.updateUI(state);
 
         this.game.onPlay = (data) => {
-            const playerName = GameState.getPlayerName(data.player);
             let msg;
             if (data.openEndsBefore) {
                 const { left, right } = data.openEndsBefore;
                 if (left === right) {
-                    msg = t('log.playsOpen', playerName, data.tile.toString(), left);
+                    msg = aboutPlayer('log.playsOpen', data.player, data.tile.toString(), left);
                 } else {
-                    msg = t('log.playsEnds', playerName, data.tile.toString(), left, right);
+                    msg = aboutPlayer('log.playsEnds', data.player, data.tile.toString(), left, right);
                 }
             } else {
-                msg = t('log.plays', playerName, data.tile.toString());
+                msg = aboutPlayer('log.plays', data.player, data.tile.toString());
             }
             this.log(msg, `player-${data.player}`);
 
@@ -716,11 +715,10 @@ class DominoApp {
         };
 
         this.game.onPass = (data) => {
-            const playerName = GameState.getPlayerName(data.player);
             const state = this.game.getState();
             const leftEnd = state.chain.leftEnd;
             const rightEnd = state.chain.rightEnd;
-            this.log(t('log.passes', playerName, leftEnd, rightEnd), `player-${data.player} pass-entry`);
+            this.log(aboutPlayer('log.passes', data.player, leftEnd, rightEnd), `player-${data.player} pass-entry`);
 
             // Show pass badge on the player's position
             this.showPassBadge(data.player);
@@ -854,8 +852,7 @@ class DominoApp {
         }
         this._startStyleHand();
 
-        const starterName = GameState.getPlayerName(state.currentPlayer);
-        this.log(t('log.starterHasDouble', starterName), 'system');
+        this.log(aboutPlayer('log.starterHasDouble', state.currentPlayer), 'system');
 
         this.updateQuizButton();
 
@@ -1345,16 +1342,15 @@ class DominoApp {
 
         let title, text;
         if (data.reason === 'domino') {
-            const playerName = GameState.getPlayerName(data.dominoPlayer);
             title = isYourTeam ? t('result.handWon') : t('result.handLost');
-            text = `${t('result.domino', playerName)}\n${t('result.dominoScore', winnerName, data.points)}`;
+            text = `${aboutPlayer('result.domino', data.dominoPlayer)}\n${t('result.dominoScore', winnerName, data.points)}`;
         } else if (data.reason === 'closed') {
-            const playerName = GameState.getPlayerName(data.closingPlayer);
+            const closer = aboutPlayer('result.closed', data.closingPlayer);
             title = isYourTeam ? t('result.handWon') : t('result.handLost');
             if (data.winningTeam === -1) {
-                text = `${t('result.closed', playerName)}\n${t('result.closedTie')}`;
+                text = `${closer}\n${t('result.closedTie')}`;
             } else {
-                text = `${t('result.closed', playerName)}\n${t('result.closedWin', winnerName)}\n${t('result.points', data.points)}`;
+                text = `${closer}\n${t('result.closedWin', winnerName)}\n${t('result.points', data.points)}`;
             }
         } else {
             title = isYourTeam ? t('result.handWon') : t('result.handLost');

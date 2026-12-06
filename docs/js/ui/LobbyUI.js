@@ -7,7 +7,7 @@
 //    tapped it; the host can also start right away).
 // See docs/MULTIPLAYER.md.
 
-import { t } from '../i18n/i18n.js';
+import { t, i18n } from '../i18n/i18n.js';
 import { MultiplayerSession } from '../multiplayer/MultiplayerSession.js';
 
 const LEVELS = ['beginner', 'experienced', 'master']; // as in Settings
@@ -27,16 +27,17 @@ export class LobbyUI {
         this.body = document.getElementById('mp-body');
         this.title = document.getElementById('mp-title');
         this.mode = 'entry';
-        this.message = '';
+        this.message = null;   // the note under the buttons: { key } or { text }
         document.getElementById('mp-close')?.addEventListener('click', () => this.close());
         this.overlay?.addEventListener('click', () => this.close());
         this.body?.addEventListener('click', (e) => this._onClick(e));
         this.body?.addEventListener('change', (e) => this._onChange(e));
+        i18n.onLanguageChange(() => { if (this.isOpen()) this._redraw(); });
     }
 
     get session() { return this.app.multiplayer || null; }
 
-    openEntry() { this.mode = 'entry'; this.message = ''; this.render(); this._show(); }
+    openEntry() { this.mode = 'entry'; this.message = null; this.render(); this._show(); }
     openRoom() { this.mode = 'room'; this.render(); this._show(); }
 
     _show() {
@@ -57,6 +58,16 @@ export class LobbyUI {
         return this._renderRoom();
     }
 
+    /** Redraw in the new language, keeping a name or code being typed. */
+    _redraw() {
+        const typed = ['mp-name', 'mp-code'].map(id => [id, document.getElementById(id)?.value]);
+        this.render();
+        for (const [id, value] of typed) {
+            const input = document.getElementById(id);
+            if (input && value != null) input.value = value;
+        }
+    }
+
     // ---------------------------------------------------------------- entry
     _renderEntry() {
         this.title.textContent = t('mp.title');
@@ -69,20 +80,25 @@ export class LobbyUI {
                 <input id="mp-code" class="mp-input mp-code" maxlength="6" autocapitalize="characters" placeholder="${t('mp.codePlaceholder')}">
                 <button class="mp-secondary" data-act="join">${t('mp.join')}</button>
             </div>
-            <p class="mp-message" role="status">${esc(this.message)}</p>`;
+            <p class="mp-message" role="status">${esc(this._message())}</p>`;
     }
 
     _readName() {
         const name = (document.getElementById('mp-name')?.value || '').trim().slice(0, 12);
-        if (!name) { this._say(t('mp.err.name')); return null; }
+        if (!name) { this._say('mp.err.name'); return null; }
         MultiplayerSession.savedName = name;
         return name;
     }
 
-    _say(msg) {
-        this.message = msg;
+    /** Show a note under the buttons: a translation key (redrawn in a new language), or plain text. */
+    _say(key, text = '') {
+        this.message = key ? { key } : { text };
         const el = this.body.querySelector('.mp-message');
-        if (el) el.textContent = msg;
+        if (el) el.textContent = this._message();
+    }
+
+    _message() {
+        return this.message?.key ? t(this.message.key) : (this.message?.text || '');
     }
 
     async _create(btn) {
@@ -95,15 +111,15 @@ export class LobbyUI {
         } catch {
             btn.disabled = false;
             btn.textContent = t('mp.create');
-            this._say(t('mp.err.server'));
+            this._say('mp.err.server');
         }
     }
 
     async _join() {
         if (!this._readName()) return;
         const code = (document.getElementById('mp-code')?.value || '').trim().toUpperCase();
-        if (!MultiplayerSession.isValidCode(code)) return this._say(t('mp.err.code'));
-        if (!(await MultiplayerSession.roomExists(code))) return this._say(t('mp.err.notFound'));
+        if (!MultiplayerSession.isValidCode(code)) return this._say('mp.err.code');
+        if (!(await MultiplayerSession.roomExists(code))) return this._say('mp.err.notFound');
         location.href = MultiplayerSession.roomUrl(code);
     }
 
@@ -119,7 +135,7 @@ export class LobbyUI {
                 <label class="mp-label" for="mp-name">${t('mp.name')}</label>
                 <input id="mp-name" class="mp-input" maxlength="12" autocomplete="nickname">
                 <button class="mp-primary" data-act="enter">${t('mp.joinRoom')}</button>
-                <p class="mp-message" role="status">${esc(this.message)}</p>`;
+                <p class="mp-message" role="status">${esc(this._message())}</p>`;
             return;
         }
 
@@ -215,7 +231,7 @@ export class LobbyUI {
             <div class="mp-footer">${footer}
                 <button class="mp-link" data-act="leave">${t('mp.leave')}</button>
             </div>
-            <p class="mp-message" role="status">${esc(this.message)}</p>`;
+            <p class="mp-message" role="status">${esc(this._message())}</p>`;
     }
 
     // ---------------------------------------------------------------- events
@@ -228,7 +244,7 @@ export class LobbyUI {
             case 'create': return this._create(btn);
             case 'join': return this._join();
             case 'enter':
-                if (this._readName()) { this.message = ''; this.render(); s?.connect(); }
+                if (this._readName()) { this.message = null; this.render(); s?.connect(); }
                 return;
             case 'sit': return s?.takeSeat(seat);
             case 'replace': return s?.replaceWithAI(seat);
@@ -238,8 +254,8 @@ export class LobbyUI {
             case 'leave': return s ? s.leave() : this.close();
             case 'copy':
                 navigator.clipboard?.writeText(MultiplayerSession.roomUrl(s.code))
-                    .then(() => this._say(t('mp.copied')))
-                    .catch(() => this._say(MultiplayerSession.roomUrl(s.code)));
+                    .then(() => this._say('mp.copied'))
+                    .catch(() => this._say(null, MultiplayerSession.roomUrl(s.code)));
                 return;
             case 'share':
                 navigator.share?.({ title: '7 Fichas', text: t('mp.shareText'), url: MultiplayerSession.roomUrl(s.code) }).catch(() => {});

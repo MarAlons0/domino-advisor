@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-05 (How-to Hints shipped: step-by-step tips, more "?" buttons, Memory aids switch)_
+_Last updated: 2026-12-05 ("You" in the game log and the friends window's language switch fixed)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -37,6 +37,7 @@ _Nothing open — next items come from Medium._
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **"You" in the game log; friends window language** — "You play / You pass / You have the double-six" (was "You plays…"; Spanish "Juegas", "Pasas"…), and Play with friends redraws at once on a language switch — v1.25.1
 - [x] **How-to Hints for Users** — step-by-step tips (amber numbered badge + short tip with Got it; the 💡 switch turns them all off or back on; on for new players), a "?" on Quiz Me, Stats and the end-of-hand/match cards, and one remembered **Memory aids** switch for the tile tint and pass marks (off for players who have already played) — v1.25.0
 - [x] **Pass indicators on UI (5)** — the numbers each player passed on stay by their seat as red chips until the hand ends (before, a "Pass" badge flashed for 4 s and the pass was only in the log) — v1.24.0
 - [x] **Weekly Usage Statistics** — one hit per page load to the Project Dashboard's shared counter, which shows each week's visits by people other than me (who, device, browser, day and hour); personal links `?f=<name>`, `?me=1` or Settings → "Don't count my visits on this device" for my own browsers — v1.23.0
