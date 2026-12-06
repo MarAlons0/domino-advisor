@@ -1390,7 +1390,7 @@ Support optional regional scoring bonuses.
 
 ---
 
-### 9. Glossary Tooltips
+### ~~9. Glossary Tooltips~~ *(completed v1.26.0, Dec 2026)*
 **Priority:** Low
 **Complexity:** Low
 

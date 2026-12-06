@@ -3,6 +3,20 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.26.0] – 2026-12-05
+
+### Added
+- **Glossary tooltips.** The table's own words get a dotted underline the first time they show in a window: *salida, puntas, cuadrar, darle pase, firme, ahorcado, tranque, cerrar / cerrado, capicú, zapato*. Tap one (or hover it on a computer) for a one-line definition, with a **Glossary** link to Help. Tap anywhere else, or press Esc, to close it.
+  - They're marked in Genín's advice, the end-of-hand card (and its **Why?**), the table moments, the Debrief (each tab on its own) and Stats. Never on buttons, links or fields, and not in Help.
+  - Spanish too: firme, ahorcado and darle pase are Caribbean table talk not every Spanish speaker knows. The words are the same in both languages; the definitions follow the language picked.
+  - Keyboard: each term can be focused; Enter or Space opens it, Esc closes it.
+- **Help → Glossary**: every term with its definition, and a "How do I…?" entry, "What do salida, cuadrar, firme… mean?". Where Help already explained a term (salida, puntas, cerrado, capicú, zapato), the glossary uses the same wording; the others are adapted from Genín's explanations.
+
+### Under the hood
+- `docs/js/ui/GlossaryUI.js`: the terms are data (`TERMS`: id and the forms each takes, such as *cerró*, *cerraste*, *trancado*). The module finds them in the text already on the page, so no translation changed: a MutationObserver re-checks a window after it redraws, once per frame, and only the first shown occurrence of each term per window is marked. Whole words only, accents included (*cerró*, not *cerradura*), without lookbehind so older Safari still loads the module.
+- `server/test/glossary.test.mjs`: every term has English and Spanish text; the forms, whole-word matching and positions; and every term really shows up in the app's own text outside Help. 87 tests.
+- Checked in the browser in English and Spanish: Stats, Genín's advice, the end-of-hand card, every Debrief tab after a full match, the Glossary link into Help, tap outside, keyboard and hover.
+
 ## [1.25.1] – 2026-12-05
 
 ### Fixed

@@ -29,6 +29,7 @@ import { MultiplayerSession } from './multiplayer/MultiplayerSession.js';
 import { LobbyUI } from './ui/LobbyUI.js';
 import { HelpUI } from './ui/HelpUI.js';
 import { TipsUI } from './ui/TipsUI.js';
+import { GlossaryUI } from './ui/GlossaryUI.js';
 import { SuggestUI } from './ui/SuggestUI.js';
 import { SuggestionsAdminUI } from './ui/SuggestionsAdminUI.js';
 import { REACTIONS, reactionText } from './multiplayer/reactions.js';
@@ -498,6 +499,9 @@ class DominoApp {
 
         // Step-by-step tips (the 💡 in the header turns them on or off)
         this.tipsUI = new TipsUI(this);
+
+        // Glossary tooltips: the table's words (salida, cuadrar, firme…) in game text
+        this.glossaryUI = new GlossaryUI(this);
 
         // Suggestions & bugs: the 💬 button and form, and the admin inbox (from Settings)
         this.suggestUI = new SuggestUI({ getContext: () => this._suggestContext() });
