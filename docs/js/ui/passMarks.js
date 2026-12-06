@@ -26,3 +26,15 @@ export function passedNumbers(plays) {
     }
     return sets.map(set => [...set].sort((a, b) => a - b));
 }
+
+/**
+ * Memory aids (one switch under the table): tint each chain tile by who played it,
+ * and show the pass marks. Off is playing from memory, as at a real table.
+ * The saved choice ('1' / '0'), or on for a new player and off on a device whose
+ * stats show it has already played.
+ */
+export function initialMemoryAids(saved, totals) {
+    if (saved === '1' || saved === '0') return saved === '1';
+    const played = (totals?.matches?.played || 0) + (totals?.hands?.played || 0);
+    return played === 0;
+}

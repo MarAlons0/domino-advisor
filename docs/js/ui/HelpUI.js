@@ -7,7 +7,7 @@ import { t, i18n } from '../i18n/i18n.js';
 
 // [group, [[question, section id], …]] — texts under help.index.*
 const INDEX = [
-    ['start', [['startGame', 'help-start'], ['whoLeads', 'help-start'], ['aiStrength', 'help-settings'], ['language', 'help-settings']]],
+    ['start', [['startGame', 'help-start'], ['whoLeads', 'help-start'], ['aiStrength', 'help-settings'], ['language', 'help-settings'], ['stepTips', 'help-tips']]],
     ['play', [['playTile', 'help-play'], ['cantPlay', 'help-play'], ['puntas', 'help-play'], ['whoPlayed', 'help-play']]],
     ['scoring', [['domino', 'help-scoring'], ['cerrado', 'help-scoring'], ['matchPoints', 'help-scoring'], ['moments', 'help-moments']]],
     ['genin', [['askGenin', 'help-genin'], ['handCard', 'help-genin'], ['grades', 'help-grades'], ['quiz', 'help-quiz']]],

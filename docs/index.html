@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7 Fichas v1.24.0</title>
+    <title>7 Fichas v1.25.0</title>
     <meta name="theme-color" content="#00d4ff">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/styles.css?v=54">
+    <link rel="stylesheet" href="css/styles.css?v=55">
 </head>
 <body>
     <header class="app-header">
         <div class="brand">
-            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.24.0</span></h1>
+            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.25.0</span></h1>
             <p class="subtitle" data-i18n="app.subtitle">Partnership Dominoes vs. AI</p>
         </div>
         <p class="attribution"><span data-i18n="app.createdBy">Created by</span> <a href="https://looking4nature.com" target="_blank" rel="noopener">Mario Alonso</a></p>
@@ -47,6 +47,7 @@
                     <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
             </button>
+            <button id="tips-btn" class="tips-btn" type="button" title="Step-by-step tips" aria-pressed="true">💡</button>
             <button id="help-btn" class="help-btn" title="Help">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -135,7 +136,7 @@
             <div class="attribution-area">
                 <label class="attribution-toggle">
                     <input type="checkbox" id="attribution-toggle">
-                    <span data-i18n="attribution.show">Show who played each tile</span>
+                    <span data-i18n="attribution.show">Memory aids: who played each tile, and what each player passed on</span>
                 </label>
                 <div class="player-legend" id="player-legend" style="display: none;">
                     <div class="legend-item"><span class="legend-dot player-0"></span><span class="legend-label" data-i18n="player.you">You</span></div>
@@ -210,6 +211,7 @@
 
     <!-- Message Box -->
     <div class="message-box" id="message-box">
+        <button type="button" class="help-ctx message-help" data-help="help-scoring" title="Help" data-i18n-title="help.ctx" aria-label="Help">?</button>
         <img src="img/genin-celebrating.png" alt="Genín" class="genin-avatar message-genin" id="message-genin" style="display: none;">
         <h2 id="message-title">Hand Complete</h2>
         <div class="match-highlight" id="match-highlight" style="display: none;"></div>
@@ -237,7 +239,7 @@
                 <img src="img/genin-questioning.png" alt="Genín" class="genin-avatar">
                 <h2 data-i18n="quiz.title">Call Their Hand</h2>
             </div>
-            <button id="close-quiz-btn" class="close-btn">&times;</button>
+            <div class="header-actions"><button type="button" class="help-ctx" data-help="help-quiz" title="Help" data-i18n-title="help.ctx" aria-label="Help">?</button><button id="close-quiz-btn" class="close-btn">&times;</button></div>
         </div>
         <div class="quiz-content">
             <div class="quiz-target-selector">
@@ -255,7 +257,7 @@
                 <p class="picker-instructions" data-i18n="quiz.instructions">Select tiles you think they hold:</p>
                 <div class="tile-grid" id="quiz-tile-grid"></div>
                 <div class="selection-count">
-                    <span data-i18n="quiz.selected">Selected: <span id="quiz-selection-count">0</span> / <span id="quiz-target-count">7</span> tiles</span>
+                    <span id="quiz-selection">Selected: 0 / 7 tiles</span>
                 </div>
             </div>
             <div class="quiz-actions">
@@ -305,6 +307,15 @@
                     <li data-i18n="help.start.newGame" data-i18n-html><strong>New Game</strong> - Tap <em>New Game</em> below the table to deal a new match. To play with friends instead, see <a href="#help-friends">Play with Friends</a>.</li>
                     <li data-i18n="help.start.leads" data-i18n-html><strong>Who leads</strong> - In the first hand, whoever has the double six [6|6] leads with it (the <em>salida</em>). After that, the winner of the last hand leads: the player who dominoed — or, after a cerrado, the player who closed if their team won, otherwise the next player after them.</li>
                     <li data-i18n="help.start.setup" data-i18n-html><strong>Opponents and language</strong> - Choose how strong each AI player is, and English or Spanish, in <a href="#help-settings">Settings, Language &amp; Stats</a>.</li>
+                </ul>
+            </section>
+
+            <section class="help-section" id="help-tips">
+                <h3><span data-i18n="help.tips.title">Step-by-Step Tips</span><a href="#help-index" class="help-top" data-i18n="help.toIndex">↑ Index</a></h3>
+                <ul>
+                    <li data-i18n="help.tips.what" data-i18n-html><strong>What they are</strong> - New to 7 Fichas? An amber numbered badge marks the next thing to tap, with a short tip beside it.</li>
+                    <li data-i18n="help.tips.hide" data-i18n-html><strong>Hiding them</strong> - A tip goes away for good when you do what it says or tap <em>Got it</em>.</li>
+                    <li data-i18n="help.tips.switch" data-i18n-html><strong>Turning them all off or back on</strong> - Tap the 💡 at the top.</li>
                 </ul>
             </section>
 
@@ -495,7 +506,7 @@
     <div class="stats-modal" id="stats-modal">
         <div class="stats-header">
             <h2 data-i18n="stats.title">Player Stats</h2>
-            <button id="close-stats-btn" class="close-btn">&times;</button>
+            <div class="header-actions"><button type="button" class="help-ctx" data-help="help-settings" title="Help" data-i18n-title="help.ctx" aria-label="Help">?</button><button id="close-stats-btn" class="close-btn">&times;</button></div>
         </div>
         <div class="stats-body">
             <div id="stats-empty" class="stats-empty" style="display:none;" data-i18n="stats.empty">Play a match to see your stats!</div>
@@ -762,7 +773,7 @@
 
     <!-- Usage counter (see js/usage.js): a classic script, so it runs before main.js -->
     <script src="js/usage.js"></script>
-    <script type="module" src="js/main.js?v=52"></script>
+    <script type="module" src="js/main.js?v=55"></script>
     <script>
       if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
         // On the first visit after a release, the previous version's service worker may have

@@ -2954,6 +2954,27 @@ button:disabled {
     }
 }
 
+/* Below this width the header buttons (right-aligned) would run into the centered title:
+   stack them under it, as on phones. */
+@media (max-width: 720px) {
+    .app-header {
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .header-buttons {
+        position: static;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .attribution {
+        position: static;
+        margin-top: 0;
+    }
+}
+
 /* Responsive - Mobile */
 @media (max-width: 480px) {
     body {
@@ -4597,3 +4618,94 @@ body.in-hand .suggest-fab,
 }
 .inbox-toggle:hover { background: #24b662; }
 .inbox-toggle.reopen, .inbox-toggle.reopen:hover { background: #33415f; color: #ddd; }
+
+/* ---- Hand-end / match-end card: "?" to Scoring, in the top-right corner ---- */
+.message-box .message-help { position: absolute; top: 12px; right: 12px; }
+
+/* ---- Step-by-step tips (ui/TipsUI.js): amber badge on the next thing to tap, tip bubble beside it ---- */
+.tips-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 17px;
+    line-height: 20px;
+    width: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s, filter 0.2s, background 0.2s;
+}
+.tips-btn:hover { background: rgba(251, 191, 36, 0.12); }
+.tips-btn.off { filter: grayscale(1); opacity: 0.45; }
+.tips-btn.off:hover { opacity: 0.8; }
+
+/* Fixed layer over every window except Suggestions (1085+) and Help (1090+). */
+.tip-badge {
+    position: fixed;
+    z-index: 1080;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fbbf24;
+    color: #1a1a2e;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    animation: tip-pulse 1.6s ease-in-out infinite;
+}
+.tip-badge[hidden], .tip-bubble[hidden] { display: none; }
+@keyframes tip-pulse { 50% { transform: scale(1.12); } }
+
+.tip-bubble {
+    position: fixed;
+    z-index: 1080;
+    box-sizing: border-box;
+    padding: 10px 12px 8px;
+    border-radius: 8px;
+    background: #0b1324;
+    color: #f5f7fb;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: left;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(251, 191, 36, 0.45);
+}
+.tip-bubble p { margin: 0; white-space: normal; }
+.tip-step { font-weight: 700; color: #fbbf24; }
+.tip-arrow {
+    position: absolute;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    background: #0b1324;
+    transform: rotate(45deg);
+    box-shadow: -1px -1px 0 rgba(251, 191, 36, 0.45);
+}
+.tip-bubble.above .tip-arrow { top: auto; bottom: -6px; box-shadow: 1px 1px 0 rgba(251, 191, 36, 0.45); }
+.tip-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 6px; }
+.tip-actions button {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    min-height: 0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.tip-ok { color: #fbbf24; }
+.tip-ok:hover { color: #fde68a; }
+
+.tip-target { outline: 2px solid #fbbf24; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tip-badge { animation: none; }
+}
+@media (max-width: 480px) {
+    .tips-btn { padding: 8px 4px; font-size: 22px; width: 34px; }
+    .tip-actions button { padding: 8px 0; }
+}

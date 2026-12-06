@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-05 (Pass indicators on UI shipped: pass marks by each seat)_
+_Last updated: 2026-12-05 (How-to Hints shipped: step-by-step tips, more "?" buttons, Memory aids switch)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -16,8 +16,6 @@ _Nothing open — next items come from Medium._
 - [ ] **Position analyzer (3)** — analyze a board position for the best plays. `[feature]`
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
 - [ ] **Re-run the max-cerrado harness numbers** — before v1.5.1 the harness dropped every match-ending hand, so the empirical maxima in [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) and the white paper (≈92 rigged / ≈78 natural) were sampled without the hands most likely to carry big hauls. Re-run `--max-cerrado` (with `--max-disparity-deals`, `--cooperative-losers`, `--random-losers --force-cerrar`) and update both docs if the maxima move. The exhaustive 103-pip ceiling (`tools/cerrado-search.js`) is unaffected. `[chore]`
-- [ ] **How-to Hints for Users** — Show how-to hints on each screen so players learn the app without leaving the game, as done in Domino Tracker. `[feature]` 🤖 2026-12-06
-  - Model on Domino Tracker v1.8.0 ("?" in every page header opens the manual at that page's section). Related: Glossary tooltips (9).
 
 ## 🟢 Low / Nice to have
 - [ ] **Cross-device record extras (P3)** — a QR code for the sync link, a "new code" option, deleting records nobody has synced for 2 years, and keeping several open tabs in step (`storage` event). See [docs/CROSS_DEVICE_STATS.md](docs/CROSS_DEVICE_STATS.md). `[feature]`
@@ -39,6 +37,7 @@ _Nothing open — next items come from Medium._
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **How-to Hints for Users** — step-by-step tips (amber numbered badge + short tip with Got it; the 💡 switch turns them all off or back on; on for new players), a "?" on Quiz Me, Stats and the end-of-hand/match cards, and one remembered **Memory aids** switch for the tile tint and pass marks (off for players who have already played) — v1.25.0
 - [x] **Pass indicators on UI (5)** — the numbers each player passed on stay by their seat as red chips until the hand ends (before, a "Pass" badge flashed for 4 s and the pass was only in the log) — v1.24.0
 - [x] **Weekly Usage Statistics** — one hit per page load to the Project Dashboard's shared counter, which shows each week's visits by people other than me (who, device, browser, day and hour); personal links `?f=<name>`, `?me=1` or Settings → "Don't count my visits on this device" for my own browsers — v1.23.0
 - [x] **Round ? buttons on phones** — the help buttons were tall ovals on narrow screens; round again, with a 44 px tap area — v1.22.4

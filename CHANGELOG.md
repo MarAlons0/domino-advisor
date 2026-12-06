@@ -3,6 +3,30 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.25.0] – 2026-12-05
+
+### Added
+- **Step-by-step tips.** New players get an amber numbered badge on the next thing to tap, with a short tip beside it and **Got it**. Modeled on Domino Tracker's tips (its v1.17.0), with only Got it in the bubble as in its v1.20.1: turning all tips off is the 💡's job. One tip shows at a time, only on the window in front, never over Help, Settings, Stats, Quiz Me or Suggestions. A tip goes away for good once you tap Got it or do what it says.
+  - **At the table:** ① New Game → ① play a lit tile (or ① Pass when nothing fits) → ② Ask Genín → ① the **?** at the top, where Help is → ① the Memory aids switch → ① Quiz Me.
+  - **End-of-hand card:** ① Why? → ② the card's **?** ("every window has one") → ③ Continue. That **?** tip shows once, on the first window with a **?** you meet (the card, or else the Debrief).
+  - **End of match and Debrief:** ① Review Game, then ① the Debrief tabs.
+  - **Play with friends:** ① Create a room or Join, then ① send the code, ② seats, ③ Start match.
+  - **💡 in the header** turns all tips off or back on. Turning them on shows every tip again. Each device keeps its own setting. Tips start on for new players and off on a device that has already played, so regular players aren't interrupted.
+  - Help → *Getting started* has a new **Step-by-Step Tips** section and a "How do I…?" entry.
+- **More "?" buttons.** Quiz Me, Stats, and the end-of-hand and end-of-match cards now have the small **?** that opens Help at the right section (Quiz Me, Stats, Scoring).
+
+### Changed
+- **Memory aids: one switch for the table helpers.** "Show who played each tile" is now **Memory aids: who played each tile, and what each player passed on**. It turns on or off both the tile tint and the pass marks from v1.24.0. Off means playing from memory, as at a real table. Each device remembers it; before, the tint switch reset to off on every visit. It starts on for new players and off on a device that has already played, so the pass marks no longer show for experienced players unless they tick it. It isn't tied to AI strength, since that is set per seat, not for you. The "Pass" badge that flashes when someone passes still shows either way. Help → *Playing a Hand* and the *Track passes* tip explain it.
+- **The header stacks below 720 px wide.** Between about 480 and 720 px the buttons, now one more with the 💡, ran into the title. They now sit under it, as on phones.
+
+### Fixed
+- **Quiz Me's counter** showed "Selected: {0} / {1} tiles" and never counted, since v0.3.0: the translation replaced the number spans. It now reads, for example, "Selected: 2 / 5 tiles", in both languages.
+
+### Under the hood
+- `docs/js/ui/TipsUI.js`: the tips are data (`TIPS`: window, step, the element pointed at, condition, prerequisites, what counts as doing it). They read the page, so no other module calls in: a MutationObserver re-checks after changes, coalesced to one check per frame. A capturing click listener learns a tip when you do what it says. Saved in `localStorage` (`7fichas_tips`). Memory aids are saved as `7fichas_memory_aids`.
+- Tests: `server/test/tips.test.mjs` covers the starting rule, the order of tips and that every tip has English and Spanish text. A new check fails on any translation key written twice in one language: one did slip in during this work and silently showed the wrong Help entry. `pass-marks.test.mjs` covers the Memory aids starting rule. 80 tests.
+- Checked in the browser at desktop and phone width, in English and Spanish: every tip in a real game (to the match end and Debrief) and in a real room on the local rooms server. Also checked the Memory aids switch with pass marks, its saved choice, and a brand-new player's defaults.
+
 ## [1.24.0] – 2026-12-05
 
 ### Added

@@ -27,10 +27,14 @@ import { RemoteGame } from './multiplayer/RemoteGame.js';
 import { MultiplayerSession } from './multiplayer/MultiplayerSession.js';
 import { LobbyUI } from './ui/LobbyUI.js';
 import { HelpUI } from './ui/HelpUI.js';
+import { TipsUI } from './ui/TipsUI.js';
 import { SuggestUI } from './ui/SuggestUI.js';
 import { SuggestionsAdminUI } from './ui/SuggestionsAdminUI.js';
 import { REACTIONS, reactionText } from './multiplayer/reactions.js';
-import { passedNumbers } from './ui/passMarks.js';
+import { passedNumbers, initialMemoryAids } from './ui/passMarks.js';
+
+// Memory aids switch, saved per device ('1' on, '0' off)
+const MEMORY_AIDS_KEY = '7fichas_memory_aids';
 
 // Check for debug mode via URL parameter (?debug=ai)
 const DEBUG_AI = new URLSearchParams(window.location.search).get('debug') === 'ai';
@@ -104,8 +108,8 @@ class DominoApp {
         this.quizTargetPlayer = null;
         this.quizSelectedTiles = new Set();
 
-        // Attribution toggle state
-        this.showTileAttribution = false;
+        // Memory aids (tile tint by player + pass marks); set from the saved choice in the switch's setup
+        this.memoryAids = false;
 
         // Advice bubble state
         this.adviceBubbleVisible = false;
@@ -492,6 +496,9 @@ class DominoApp {
         // Initialize help modal handlers
         this.helpUI = new HelpUI();
 
+        // Step-by-step tips (the 💡 in the header turns them on or off)
+        this.tipsUI = new TipsUI(this);
+
         // Suggestions & bugs: the 💬 button and form, and the admin inbox (from Settings)
         this.suggestUI = new SuggestUI({ getContext: () => this._suggestContext() });
         this.inboxUI = new SuggestionsAdminUI({ onOpen: () => this.settingsUI.hide() });
@@ -513,6 +520,7 @@ class DominoApp {
                 this.updateOpenEnds(state.chain);
             }
             this.updatePassMarks();
+            this.updateQuizSelectionCount();
         });
     }
 
@@ -570,8 +578,9 @@ class DominoApp {
         this.closeQuizBtn = document.getElementById('close-quiz-btn');
         this.quizContext = document.getElementById('quiz-context');
         this.quizTileGrid = document.getElementById('quiz-tile-grid');
-        this.quizSelectionCount = document.getElementById('quiz-selection-count');
-        this.quizTargetCount = document.getElementById('quiz-target-count');
+        // "Selected: 2 / 5 tiles", written whole (a translated template can't hold the number spans)
+        this.quizSelection = document.getElementById('quiz-selection');
+        this.quizTargetTiles = 7;
         this.submitQuizBtn = document.getElementById('submit-quiz-btn');
         this.skipQuizBtn = document.getElementById('skip-quiz-btn');
         this.quizResult = document.getElementById('quiz-result');
@@ -642,20 +651,27 @@ class DominoApp {
             }
         });
 
-        // Attribution toggle
+        // Memory aids: one switch for the tile tint (who played each tile) and the pass marks.
+        // Kept per device; starts on for a new player, off on a device that has already played.
         if (this.attributionToggle) {
+            let saved = null;
+            try { saved = localStorage.getItem(MEMORY_AIDS_KEY); } catch { /* storage blocked */ }
+            this._setMemoryAids(initialMemoryAids(saved, this.playerStats.get()));
             this.attributionToggle.addEventListener('change', () => {
-                this.showTileAttribution = this.attributionToggle.checked;
-                if (this.playerLegend) {
-                    this.playerLegend.style.display = this.showTileAttribution ? 'flex' : 'none';
-                }
-                // Re-render the chain with the new setting
-                const state = this.game.getState();
-                if (state && state.chain) {
-                    this.renderChain(state.chain);
-                }
+                this._setMemoryAids(this.attributionToggle.checked);
+                try { localStorage.setItem(MEMORY_AIDS_KEY, this.memoryAids ? '1' : '0'); } catch { /* per session only */ }
             });
         }
+    }
+
+    /** Turn the memory aids on or off: the switch, the color legend, the chain tint and the pass marks. */
+    _setMemoryAids(on) {
+        this.memoryAids = !!on;
+        if (this.attributionToggle) this.attributionToggle.checked = this.memoryAids;
+        if (this.playerLegend) this.playerLegend.style.display = this.memoryAids ? 'flex' : 'none';
+        const state = this.game?.getState();
+        if (state && state.chain) this.renderChain(state.chain);
+        this.updatePassMarks();
     }
 
     updateQuizButton() {
@@ -910,7 +926,7 @@ class DominoApp {
         let rightVal = pt.rightValue;
         if (flip && !isDouble) { leftVal = pt.rightValue; rightVal = pt.leftValue; }
         const domino = createDominoElement(leftVal, rightVal, orientation, isDouble);
-        if (this.showTileAttribution && pt.playedBy !== undefined && pt.playedBy >= 0) {
+        if (this.memoryAids && pt.playedBy !== undefined && pt.playedBy >= 0) {
             domino.classList.add('show-player', `played-by-${pt.playedBy}`);
             const indicator = document.createElement('div');
             indicator.className = `player-indicator player-${pt.playedBy}`;
@@ -1718,7 +1734,8 @@ class DominoApp {
     updatePassMarks() {
         if (!this.passMarks) return;
         const plays = this.game.getMatchHistory()?.currentHand?.plays || [];
-        const passed = passedNumbers(plays);
+        // Memory aids off: no marks (playing from memory)
+        const passed = this.memoryAids ? passedNumbers(plays) : [[], [], [], []];
         for (let i = 0; i < 4; i++) {
             const el = this.passMarks[i];
             if (!el) continue;
@@ -2018,9 +2035,7 @@ class DominoApp {
         if (this.quizTileGrid) {
             this.quizTileGrid.innerHTML = '';
         }
-        if (this.submitQuizBtn) {
-            this.submitQuizBtn.disabled = true;
-        }
+        this.updateQuizSelectionCount();
         if (this.quizResult) {
             this.quizResult.style.display = 'none';
         }
@@ -2114,9 +2129,8 @@ class DominoApp {
         }
 
         // Update target count
-        if (this.quizTargetCount) {
-            this.quizTargetCount.textContent = facts.tileCount;
-        }
+        this.quizTargetTiles = facts.tileCount;
+        this.updateQuizSelectionCount();
     }
 
     createQuizTileElement(tile) {
@@ -2150,8 +2164,8 @@ class DominoApp {
     }
 
     updateQuizSelectionCount() {
-        if (this.quizSelectionCount) {
-            this.quizSelectionCount.textContent = this.quizSelectedTiles.size;
+        if (this.quizSelection) {
+            this.quizSelection.textContent = t('quiz.selected', this.quizSelectedTiles?.size ?? 0, this.quizTargetTiles);
         }
 
         // Enable submit if at least one tile is selected

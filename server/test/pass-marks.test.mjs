@@ -2,7 +2,7 @@
 // from the hand's play history (docs/js/ui/passMarks.js).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { passedNumbers } from '../../docs/js/ui/passMarks.js';
+import { passedNumbers, initialMemoryAids } from '../../docs/js/ui/passMarks.js';
 import { Game } from '../../docs/js/engine/Game.js';
 
 const pass = (player, leftEnd, rightEnd) => ({ player, tile: null, stateSnapshot: { chainSize: 3, leftEnd, rightEnd } });
@@ -56,4 +56,12 @@ test('matches every pass the engine reports, hand by hand', () => {
     }
     assert.ok(hands > 0, 'played at least one hand');
     assert.ok(checkedPasses > 0, 'saw at least one pass');
+});
+
+test('memory aids: the saved choice, else on for a new player and off on a device that has played', () => {
+    assert.equal(initialMemoryAids(null, undefined), true);
+    assert.equal(initialMemoryAids(null, { matches: { played: 0 }, hands: { played: 0 } }), true);
+    assert.equal(initialMemoryAids(null, { matches: { played: 0 }, hands: { played: 1 } }), false);
+    assert.equal(initialMemoryAids('1', { matches: { played: 40 } }), true);
+    assert.equal(initialMemoryAids('0', null), false);
 });
