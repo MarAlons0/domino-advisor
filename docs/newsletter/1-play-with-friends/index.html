@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play with friends · Jugar con amigos · 7 Fichas</title>
+<meta name="description" content="Play a full match of 7 Fichas with your friends, each on your own phone. · Juega una partida completa de 7 Fichas con tus amigos, cada quien en su teléfono.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="7 Fichas">
+<meta property="og:title" content="Jugar con amigos · Play with friends · 7 Fichas">
+<meta property="og:description" content="La misma mesa, cada quien en su teléfono. · Same table, different phones.">
+<meta property="og:url" content="https://maralons0.github.io/domino-advisor/newsletter/1-play-with-friends/">
+<meta property="og:image" content="https://maralons0.github.io/domino-advisor/newsletter/2026-12/friends-table-es.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d4a3b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a short, friendly note from Mario to the people he plays with.
+   IDEA: an evening at the domino table: green felt, ivory tiles, the app's own team colours.
+   PICTURE: two real phone screenshots (the room, then the table) on felt.
+   COLOUR and TYPE: felt green, ivory, white paper; cyan for this issue (friends), amber for the one button. Fredoka + system sans.
+   LAYOUT: phone-first single column; language switch at the top; one call to action. */
+:root{--felt:#0d4a3b;--felt2:#13604d;--ink:#1c2421;--muted:#5b6763;--cyan:#0aa4c2;--amber:#f2a516;--paper:#fff;--line:#e6e1d3;--sand:#f6f3ea}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#0a3a2f radial-gradient(circle at 50% 0,#11553f,#0a3a2f 60%) fixed;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:16px 12px 32px}
+.card{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero{background:var(--felt) radial-gradient(ellipse at 50% 0%,var(--felt2),var(--felt) 75%);color:#fff;text-align:center;padding:18px 22px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:700 16px/1 Fredoka,"Trebuchet MS",Arial,sans-serif}
+.lang{display:flex;background:#0a3d31;border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;line-height:1;color:#bfe6dc;padding:9px 13px;border-radius:999px;min-height:16px}
+.lang button[aria-pressed=true]{background:var(--cyan);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.kicker{margin-top:24px;font-weight:600;font-size:12px;line-height:1;color:var(--amber)}
+h1{margin:10px 0 0;font:600 clamp(34px,9vw,44px)/1.05 Fredoka,"Trebuchet MS",Arial,sans-serif;text-wrap:balance}
+.sub{margin:8px 0 0;font-weight:500;font-size:18px;line-height:1.4;color:#7fd8ea}
+.intro{margin:14px auto 0;max-width:440px;font-size:17px;color:#d6efe8}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--felt) radial-gradient(circle at 30% 20%,var(--felt2),var(--felt) 70%);margin:20px 16px 0;padding:14px;border-radius:18px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#0a3d31}
+.shots figcaption{margin-top:8px;font-size:13px;line-height:1.35;color:#bfe6dc;text-align:center}
+.sec{padding:22px 24px 0}
+h2{margin:0;font:600 22px/1.15 Fredoka,"Trebuchet MS",Arial,sans-serif}
+ol.steps{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 10px 44px;color:var(--muted)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--cyan);color:#fff;font:700 15px/30px Fredoka,Arial,sans-serif;text-align:center}
+ul.facts{margin:12px 0 0;padding:0;list-style:none}
+ul.facts li{position:relative;padding:5px 0 5px 20px;color:var(--muted)}
+ul.facts li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+strong{color:var(--ink)}
+.note{margin:4px 0 0;padding:12px 14px;background:var(--sand);border-radius:12px;color:var(--muted);font-size:15px}
+.cta{text-align:center;padding:26px 24px 6px}
+.cta a{display:inline-block;background:var(--amber);color:var(--ink);font:700 19px/1 Fredoka,"Trebuchet MS",Arial,sans-serif;padding:18px 36px;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 #b97c08}
+.cta a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.cta p{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sign{text-align:center;padding:18px 24px 22px}
+.sign .name{font:600 20px/1.3 Fredoka,"Trebuchet MS",Arial,sans-serif}
+.next{background:var(--sand);padding:14px 24px;text-align:center;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:360px){.shots{grid-template-columns:1fr;margin:18px 12px 0}.sec{padding-inline:18px}}
+@media(prefers-reduced-motion:no-preference){.cta a{transition:transform .15s}.cta a:active{transform:translateY(2px)}}
+</style></head>
+<body>
+<div class="wrap">
+
+<article class="card" id="es" lang="es">
+  <header class="hero">
+    <div class="top"><span class="brand">7 Fichas</span>
+      <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div>
+    <div class="kicker">Número 1 · diciembre 2026</div>
+    <h1>Jugar con amigos</h1>
+    <p class="sub">La misma mesa, cada quien en su teléfono.</p>
+    <p class="intro">Ya puedes jugar una partida completa con tus amigos, cada quien en su teléfono o computadora, estén donde estén.</p>
+  </header>
+  <div class="shots">
+    <figure><img src="https://maralons0.github.io/domino-advisor/newsletter/2026-12/friends-room-es.jpg" alt="La ventana de la sala: el código, Carmen de pareja, Luis y una IA Experimentada de rivales, y Empezar la partida" width="250" loading="eager"><figcaption>La sala: comparte el código y escojan asientos.</figcaption></figure>
+    <figure><img src="https://maralons0.github.io/domino-advisor/newsletter/2026-12/friends-table-es.jpg" alt="En la mesa: reacciones junto a cada asiento, ¡Buena! de Carmen, un emoji riendo de Luis y ¡Dale, juega! tuyo" width="250" loading="lazy"><figcaption>En la mesa, con reacciones rápidas.</figcaption></figure>
+  </div>
+  <section class="sec">
+    <h2>Arma tu mesa en 3 pasos</h2>
+    <ol class="steps">
+      <li>Abre 7 Fichas y toca <strong>👥</strong>.</li>
+      <li>Escribe tu nombre y toca <strong>Crear una sala</strong>.</li>
+      <li>Manda el código de 6 caracteres, o toca <strong>Copiar enlace de invitación</strong>. Cuando todos estén sentados, toca <strong>Empezar la partida</strong>.</li>
+    </ol>
+    <p class="note">¿Un amigo te mandó un código? Escríbelo y toca <strong>Unirse</strong>.</p>
+  </section>
+  <section class="sec">
+    <h2>Bueno saber</h2>
+    <ul class="facts">
+      <li>De 2 a 4 personas, de pareja o de rivales. La IA ocupa los asientos libres como Principiante, Experimentado o Maestro.</li>
+      <li>Tu mano sigue siendo secreta, y Genín aconseja a cada jugador por separado.</li>
+      <li>Reacciones rápidas, tiempo por turno opcional de 30 o 60 segundos, y <strong>Revancha</strong> con los mismos asientos.</li>
+      <li>¿Se cayó la conexión? Vuelves a tu mismo asiento con tus mismas fichas.</li>
+    </ul>
+  </section>
+  <div class="cta"><a href="https://maralons0.github.io/domino-advisor/">Abrir 7 Fichas</a><p>Luego toca 👥 para crear tu sala.</p></div>
+  <div class="sign">¡Nos vemos en la mesa!<div class="name">Mario</div></div>
+  <footer class="next">Próximo número: consejos paso a paso para aprender la app. ¿Alguna pregunta? Solo responde a mi mensaje.</footer>
+</article>
+
+<article class="card" id="en" lang="en">
+  <header class="hero">
+    <div class="top"><span class="brand">7 Fichas</span>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="es" aria-pressed="false">Español</button><button type="button" data-l="en" aria-pressed="true">English</button></div></div>
+    <div class="kicker">Issue 1 · December 2026</div>
+    <h1>Play with friends</h1>
+    <p class="sub">Same table, different phones.</p>
+    <p class="intro">You can now play a full match with your friends, each on your own phone or computer, wherever you are.</p>
+  </header>
+  <div class="shots">
+    <figure><img src="https://maralons0.github.io/domino-advisor/newsletter/2026-12/friends-room-en.jpg" alt="The room window: the room code, Carmen as partner, Luis and an Experienced AI as opponents, and Start match" width="250" loading="lazy"><figcaption>The room: share the code and pick seats.</figcaption></figure>
+    <figure><img src="https://maralons0.github.io/domino-advisor/newsletter/2026-12/friends-table-en.jpg" alt="At the table: reactions by each seat, Nice! from Carmen, a laughing emoji from Luis and Your move! from you" width="250" loading="lazy"><figcaption>At the table, with quick reactions.</figcaption></figure>
+  </div>
+  <section class="sec">
+    <h2>Set up your table in 3 steps</h2>
+    <ol class="steps">
+      <li>Open 7 Fichas and tap <strong>👥</strong>.</li>
+      <li>Type your name and tap <strong>Create a room</strong>.</li>
+      <li>Send the 6-character code, or tap <strong>Copy invite link</strong>. When everyone is seated, tap <strong>Start match</strong>.</li>
+    </ol>
+    <p class="note">Got a code from a friend? Type it and tap <strong>Join</strong>.</p>
+  </section>
+  <section class="sec">
+    <h2>Good to know</h2>
+    <ul class="facts">
+      <li>2 to 4 people, as partners or opponents. The AI fills any empty seat at Beginner, Experienced or Master.</li>
+      <li>Your hand stays secret, and Genín coaches each player privately.</li>
+      <li>Quick reactions, an optional 30 or 60 second turn timer, and <strong>Rematch</strong> with the same seats.</li>
+      <li>Dropped connection? You come back to the same seat with the same hand.</li>
+    </ul>
+  </section>
+  <div class="cta"><a href="https://maralons0.github.io/domino-advisor/">Open 7 Fichas</a><p>Then tap 👥 to start your room.</p></div>
+  <div class="sign">See you at the table,<div class="name">Mario</div></div>
+  <footer class="next">Next issue: step-by-step tips for learning the app. Questions? Just reply to my message.</footer>
+</article>
+
+</div>
+<script>
+{
+  const cards = {es: document.getElementById('es'), en: document.getElementById('en')};
+  const show = l => {
+    for (const k in cards) cards[k].hidden = k !== l;
+    document.documentElement.lang = l;
+    document.title = l === 'es' ? 'Jugar con amigos · 7 Fichas' : 'Play with friends · 7 Fichas';
+    try { localStorage.setItem('7fichas_nl_lang', l); } catch (e) {}
+  };
+  let start = location.hash === '#en' || location.hash === '#es' ? location.hash.slice(1) : null;
+  if (!start) { try { start = localStorage.getItem('7fichas_nl_lang'); } catch (e) {} }
+  if (start !== 'es' && start !== 'en') start = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+  show(start);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.l);
+    const other = cards[b.dataset.l].querySelector('.lang button[data-l="' + b.dataset.l + '"]');
+    if (other) other.focus();
+    window.scrollTo(0, 0);
+  }));
+}
+</script>
+</body></html>
