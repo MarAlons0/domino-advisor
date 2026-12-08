@@ -1,6 +1,6 @@
 # Position analyzer (backlog item 3) — design
 
-> **Status:** design draft, 2026-12-08. Nothing built yet. Open questions for Mario are in §10.
+> **Status:** phase 1 (engine) built 2026-12-08; phases 2–4 (screens, entry, imports) not started. Open questions for Mario are in §10.
 
 ## 1. What it is
 
@@ -37,31 +37,54 @@ types them.
 
 ## 3. How it works (engine)
 
-Nothing new in the AI. The analyzer replays the list through the pieces the table already uses:
+Nothing new in the AI. Built in phase 1 as `docs/js/coach/PositionAnalyzer.js`
+(`analyzePosition(position, {iterations})`, plain data in and out, no DOM). The analyzer replays
+the list through the pieces the table already uses:
 
-1. **Build the state.** `HandTracker.initHand(yourHand)` and a `PlayerView` for your seat, then
-   for each entry `recordPlay` or `recordPass` plus `PlayerView.recordPlayObservation`, which is
-   the same feed `main.js` gives them during a hand. The chain is built with `Chain`.
-2. **Fill the hidden hands with one sample.** `GameState.hands` needs tiles for the other three
-   seats, and we don't know them. Take one deal from `PlayerView._sampleValidDeals(1)` so the
-   sizes and known voids are right. The search resamples every iteration
-   (`ISMCTSGameState.cloneAndRandomize`), so this placeholder doesn't steer the result.
-3. **Search.** `SmartAI._chooseMoveForGrading` runs the Master pipeline with 2,000 iterations and
-   the coach reward (`'margin'`). That gives `ismctsStats` for every legal move. For the analyzer,
-   raise the budget to about 10,000 iterations, since the user waits for one answer rather than one
-   per turn (see §7).
-4. **Explain.** `scoreMove` + `StrategicExplainer` for each move; `PlayerView.getMostLikely` and
-   `getKnownFacts` for the hand-reading panel.
+1. **Rotate the table so the analyzed seat is seat 0.** `HandTracker` is built around seat 0
+   (the person at the table), and Play with friends already works this way: you are always
+   local seat 0. Teams survive the rotation (an odd seat moves to an even one, so the match score
+   is swapped), and the results come back in the caller's seat numbers.
+2. **Build the state.** `HandTracker.initHand(yourHand)`, four `PlayerView`s and a `SmartAI`,
+   then for each entry `recordPlay` or `recordPass` plus `PlayerView.recordPlayObservation`. That's
+   the same feed `main.js` gives them during a hand. Every entry is checked (turn order, fits an
+   end, not already played, a pass only with nothing to play, no play a seat's own passes rule out,
+   [6|6] on the first salida, hand not over) and a bad one throws a `PositionError` with a code
+   and the move's index.
+3. **The other three hands are `HiddenHand`s** (tile counts only), as in Play with friends. The
+   first draft proposed one sampled deal as a placeholder; `HiddenHand` is better because nothing
+   can mistake it for real tiles, and Play with friends' test (`genin.test.mjs`) already shows the
+   search gives the same answers with it as with the whole table.
+4. **Search.** `SmartAI._chooseMoveForGrading`: the Master pipeline with the coach reward
+   (`'margin'`) at `ANALYZER_ITERATIONS` = 10,000 (never below the table's 2,000). That gives
+   `ismctsStats` for every legal move.
+5. **Explain.** Each move gets its win rate and visits, the Debrief's grade
+   (`MatchHistory.gradePlay`, the Debrief's own rule, now exported), a reason (`briefPhrase`, kept
+   as a phrase so it follows the language), the contrast with Genín's pick, and whether it closes
+   the board. Then `getKnownFacts` and `getMostLikely` for each hidden seat: tile count, numbers
+   it's out of, 3 most likely tiles.
 
-**Must not read the placeholder hands as truth.** `analyzeHumanTurn` computes the cerrar result
-from all four real hands (`closeOutcome`, "the coach sees all four hands"). The analyzer has to
-skip that and any other static rule that reads `gameState.hands[other]`, or it would report the
-random sample as fact. Step 1 of the build is an audit of `chooseMove`'s Master path for such
-reads; a test runs the same position with two different placeholder samples and checks the
-results agree within search noise.
+**Audit: the search never reads the hidden hands (phase 1).** On Master's path through
+`chooseMove`, the other seats' hands are read only for their size (`hands[p].size()`), which is
+public. The ISMCTS root copies them but resamples every iteration (`cloneAndRandomize`). The two
+places that read real pips are off that path: `analyzeHumanTurn`'s `closeOutcome` ("what closing
+would have scored", ground truth by design) and a Monte Carlo fallback that Master doesn't use. The
+analyzer calls neither.
 
-A new `docs/js/coach/PositionAnalyzer.js` holds steps 1–4 and returns plain data, with no DOM,
-so the harness and tests can call it too.
+**Tests** (`server/test/position-analyzer.test.mjs`, in `npm test`):
+- *Same answer and grade as the Debrief.* In seeded self-play, at each of your decisions the
+  analyzer, fed only your dealt hand and the moves so far, picks the move the table's grading
+  search picks, with the same win rates, and grades your play exactly as the Debrief does. A
+  3-match soak: 55 decisions, every grade represented, all identical.
+- *Any seat.* Analyzing seat s equals analyzing the same hand relabeled so s is seat 0 (36
+  positions in the soak).
+- Export my games moves, a salida, a forced [6|6], a forced pass, and 23 move lists that can't
+  happen, each refused with its code and index.
+
+One thing the tests turned up: Genín's tile probabilities are a sampled estimate, cached per
+position. So the same position can get slightly different win rates depending on whether that
+estimate was already computed (at the table) or not (in the analyzer). That's search noise, not
+different knowledge; the test clears the table's cache so both start alike.
 
 ## 4. Getting a position in
 
@@ -113,20 +136,21 @@ Entry point: a new **Analyze** item in the main menu (B), and the Analyze button
 
 ## 7. Cost
 
-Master's search plays 1,000 iterations a turn; grading plays 2,000 (+~15 ms typical per play,
-CHANGELOG 1.9.0). On that scale, about 10,000 iterations should take a second or two on a phone
-(not measured yet). It runs in a `setTimeout` slice behind a "Genín is
-thinking" note, or in a Web Worker if it blocks the page. **Measure first;** the iteration count is
-a setting, not a hard-coded number.
+Measured in phase 1 (Node, Mac): one analysis takes about 55 ms at 2,000 iterations and
+160–210 ms at 10,000. A phone is a few times slower, so about a second at 10,000. It runs behind a
+"Genín is thinking" note (a Web Worker only if it blocks the page). The iteration count is an
+option, not hard-coded.
 
-Close moves stay close: when two moves' win rates are within the search noise (about 1–2 points at
-10,000 iterations), say they're about equal rather than ranking them.
+Close moves stay close: when two moves' win rates are within the search noise, say they're about
+equal rather than ranking them. Example from the timing run: a mid-hand position's top three
+moves came out in a different order at 2,000 iterations than at 10,000, where they were within a
+point of each other (55.7 / 54.8 / 54.8%).
 
 ## 8. Build plan
 
 | Phase | What | Release |
 |---|---|---|
-| 1 | `PositionAnalyzer.js` (replay → state → search → explain), the placeholder-hands audit and tests (same result for different placeholders; replaying a Debrief move gives the grade the Debrief gave) | none (under the hood) |
+| 1 ✅ | `PositionAnalyzer.js` (rotate → replay → search → explain), the hidden-hands audit and tests (same answer and grade as the Debrief; any seat alike) — done 2026-12-08 | none (under the hood) |
 | 2 | Debrief **Analyze** buttons (entry A) + the analyzer screen | minor |
 | 3 | Setup by hand (entry B), main-menu item, Help | minor |
 | 4 | Imports (entry C): Export my games file, Domino Tracker | patch/minor |

@@ -475,3 +475,13 @@ export class MatchHistory {
         };
     }
 }
+
+/**
+ * The Debrief's grade for one play record ({tile, end, aiRecommendation,
+ * turnAnalysis}): 'optimal' | 'good' | 'questionable' | 'mistake' | null.
+ * The position analyzer (coach/PositionAnalyzer.js) grades its moves with this,
+ * so both always agree.
+ */
+export function gradePlay(record) {
+    return MatchHistory.prototype._evaluatePlay(record);
+}
