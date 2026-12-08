@@ -7,6 +7,7 @@ import { feedbackTexts } from './feedbackText.js';
 import { createDominoElement, createDominoHalf } from './dominoRender.js';
 import { t, i18n } from '../i18n/i18n.js';
 import { say } from '../i18n/phrase.js';
+import { dealtHand, positionBefore } from '../coach/DebriefPosition.js';
 
 /**
  * Minimal Markdown-to-HTML renderer for the v1.2.4 analysis output.
@@ -164,9 +165,12 @@ export class DebriefUI {
             });
         }
 
-        // Timeline: tap a row to show its full reason (one line by default)
+        // Timeline: tap a row to show its full reason (one line by default);
+        // its Analyze button opens the position analyzer at that move.
         if (this.fullMatchPlays) {
             this.fullMatchPlays.addEventListener('click', (e) => {
+                const btn = e.target.closest('.tl-analyze');
+                if (btn) { this._analyzeMove(+btn.dataset.hand, +btn.dataset.play); return; }
                 const row = e.target.closest('.timeline-row');
                 if (row) row.classList.toggle('expanded');
             });
@@ -578,7 +582,7 @@ export class DebriefUI {
         const recap = text?.detail
             ? `<details class="timeline-recap"><summary>${t('coach.why')}</summary><p>${text.detail}</p></details>`
             : '';
-        const rows = hand.plays.map(play => this._renderTimelineRow(play)).join('');
+        const rows = hand.plays.map((play, i) => this._renderTimelineRow(play, hand, i)).join('');
 
         let result = '';
         if (hand.result) {
@@ -597,8 +601,22 @@ export class DebriefUI {
             </section>`;
     }
 
-    /** One compact line: who · tile · end (or salida / passed) · grade or reason. @private */
-    _renderTimelineRow(play) {
+    /**
+     * Open the position analyzer just before a play, from the seat that played it
+     * (that seat's real hand and what it had seen; docs/POSITION_ANALYZER.md §4A).
+     * @private
+     */
+    _analyzeMove(handNumber, index) {
+        const hand = (this.matchHistory?.hands || []).find(h => h.handNumber === handNumber);
+        const req = hand && positionBefore(hand, index, { humanSeats: this.getHumanSeats?.() ?? [0] });
+        // Your plays carry the grade the Debrief gave them at the table.
+        const play = hand?.plays[index];
+        const debriefGrade = play?.isHuman && !MatchHistory.isForced(play) ? play.evaluation : null;
+        if (req && this.analyzer) this.analyzer.open({ ...req, handNumber, debriefGrade });
+    }
+
+    /** One compact line: who · tile · end (or salida / passed) · grade or reason · Analyze. @private */
+    _renderTimelineRow(play, hand = null, index = -1) {
         const isPass = play.tile === null;
         const move = isPass
             ? `<span class="tl-pass">${t('debrief.timeline.passed')}</span>`
@@ -627,10 +645,15 @@ export class DebriefUI {
             tail = `<span class="tl-reason">${note}</span>`;
         }
 
+        // Analyze: any tile played by a seat whose dealt hand is known.
+        const analyze = !isPass && this.analyzer && hand && dealtHand(hand, play.player)
+            ? `<button type="button" class="tl-analyze" data-hand="${hand.handNumber}" data-play="${index}" title="${t('analyzer.btn')}" aria-label="${t('analyzer.btn')}">🔍</button>`
+            : '';
+
         return `
             <div class="timeline-row seat-${play.player}${play.isHuman ? ' human' : ''}${weak ? ' weak' : ''}">
                 <span class="tl-player">${GameState.getPlayerName(play.player)}</span>
-                ${move}${tail}
+                ${move}${tail}${analyze}
             </div>`;
     }
 

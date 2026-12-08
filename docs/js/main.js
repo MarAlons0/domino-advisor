@@ -2,7 +2,7 @@ import { Game } from './engine/Game.js';
 import { GameState } from './models/GameState.js';
 import { SmartAI } from './ai/SmartAI.js';
 import { HandTracker } from './ai/HandTracker.js';
-import { PlayerView } from './ai/PlayerView.js';
+import { PlayerView, WITHHELD_DOUBLE } from './ai/PlayerView.js';
 import { measureSignal } from './ai/SignalProfile.js';
 import { DebriefUI } from './ui/DebriefUI.js';
 import { SettingsUI } from './ui/SettingsUI.js';
@@ -31,6 +31,7 @@ import { ChatUI } from './ui/ChatUI.js';
 import { HelpUI } from './ui/HelpUI.js';
 import { TipsUI } from './ui/TipsUI.js';
 import { GlossaryUI } from './ui/GlossaryUI.js';
+import { AnalyzerUI } from './ui/AnalyzerUI.js';
 import { SuggestUI } from './ui/SuggestUI.js';
 import { SuggestionsAdminUI } from './ui/SuggestionsAdminUI.js';
 import { REACTIONS, reactionText } from './multiplayer/reactions.js';
@@ -511,6 +512,11 @@ class DominoApp {
         // Pass quiz storage and hand tracker to debrief UI
         this.debriefUI.quizStorage = this.quizStorage;
         this.debriefUI.handTracker = this.handTracker;
+        // Debrief → Analyze: the position analyzer, with who at the table is a person
+        // (Genín reads a person's withheld doubles differently from an AI seat's).
+        this.debriefUI.analyzer = new AnalyzerUI();
+        this.debriefUI.getHumanSeats = () => [0, 1, 2, 3]
+            .filter(p => this.playerViews[0].withheldDouble[p] === WITHHELD_DOUBLE.human);
 
         // Initialize help modal handlers
         this.helpUI = new HelpUI();

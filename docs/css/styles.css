@@ -4831,3 +4831,110 @@ body.in-hand .suggest-fab,
 .mp-chat-line.mine .mp-chat-name { color: #00d4ff; }
 .mp-chat-empty { color: #8a96ab; font-size: 13px; }
 .log-entry.chat-entry { font-style: italic; }
+
+/* ============================================================
+   Position analyzer (Debrief → Analyze), over the Debrief
+   ============================================================ */
+#analyzer-overlay { z-index: 1076; }
+.analyzer-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1077; /* over the Debrief; under the glossary bubble and Help */
+    display: none;
+    flex-direction: column;
+    width: 94%;
+    max-width: 560px;
+    max-height: 92vh;
+    background: #16213e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.analyzer-modal.visible { display: flex; }
+.analyzer-modal .close-btn:hover { background: none; }
+.analyzer-sub { margin: 2px 0 0; color: #9fb4d9; font-size: 13px; }
+.analyzer-scroll { overflow-y: auto; }
+.analyzer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px 18px;
+    font-size: 13px;
+}
+.an-note { margin: 0; color: #888; font-size: 12px; }
+.an-thinking { display: flex; align-items: center; gap: 10px; color: #ddd; margin: 18px 0; }
+.an-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0, 212, 255, 0.25);
+    border-top-color: #00d4ff;
+    border-radius: 50%;
+    animation: an-spin 0.8s linear infinite;
+}
+@keyframes an-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .an-spinner { animation: none; } }
+.an-error { color: #ff6b6b; }
+.an-h { margin: 6px 0 0; color: #fff; font-size: 14px; }
+.an-sims, .an-only { margin: 0; color: #888; font-size: 12px; }
+.an-moves, .an-read { display: flex; flex-direction: column; gap: 4px; }
+.an-move {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+}
+.an-move.pick { border-left-color: #22c55e; }
+.an-move.was-played { background: rgba(255, 107, 107, 0.08); }
+.an-tile { color: #fff; white-space: nowrap; font-weight: bold; }
+.an-rate { color: #00d4ff; font-variant-numeric: tabular-nums; min-width: 3ch; }
+.an-move .play-badge { margin-left: auto; }
+.an-tag {
+    font-size: 11px;
+    color: #9fb4d9;
+    background: rgba(59, 130, 246, 0.15);
+    border-radius: 10px;
+    padding: 1px 7px;
+}
+.an-tag.played { color: #ff9b9b; background: rgba(255, 107, 107, 0.15); }
+.an-reason, .an-why { flex: 1 0 100%; color: #7f8ea3; font-size: 12px; }
+.an-why { color: #22c55e; display: none; }
+.an-move.expanded .an-why { display: block; }
+.an-again { align-self: flex-start; }
+.an-seat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.an-count { color: #ddd; }
+.an-lacks { color: #ff9b9b; }
+.an-likely { flex: 1 0 100%; padding-left: 92px; color: #7f8ea3; font-size: 12px; }
+
+/* The Analyze button on a Full Match row */
+.tl-analyze {
+    flex: 0 0 auto;
+    min-height: 0;
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    margin-left: 4px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    font-size: 13px;
+    line-height: 1;
+}
+.tl-analyze:hover, .tl-analyze:focus-visible { background: rgba(0, 212, 255, 0.12); }
+.timeline-row:not(:has(.play-badge)) .tl-analyze { margin-left: auto; }
+@media (max-width: 480px) {
+    .an-likely { padding-left: 0; }
+}

@@ -3,6 +3,23 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.28.0] – 2026-12-08
+
+### Added
+- **Analyze any move from the Debrief.** In *Full Match*, every tile played (yours, your partner's or an opponent's) has a 🔍 button. It opens the position analyzer at that moment, from that player's seat and with their real hand:
+  - **The board and the hand** before the move, with the tile actually played marked.
+  - **Every legal move** with its chance of winning, the coach's grade and the reason. The coach's pick comes first; moves within 2 points of it are marked *≈ as good*, and the tags *Played* and *Closes* show which one was played and which would close the game.
+  - **Who holds what:** each other player's tile count, the numbers they're out of, and their most likely tiles.
+  - **Run again** searches twice as long (10,000 → 20,000 → up to 40,000 runs) for a closer answer.
+  - When the deeper search grades your move differently from the Debrief, a note says so.
+  - In English and Spanish, and laid out for phones.
+
+### Under the hood
+- `docs/js/coach/PositionAnalyzer.js`: `analyzePosition(position)` rebuilds a hand from the seat, its dealt tiles and the move list, checks every move (22 kinds of bad input, each with its own error), and runs the Master grading search (the coach's own, 10,000 runs by default). The analyzed seat is turned to seat 0 and the hidden hands hold only counts, so the search can't see them. At the same run count it gives the same pick, win rates and grade as the Debrief.
+- `docs/js/coach/DebriefPosition.js` turns a Debrief hand and move into that position; `docs/js/ui/AnalyzerUI.js` is the window. `MatchHistory.js` exports `gradePlay`, the Debrief's grading rule.
+- Tests: `server/test/position-analyzer.test.mjs` (Debrief parity, relabeled seats, the Export format, bad input) and `server/test/debrief-analyze.test.mjs`.
+- Design: [docs/POSITION_ANALYZER.md](docs/POSITION_ANALYZER.md). Next is phase 3, setting up a position by hand.
+
 ## [1.27.0] – 2026-12-06
 
 ### Added

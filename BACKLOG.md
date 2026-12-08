@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-08 (Position analyzer phase 1: the engine)_
+_Last updated: 2026-12-08 (v1.28.0: Analyze any move from the Debrief)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -14,7 +14,7 @@ _Nothing open — next items come from Medium._
 - [ ] **Team-contextual play inference (0b)** — infer partner/opponent hands from play to sharpen advice. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
 - [ ] **Design of experiments for scoring weights (0d)** — structured tuning of AI scoring weights. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
 - [ ] 🚧 **Position analyzer (3)** — analyze a board position for the best plays. `[feature]`
-  - Phase 1 done (2026-12-08, no release): `docs/js/coach/PositionAnalyzer.js` analyzes any seat's turn from its dealt hand and the move list, with the same pick, win rates and grade as the Debrief (tests in `server/test/position-analyzer.test.mjs`). Next: phase 2, the Debrief **Analyze** buttons and the analyzer screen.
+  - Phase 1 done (2026-12-08, no release): `docs/js/coach/PositionAnalyzer.js` analyzes any seat's turn from its dealt hand and the move list, with the same pick, win rates and grade as the Debrief (tests in `server/test/position-analyzer.test.mjs`). Phase 2 done (2026-12-08, shipped in v1.28.0): 🔍 Analyze on every tile played in the Debrief's Full Match opens the analyzer window from that seat. Next: phase 3, setup by hand from the main menu, plus Help.
   - Design in [docs/POSITION_ANALYZER.md](docs/POSITION_ANALYZER.md): positions are entered as the hand's move list (passes and signals drive the hand-reading), analyzed with the Master grading search; Debrief "Analyze" buttons first (an AI seat's move from that seat, with its real hand), then setup by hand, then imports. Three open questions in §10.
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
 

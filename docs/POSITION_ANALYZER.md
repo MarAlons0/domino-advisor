@@ -1,6 +1,6 @@
 # Position analyzer (backlog item 3) — design
 
-> **Status:** phase 1 (engine) built 2026-12-08; phases 2–4 (screens, entry, imports) not started. Open questions for Mario are in §10.
+> **Status:** phase 1 (engine) and phase 2 (Debrief Analyze buttons + the analyzer window) built 2026-12-08; phases 3–4 (setup by hand, imports) not started. Open questions for Mario are in §10.
 
 ## 1. What it is
 
@@ -151,9 +151,35 @@ point of each other (55.7 / 54.8 / 54.8%).
 | Phase | What | Release |
 |---|---|---|
 | 1 ✅ | `PositionAnalyzer.js` (rotate → replay → search → explain), the hidden-hands audit and tests (same answer and grade as the Debrief; any seat alike) — done 2026-12-08 | none (under the hood) |
-| 2 | Debrief **Analyze** buttons (entry A) + the analyzer screen | minor |
+| 2 ✅ | Debrief **Analyze** buttons (entry A) + the analyzer screen — done 2026-12-08 (§8a) | minor |
 | 3 | Setup by hand (entry B), main-menu item, Help | minor |
 | 4 | Imports (entry C): Export my games file, Domino Tracker | patch/minor |
+
+### 8a. Phase 2 as built
+
+- **Analyze (🔍) on every tile played** in the Debrief's Full Match, yours and the AI seats', when
+  that seat's dealt hand is known. Passes have no button. `coach/DebriefPosition.js` turns a
+  Debrief move into the analyzer's position. The dealt hand comes from the kept deal, or, in Play
+  with friends (which keeps only your deal), from the seat's plays plus the hands shown at the end.
+  The people at the table are passed on, so Genín reads a person's withheld doubles as a person's.
+- **The window** (`ui/AnalyzerUI.js`) opens over the Debrief and closes with ×, Escape or a tap
+  outside, leaving the Debrief where it was. It shows:
+  - whose seat it's seen from;
+  - the open ends and that seat's tiles, with the played tile and Genín's pick marked;
+  - every legal move, Genín's pick first, with its win rate, grade, reason, a "Played" tag and
+    "Closes" for a cerrar (tap a move for the "Genín's pick: …" contrast);
+  - who holds what for the other seats: tile count, numbers they're out of, 3 likely tiles.
+  The search runs at 10,000 simulations behind a "Genín is simulating the hand…" note. **Run
+  again** doubles that, up to 40,000. Forced moves say "only one tile fits".
+- **About equal:** a move within 2 points of Genín's pick shows "≈ as good" instead of a grade.
+- **When the grades disagree:** the Debrief graded your plays during the game at 2,000
+  simulations. The window re-searches at 10,000, so a close call can come out one grade apart.
+  When it does, the window says what the Debrief gave and why they differ, rather than hide it.
+- English and Spanish; the glossary underlines work inside the window; checked at phone width.
+- Tests: `server/test/debrief-analyze.test.mjs` (every tile of a real match opens from its seat,
+  with the right tiles, ends and the played move listed; dealt hands rebuilt from the end of the
+  hand; the window's elements and texts in both languages).
+- Not yet: a Help section and the "How do I…?" entry (with phase 3, when the menu item comes).
 
 Phase 2 before 3: it needs no entry UI, it's checkable against grades the Debrief already gave,
 and it shows whether the screen is useful before the bigger setup work.

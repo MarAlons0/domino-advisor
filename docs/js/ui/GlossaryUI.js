@@ -58,6 +58,7 @@ const ROOTS = [
     '#debrief-summary',
     '#debrief-modal .tab-content',
     '#stats-body-content',
+    '#analyzer-body',
 ];
 /** Never inside these: controls, and anything already marked. */
 const SKIP = 'button, a, input, select, textarea, label, option, .term, [data-no-glossary]';
