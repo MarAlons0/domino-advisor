@@ -1,6 +1,6 @@
 # Position analyzer (backlog item 3) — design
 
-> **Status:** phase 1 (engine) and phase 2 (Debrief Analyze buttons + the analyzer window) built 2026-12-08; phases 3–4 (setup by hand, imports) not started. Open questions for Mario are in §10.
+> **Status:** phase 1 (engine) and phase 2 (Debrief Analyze buttons + the analyzer window) built 2026-12-08; phases 3–4 (setup by hand, imports) not started; phase 3 on hold until the friends' exported games come in. Open questions for Mario are in §10.
 
 ## 1. What it is
 
@@ -190,12 +190,11 @@ moves in a lost hand, ranked by how much win rate each gave up.
 ## 9. Decisions
 
 - **Debrief moves by an AI seat** are analyzed from that seat, with its real hand (Mario, 2026-12-08).
+- **Setup by hand takes the full history** (who opened, every play and pass up to the turn); no partial history for now (Mario, 2026-12-08).
 
 ## 10. Open questions for Mario
 
-1. **Unknown starting hands at a real table.** At a club table you know your 7 tiles and the play,
-   so the move list is enough. But should the setup also allow **"I don't know who opened / what
-   was passed"** (a partial history), with the analysis warning that it reads less?
+1. ~~Unknown starting hands at a real table~~ — decided: full history only (§9).
 2. **Domino Tracker format:** is there an export or a share format today, or should the Tracker
    get one that matches `MOVE_FIELDS`?
 3. **Teaching vs. answer:** show the best move at once, or first ask "what would you play?" and
