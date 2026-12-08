@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-06 (Chat in Play with friends shipped)_
+_Last updated: 2026-12-08 (max-cerrado numbers re-run; Position analyzer design)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -14,8 +14,8 @@ _Nothing open — next items come from Medium._
 - [ ] **Team-contextual play inference (0b)** — infer partner/opponent hands from play to sharpen advice. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
 - [ ] **Design of experiments for scoring weights (0d)** — structured tuning of AI scoring weights. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
 - [ ] **Position analyzer (3)** — analyze a board position for the best plays. `[feature]`
+  - Design in [docs/POSITION_ANALYZER.md](docs/POSITION_ANALYZER.md): positions are entered as the hand's move list (passes and signals drive the hand-reading), analyzed with the Master grading search; Debrief "Analyze" buttons first (an AI seat's move from that seat, with its real hand), then setup by hand, then imports. Three open questions in §10.
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
-- [ ] **Re-run the max-cerrado harness numbers** — before v1.5.1 the harness dropped every match-ending hand, so the empirical maxima in [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) and the white paper (≈92 rigged / ≈78 natural) were sampled without the hands most likely to carry big hauls. Re-run `--max-cerrado` (with `--max-disparity-deals`, `--cooperative-losers`, `--random-losers --force-cerrar`) and update both docs if the maxima move. The exhaustive 103-pip ceiling (`tools/cerrado-search.js`) is unaffected. `[chore]`
 
 ## 🟢 Low / Nice to have
 - [ ] **Cross-device record extras (P3)** — a QR code for the sync link, a "new code" option, deleting records nobody has synced for 2 years, and keeping several open tabs in step (`storage` event). See [docs/CROSS_DEVICE_STATS.md](docs/CROSS_DEVICE_STATS.md). `[feature]`
@@ -39,6 +39,7 @@ _Nothing open — next items come from Medium._
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Re-run the max-cerrado harness numbers** — with the match-ending hands counted, the maxima moved: rigged cooperative 92 → 99, rigged random 85 → 98 (4–5 pips short of the exhaustive 103, not 11), natural 74 adversarial / 82 cooperative (was 78 / 75). [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) §7 and the white paper (text, tables, Figures 2–3) updated (no release)
 - [x] **Chat in Multiplayer Games** — type a message (up to 100 characters) at the bottom of the 😀 menu or in the Room window; it pops up by your seat and goes in the game log, and the room keeps the last 20 lines across reloads — v1.27.0
 - [x] **Play with friends in the visit counter** — the first visit to each room shows in the Project Dashboard's Top pages as `friends/create` or `friends/join` (with the name from a personal link); reloads stay ordinary visits, and no extra hit is sent — v1.26.2
 - [x] **Debrief notes follow the language** — Genín's move notes in Your Plays and Full Match read in the language picked when the Debrief is shown (they stayed in the one used during play), and the Debrief redraws at once on a language switch — v1.26.1

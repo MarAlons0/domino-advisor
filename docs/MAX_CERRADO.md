@@ -189,14 +189,15 @@ Repeating for other V gives similar values in the high 80s / low 90s. The
 absolute 118 bound.
 
 > **Caveat from §7 empirical data:** the empirical losing-team pip dump under cooperative
-> play turns out to be ≈ 66 pips in the rigged 50/118 simulation, vs ~10-17 forced
+> play turns out to be ≈ 55 pips (mean) in the rigged 50/118 simulation, vs ~10-17 forced
 > plays predicted by the §4b structural analysis. The cycle argument and the
 > structural-minimum filler-matching together bound the *minimum* number of forced
 > losing-team plays, but they ignore game-flow effects: when the chain wanders into
 > non-V-end territory because of W's own non-V tile plays (or because of suboptimal
 > ordering of W's V-tile plays), the cooperative loser is forced to bridge back,
 > dumping more tiles than the bare structural minimum requires. The empirical tax
-> is **roughly 4–6× the structural prediction**.
+> is **roughly 3–5× the structural prediction** on average, though the best rigged
+> cerrars (team B dumping only 19 pips for the 99 haul) get close to it.
 
 ## 6. Two scenarios for the empirical question
 
@@ -219,15 +220,23 @@ small gap means the deal essentially decides it.
 
 ## 7. Findings (empirical)
 
-Three regimes, each 1000 self-play matches at master difficulty:
+Four harness regimes, each 1,000 self-play matches at master difficulty, re-run on
+2026-12-08 (v1.27.0). The earlier runs (v1.5.x) dropped every match-ending hand, so
+they missed the hands most likely to carry big hauls; their numbers are kept below for
+comparison. Master's play has also changed a lot since then (v1.9–v1.19), so the old→new
+moves are not due to the fix alone.
 
-| Regime | Cerrados | Max haul | Mean | Median | Loser initial mean | Loser pip dump |
+| Regime | Cerrados | Max haul (was) | Mean | Median | Loser initial mean | Loser pip dump |
 |---|---|---|---|---|---|---|
-| Natural adversarial | 2,080 / 6,006 hands | **78** | 27.9 | 27 | 86.6 | 58.8 |
-| Natural cooperative | 1,110 / 3,460 hands | **75** | 37.1 | 36 | 86.1 | 49.0 |
-| Rigged 50/118 + coop (6-partition randomized) | 549 / 1,661 hands | **92** | 54.3 | 56 | 118 (rigged) | 63.7 |
-| Rigged 50/118 + random-losers + force-cerrar | 833 / 2,383 hands | **85** | 42.6 | 42 | 117.5 (rigged) | 74.9 |
+| Natural adversarial | 2,105 / 7,795 hands | **74** (78) | 29.3 | 28 | 86.2 | 57.0 |
+| Natural cooperative | 1,346 / 4,283 hands | **82** (75) | 40.7 | 41 | 85.4 | 44.8 |
+| Rigged 50/118 + coop (6-partition randomized) | 970 / 2,514 hands | **99** (92) | 63.0 | 64 | 118 (rigged) | 55.0 |
+| Rigged 50/118 + random-losers + force-cerrar | 1,265 / 3,216 hands | **98** (85) | 50.0 | 49 | 117.5 (rigged) | 67.5 |
 | **Exhaustive search** (6 partitions × 1,000 seat splits) | n/a | **103** | n/a | n/a | 118 (rigged) | 15 (optimal) |
+
+A single maximum is one sample from the far tail. The natural adversarial max going
+*down* (78 → 74) with more hands in the sample shows how noisy it is: treat
+differences of about 5 pips between runs as noise.
 
 The exhaustive search uses [tools/cerrado-search.js](../tools/cerrado-search.js) — a recursive
 brute-force enumeration with alpha-beta upper-bound pruning. Per-partition empirical max
@@ -256,17 +265,26 @@ is exposed when it's B2's turn (forcing a pass). The team-level argument from §
 would not predict these extra passes — they come from the *seat-split* level, which the
 exhaustive search captures naturally by treating each seat's hand independently.
 
-The rigged run randomized the partition (which 2 of the 4 pip-6 tiles are in heavy)
-across all six options each hand. Breaking the rigged samples by partition group:
+The rigged runs randomize the partition (which 2 of the 4 pip-6 tiles are in heavy)
+across all six options each hand. By partition:
 
-| Partition group | Cerrados | Mean haul | Max haul | §4b theoretical ceiling |
-|---|---|---|---|---|
-| 6\|0 in heavy (3 partitions) | 289 | 52.0 | 80 | 101 |
-| 6\|0 in light (3 partitions) | 260 | 56.9 | **92** | 107–108 |
+| Heavy pip-6 pair | Coop n | Coop mean | Coop max | Random n | Random mean | Random max |
+|---|---|---|---|---|---|---|
+| {6\|0, 5\|1} | 159 | 60.9 | 92 | 230 | 43.7 | 84 |
+| {6\|0, 4\|2} | 173 | 60.1 | 92 | 225 | 47.1 | 88 |
+| {6\|0, 3\|3} | 149 | 62.9 | 96 | 222 | 47.0 | 89 |
+| {5\|1, 4\|2} | 175 | 63.4 | **99** | 181 | 54.1 | **98** |
+| {5\|1, 3\|3} | 143 | 63.1 | 91 | 221 | 53.0 | 95 |
+| {4\|2, 3\|3} | 171 | 67.7 | 97 | 186 | 57.0 | 97 |
 
-The 6|0-in-light group produced the higher mean (+4.9) and higher max (+12)
-— exactly the ranking §4b predicted. Partition {4|2, 5|1} produced the single
-highest sample (max 92).
+| Partition group | Coop n | Coop mean | Coop max | Random mean | Random max | §4b ceiling |
+|---|---|---|---|---|---|---|
+| 6\|0 in heavy (3 partitions) | 481 | 61.2 | 96 (was 80) | 45.9 | 89 | 101 |
+| 6\|0 in light (3 partitions) | 489 | 64.8 | **99** (was 92) | 54.6 | **98** | 107–108 |
+
+The 6|0-in-light group still has the higher mean and max in both rigged regimes, the
+ranking §4b predicts. Partition {4|2, 5|1} again produced the single highest sample
+(99, was 92), on V=0 with a 13-tile chain: team B dumped only 19 pips.
 
 Reproduce with:
 
@@ -279,79 +297,67 @@ node tools/tournament.js --games 1000 --max-cerrado --random-losers --force-cerr
 
 ### Reading the table
 
-- **The corrected theoretical ceilings (§4b) are 101–108 depending on partition.** The
-  v1 rigged experiment used a single fixed partition with 6|0 in heavy and topped out
-  at 92 pips (vs the corrected ceiling of 101 for that partition). The v2 rigged
-  experiment randomizes the partition across all six options to give a fair picture.
-- **Natural play caps around 75–78 pips.** Both natural regimes top out near the same
-  number despite very different mean hauls (27.9 vs 37.1). This is because the natural
-  *maximum* is driven by the rare heavy deal (the natural runs got their max from
-  100+ pip initial deals — see the by-deal table) while the natural *mean* reflects
-  the typical-deal mid-range.
-- **Cooperative play shifts the entire distribution right by ~10 pips** without moving
-  the maximum much. The defensive-play tax is mostly about *mean* haul, not max.
-- **The rigged regime nearly doubles the mean haul** (51.9 vs 27.9 adversarial) and
-  shifts the distribution from peaking at 20–29 to peaking at 50–59.
+- **The rigged harness now gets within 4 pips of the exhaustive 103.** The cooperative
+  rigged max rose from 92 to 99 and the random one from 85 to 98. The old "11-pip
+  algorithmic shortfall" of the cooperative heuristic was mostly the missing final hands.
+- **Natural play tops out around 75–82 pips.** The two natural regimes now differ by 8
+  pips of max (82 cooperative vs 74 adversarial; was 3), and by 11 pips of mean (40.7 vs
+  29.3). Some of that 8 is noise in a single maximum (see above).
+- **Cooperative play shifts the whole distribution right by ~11 pips** of mean.
+- **The rigged deal more than doubles the mean haul** (63.0 vs 29.3 adversarial) and
+  moves the peak from 20–29 to 60–69.
 
 ### Per-V breakdown (max haul observed)
 
-| V | Adversarial | Cooperative | Rigged | Theoretical (rigged deal) |
-|---|---|---|---|---|
-| 0 | 68 | 75 | 91 | 97 |
-| 1 | 78 | 71 | **92** | 91 |
-| 2 | 66 | 68 | 76 | 89 |
-| 3 | 60 | 66 | 75 | 82 |
-| 4 | 63 | 60 | 57 | (< 82) |
-| 5 | 57 | 57 | 39 | (< 82) |
-| 6 | 60 | 60 | 42 | (< 82) |
+| V | Adversarial | Cooperative | Rigged coop | Rigged random | Theoretical (rigged deal) |
+|---|---|---|---|---|---|
+| 0 | 74 | 82 | **99** | **98** | 97 |
+| 1 | 72 | 82 | 92 | 91 | 91 |
+| 2 | 69 | 70 | 96 | 87 | 89 |
+| 3 | 72 | 63 | 82 | 87 | 82 |
+| 4 | 65 | 68 | 65 | 76 | (< 82) |
+| 5 | 60 | 63 | 56 | 67 | (< 82) |
+| 6 | 54 | 60 | 41 | 61 | (< 82) |
 
-**Surprise: V=1 (92) edged out V=0 (91) in the v1 rigged sample.** Theory predicted V=0
-to dominate (101 vs ~91 for partition {6|0, 5|1}). The rigged-cooperative *means*
-still rank as theory predicts (V=0: 56.3, V=1: 53.3), but the single-observation
-maxima drifted upward at V=1 due to sample variance over the 159 V=1 cerrados vs 240
-V=0 cerrados. The takeaway is that the V=0 and V=1 ceilings are *close enough
-together* that 1000-match noise can re-order them.
+**V=0 is now on top in every regime**, as theory predicts. The v1 surprise (V=1 at 92
+edging V=0 at 91) was sample noise. The per-V "theoretical" column comes from the
+earlier §4a/§5 estimates for one fixed partition; the rigged maxima at V=0 (99) and V=2
+(96) now pass it, which only says those estimates were rough. The provable bound is the
+exhaustive 103.
 
-**V≥4 produces almost no cerrados under rigging** because team A holds too few of
-those V-tiles. The deal partition structurally constrains which V can close.
+**V≥4 produces few cerrados under rigging** (coop: 30, 5 and 6 at V=4, 5, 6) because team A
+holds too few of those V-tiles. The deal partition structurally constrains which V can close.
 
 ### Interpretation
 
 - The **structural upper bound is 118** (one team's heaviest 14 tiles, §2).
 - The **cooperative theoretical ceiling is 101–108** depending on partition (§4b).
-  The {4|2, 3|3}-in-heavy partition is best at 108.
 - The **exhaustive cooperative maximum is 103** (partition {5|1, 3|3}, specific
-  seat split, optimal play sequence). This is the *provable* upper bound under
-  optimal cooperative play — no sequence beats it for any deal in the 50/118
-  family. The 5-pip gap to the §4b theoretical is the *genuine* play-feasibility
-  tax — much smaller than the harness empirical-vs-theoretical gap suggested.
-- The **empirical ceiling under perfect deal + cooperative play is 92** in the v2
-  randomized-partition run. The 11-pip gap to the exhaustive 103 represents the
-  algorithmic shortfall of the harness's cooperative heuristic (lowest-pip + prefer-pass).
-- The **empirical ceiling under natural deals is ~75–78**, essentially independent of
-  whether the losing team is cooperative or adversarial.
+  seat split, optimal play sequence). This is the provable upper bound under optimal
+  cooperative play for the 50/118 family. The 5-pip gap to §4b is the genuine
+  play-feasibility tax.
+- The **empirical ceiling under the rigged deal is 98–99**, whether team B cooperates or
+  plays at random: 4–5 pips short of 103, not 11.
+- The **empirical ceiling under natural deals is ~75–82**.
 
-The v3 experiment (random-losers + force-cerrar under the same rigged deals) tested
-whether the 16-pip gap to theoretical was an algorithm artifact (cooperative's
-lowest-pip rule leaving haul on the table) or a structural floor. The result: **v3
-produced a *lower* max (85) than v2 cooperative (92), not higher**, conclusively
-ruling out the algorithm-artifact hypothesis. Random doesn't *preserve* high-pip
-tiles the way cooperative does (random pip dump 74.9 vs cooperative 63.7), and
-force-cerrar takes early/marginal cerrars that don't reach the high tail. The gap to
-108 is therefore **genuine play-feasibility friction** in the game's turn-order +
-chain-extension dynamics, not a measurement artifact.
+The v3 regime (random-losers + force-cerrar) was meant to tell an algorithm artifact
+from a structural floor. In the earlier runs it produced a *lower* max (85) than
+cooperative (92), which was read as ruling out the artifact. With the final hands
+included the two are level (98 vs 99), so **that test no longer separates them**. What
+it still shows is in the means: random dumps more pips (67.5 vs 55.0) and hauls less
+(50.0 vs 63.0). Both heuristics now reach about the same tail, close to the exhaustive
+optimum.
 
-The gap between the natural ceiling (~78) and the rigged ceiling (~92) quantifies how
-much pip haul is left on the table by the random deal alone — about **14 pips**, or
-roughly the equivalent of two heavy 6-tiles. The adversarial vs cooperative gap at
-natural deals (~3 pips of max haul) is small in comparison; **deal heaviness matters
-more than defensive play** for the upper tail.
+The gap between the natural ceiling (~74–82) and the rigged ceiling (~99) is about
+**17–25 pips**, two to three heavy 6-tiles. The cooperative vs adversarial gap at natural
+deals (~8 pips of max) is smaller: **deal heaviness still matters more than defensive
+play** for the upper tail, but defense matters more than the earlier runs showed.
 
 ## 8. Open questions / follow-ups
 
-- **Why is the empirical play-feasibility tax 3× the prediction?** §5's cycle argument
+- **Why is the empirical play-feasibility tax 3–5× the prediction on average?** §5's cycle argument
   counts only the *minimum* forced losing-team plays at the structural level. The
-  empirical ~66-pip dump under rigged cooperative play suggests game-flow effects (W's
+  empirical ~55-pip mean dump under rigged cooperative play suggests game-flow effects (W's
   own non-V tile plays wandering the chain end off V, forcing extra L bridge plays)
   are doing most of the work. A play-by-play trace of a near-max rigged cerrar would
   pinpoint where the tax accumulates.
