@@ -3,6 +3,15 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.28.1] – 2026-12-08
+
+### Changed
+- **Export my games opens the share sheet on phones and tablets**, so the file can go straight to Messages, Mail or WhatsApp without finding it in Downloads first. Computers still download it. Cancelling the share sheet does nothing; if sharing isn't possible (some Android browsers don't share `.json` files), the file downloads as before.
+- The hint under the button says so, and that the app never sends your games by itself (English and Spanish).
+
+### Under the hood
+- New `docs/js/ui/shareFile.js`: `shareOrDownload` uses `navigator.share` with the file when the main pointer is a touch screen (`(pointer: coarse)`) and `navigator.canShare` accepts it, otherwise the download link. `StatsUI._onExport` calls it straight from the tap. Tests in `server/test/share-file.test.mjs`.
+
 ## [1.28.0] – 2026-12-08
 
 ### Added

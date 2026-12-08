@@ -7,7 +7,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Partnership Dominoes vs. AI',
-        'app.version': 'v1.28.0',
+        'app.version': 'v1.28.1',
         'app.createdBy': 'Created by',
         'app.usageNote': 'This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept.',
 
@@ -722,7 +722,7 @@ export const translations = {
         'stats.reset.confirmLinked': 'Tap again to reset on all linked devices (badges are kept)',
         'stats.since': 'Counting since {0}',
         'stats.export': 'Export my games ({0})',
-        'stats.export.hint': 'Every move of your recent finished matches against the AI, as a file. They are kept on this device only and never sent anywhere. Reset stats doesn\'t delete them.',
+        'stats.export.hint': 'Every move of your recent finished matches against the AI, as a file. On a phone or tablet it opens the share sheet, so you can send it in a message or an email; on a computer it downloads. The games are kept on this device only, and the app never sends them by itself. Reset stats doesn\'t delete them.',
         'stats.sync.title': 'Your devices',
         'stats.sync.intro': 'Play on more than one device? Link them to keep one record: stats, badges and Your signals, with the matches from all of them.',
         'stats.sync.link': 'Link my devices',
@@ -840,7 +840,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Dominó de Parejas vs. AI',
-        'app.version': 'v1.28.0',
+        'app.version': 'v1.28.1',
         'app.createdBy': 'Creado por',
         'app.usageNote': 'Esta página cuenta las visitas con un identificador aleatorio guardado en tu navegador, sin cookies y sin guardar direcciones IP.',
 
@@ -1554,7 +1554,7 @@ export const translations = {
         'stats.reset.confirmLinked': 'Toca de nuevo para reiniciar en todos los dispositivos vinculados (las insignias se conservan)',
         'stats.since': 'Contando desde el {0}',
         'stats.export': 'Exportar mis partidas ({0})',
-        'stats.export.hint': 'Todas las jugadas de tus últimas partidas terminadas contra la IA, en un archivo. Se guardan solo en este dispositivo y nunca se envían. Reiniciar estadísticas no las borra.',
+        'stats.export.hint': 'Todas las jugadas de tus últimas partidas terminadas contra la IA, en un archivo. En un teléfono o tableta se abre el menú Compartir, para mandarlo en un mensaje o un correo; en una computadora se descarga. Las partidas se guardan solo en este dispositivo y la app nunca las envía sola. Reiniciar estadísticas no las borra.',
         'stats.sync.title': 'Tus dispositivos',
         'stats.sync.intro': '¿Juegas en más de un dispositivo? Vincúlalos para llevar un solo historial: estadísticas, insignias y Tus señales, con las partidas de todos.',
         'stats.sync.link': 'Vincular mis dispositivos',

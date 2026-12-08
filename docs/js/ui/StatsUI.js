@@ -3,6 +3,7 @@ import { SignalProfile, MIN_HANDS } from '../ai/SignalProfile.js';
 import { i18n, t } from '../i18n/i18n.js';
 import { GameLogStore } from '../stats/GameLogStore.js';
 import { SyncUI } from './SyncUI.js';
+import { shareOrDownload } from './shareFile.js';
 
 // "Your signals": the suit signals the Stats screen reports, in order.
 const STYLE_TYPES = ['leadDouble', 'lead', 'newNumber', 'cuadrar'];
@@ -152,21 +153,18 @@ export class StatsUI {
         if (hint) hint.textContent = t('stats.export.hint');
     }
 
-    /** Download the saved games as 7fichas-games-YYYY-MM-DD.json (local date). */
+    /**
+     * The saved games as 7fichas-games-YYYY-MM-DD.json (local date): the share
+     * sheet on phones and tablets, a download on computers.
+     */
     _onExport() {
         try {
             const json = GameLogStore.exportJSON(t('app.version').replace(/^v/, ''));
             const d = new Date();
             const pad = (x) => String(x).padStart(2, '0');
             const name = `7fichas-games-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
-            const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            shareOrDownload(name, json, 'application/json')
+                .catch(e => console.warn('StatsUI: export failed', e));
         } catch (e) {
             console.warn('StatsUI: export failed', e);
         }
