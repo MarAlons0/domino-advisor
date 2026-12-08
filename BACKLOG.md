@@ -17,6 +17,7 @@ _Nothing open — next items come from Medium._
   - Phase 1 done (2026-12-08, no release): `docs/js/coach/PositionAnalyzer.js` analyzes any seat's turn from its dealt hand and the move list, with the same pick, win rates and grade as the Debrief (tests in `server/test/position-analyzer.test.mjs`). Phase 2 done (2026-12-08, shipped in v1.28.0): 🔍 Analyze on every tile played in the Debrief's Full Match opens the analyzer window from that seat. Next: phase 3, setup by hand from the main menu, plus Help.
   - Design in [docs/POSITION_ANALYZER.md](docs/POSITION_ANALYZER.md): positions are entered as the hand's move list (passes and signals drive the hand-reading), analyzed with the Master grading search; Debrief "Analyze" buttons first (an AI seat's move from that seat, with its real hand), then setup by hand, then imports. Three open questions in §10.
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
+- [ ] **Commercial version of 7 Fichas** — I want to assess whether it would be a good idea to launch a version of 7 Fichas in the App Store.  How can we assess the potential and what needs to be true. How does it compare to existing apps `[idea]`
 
 ## 🟢 Low / Nice to have
 - [ ] **Cross-device record extras (P3)** — a QR code for the sync link, a "new code" option, deleting records nobody has synced for 2 years, and keeping several open tabs in step (`storage` event). See [docs/CROSS_DEVICE_STATS.md](docs/CROSS_DEVICE_STATS.md). `[feature]`
