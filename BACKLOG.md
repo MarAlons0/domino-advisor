@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-08 (v1.28.1: Export my games opens the share sheet on phones)_
+_Last updated: 2026-12-09 (Hybrid AI: human play data, step 1)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -16,6 +16,8 @@ _Nothing open — next items come from Medium._
 - [ ] 🚧 **Position analyzer (3)** — analyze a board position for the best plays. `[feature]`
   - Phase 1 done (2026-12-08, no release): `docs/js/coach/PositionAnalyzer.js` analyzes any seat's turn from its dealt hand and the move list, with the same pick, win rates and grade as the Debrief (tests in `server/test/position-analyzer.test.mjs`). Phase 2 done (2026-12-08, shipped in v1.28.0): 🔍 Analyze on every tile played in the Debrief's Full Match opens the analyzer window from that seat. Next: phase 3, setup by hand from the main menu, plus Help.
   - Design in [docs/POSITION_ANALYZER.md](docs/POSITION_ANALYZER.md): positions are entered as the hand's move list (passes and signals drive the hand-reading), analyzed with the Master grading search; Debrief "Analyze" buttons first (an AI seat's move from that seat, with its real hand), then setup by hand, then imports. Three open questions in §10.
+- [ ] 🚧 **Hybrid AI: learn from human play** — keep Master's search and heuristics and feed them how real people play: fit the test harness's personas to real players, then a small human-move model the search uses for people's seats (Master plans against how people play; Genín accounts for a human partner). Data: friends' Export my games files, kept privately outside the repo. See [docs/HUMAN_DATA.md](docs/HUMAN_DATA.md). `[feature]`
+  - Step 1 done (2026-12-09): `tools/human-data/build.js` replays every file into one row per decision (768 so far, 504 with a choice) and reports habit rates against Genín. Next: more players' files; then replace the persona placeholders, then the human-move model (needs a few thousand decisions).
 - [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
 - [ ] **Commercial version of 7 Fichas** — I want to assess whether it would be a good idea to launch a version of 7 Fichas in the App Store.  How can we assess the potential and what needs to be true. How does it compare to existing apps `[idea]`
 
@@ -27,6 +29,7 @@ _Nothing open — next items come from Medium._
   - Hypothesis test: add a `suitConsistencyBonus` flag to SmartAI that boosts moves matching the player's signaledSuits, A/B at 500 matches. If neutral → consistency is already adequately captured by `partnerSupport` + `ownSuitProtection`. If positive → there's a real signal-coordination value we're under-weighting.
   - Alternative angle: instrument human play traces (from Mario's own matches) and correlate suit-consistency rate within a hand with hand-level win rate. Self-coaching data.
 - [ ] **Explore DNN-driven AI** — investigate a neural net to replace/augment the rule-based scorer once the rule system's ceiling is in sight. `[idea]`
+  - Decided 2026-12-09 (Mario): not a full network for now, since the training data doesn't exist. The path is the hybrid above (search + heuristics enriched by human data, [docs/HUMAN_DATA.md](docs/HUMAN_DATA.md)).
   - Key challenge: corpus of quality play-by-play training data. Harness produces AI-vs-AI cheaply; strong human play is harder to source.
   - Precedent: [HowardDunn/Jamaican-Style-Dominoes-AI-Neural-Network](https://github.com/HowardDunn/Jamaican-Style-Dominoes-AI-Neural-Network) — 4-layer MLP + RL self-play, partnership variant. Cautionary: their metrics files show win rates 13–24% in 4-player games (random = 25%); the NN never clearly outperformed naive play. Useful as architecture reference, not as a result to match.
 - [ ] **Configurable AI strategy weights (1)** — expose strategy weights as settings. `[feature]`

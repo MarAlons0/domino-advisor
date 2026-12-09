@@ -34,7 +34,7 @@ const isOff = (name, w) => w === 0 && TEST_HABITS.includes(name);
 
 // Placeholder population (docs/DESIGN.md): habit strength ~ N(mean, sd),
 // clamped. holdBack is a mixture — most players don't do it, some do a lot.
-const POPULATION = {
+export const POPULATION = {
     close:          { mean: -0.1, sd: 0.25 },
     leadLongest:    { mean: 0.3,  sd: 0.25 },
     partnerSupport: { mean: 0.2,  sd: 0.2 },
@@ -42,7 +42,7 @@ const POPULATION = {
     doublesEarly:   { mean: 0.2,  sd: 0.25 },
     heavyFirst:     { mean: 0.15, sd: 0.15 },
 };
-const HOLD_BACK_SHARE = 0.25;      // players who hold back a strong suit
+export const HOLD_BACK_SHARE = 0.25;      // players who hold back a strong suit
 // Judgement noise, in points of simulated win rate: each move is picked with
 // probability ∝ exp(-(how far below the best it looks) / noise). Calibrated so
 // the population's agreement with Genín brackets Mario's 73% (docs/DESIGN.md).

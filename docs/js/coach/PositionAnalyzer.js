@@ -55,23 +55,15 @@ function parseTile(key, index) {
 }
 
 /**
- * Analyze one seat's turn.
+ * Replay a position without searching: the engine as main.js wires it, fed the
+ * moves in order, every move checked (a bad one throws a PositionError). The seat
+ * to analyze sits at local seat 0. Used by analyzePosition and by the human-data
+ * tools (docs/HUMAN_DATA.md), which read the same state the search would.
  *
- * @param {object} position
- * @param {number} position.seat - the seat to move and be analyzed (0-3; teams 0+2, 1+3)
- * @param {string[]} position.hand - that seat's 7 dealt tiles, as keys ('6-4')
- * @param {Array} [position.moves] - the hand so far, in order: [seat, tileKey|null, end]
- *        (tileKey null = a pass; end 'L'/'R'/'left'/'right', ignored on the salida).
- *        Further entries (the board ends of an Export my games move) are ignored.
- * @param {number[]} [position.matchScores] - [team 0+2, team 1+3] before this hand
- * @param {boolean} [position.isFirstHand] - first hand of the match: the salida is [6|6]
- * @param {number[]} [position.humanSeats] - seats that are people, read with the
- *        human table for withheld doubles (PlayerView.setHumanSeats). Default all four.
- * @param {object} [options]
- * @param {number} [options.iterations] - search budget (default ANALYZER_ITERATIONS)
- * @returns {object} see the end of the function
+ * @param {object} position - as analyzePosition
+ * @returns {{seat, toLocal, toSeat, ai: SmartAI, tracker: HandTracker, views: PlayerView[], state: GameState, dealt: Hand}}
  */
-export function analyzePosition(position, { iterations = ANALYZER_ITERATIONS } = {}) {
+export function replayPosition(position) {
     const { seat, hand: handKeys, moves = [], matchScores = [0, 0], isFirstHand = false,
         humanSeats = [0, 1, 2, 3] } = position;
     if (![0, 1, 2, 3].includes(seat)) throw new PositionError('bad-seat', null, String(seat));
@@ -188,6 +180,29 @@ export function analyzePosition(position, { iterations = ANALYZER_ITERATIONS } =
     if (Rules.checkHandOver(state.hands, state.consecutivePasses, state.chain).isOver) {
         throw new PositionError('hand-over', null);
     }
+
+    return { seat, toLocal, toSeat, ai, tracker, views, state, dealt };
+}
+
+/**
+ * Analyze one seat's turn.
+ *
+ * @param {object} position
+ * @param {number} position.seat - the seat to move and be analyzed (0-3; teams 0+2, 1+3)
+ * @param {string[]} position.hand - that seat's 7 dealt tiles, as keys ('6-4')
+ * @param {Array} [position.moves] - the hand so far, in order: [seat, tileKey|null, end]
+ *        (tileKey null = a pass; end 'L'/'R'/'left'/'right', ignored on the salida).
+ *        Further entries (the board ends of an Export my games move) are ignored.
+ * @param {number[]} [position.matchScores] - [team 0+2, team 1+3] before this hand
+ * @param {boolean} [position.isFirstHand] - first hand of the match: the salida is [6|6]
+ * @param {number[]} [position.humanSeats] - seats that are people, read with the
+ *        human table for withheld doubles (PlayerView.setHumanSeats). Default all four.
+ * @param {object} [options]
+ * @param {number} [options.iterations] - search budget (default ANALYZER_ITERATIONS)
+ * @returns {object} see the end of the function
+ */
+export function analyzePosition(position, { iterations = ANALYZER_ITERATIONS } = {}) {
+    const { seat, toSeat, ai, tracker, views, state } = replayPosition(position);
 
     // --- Search ---
     const hand = state.hands[0];
