@@ -41,6 +41,7 @@ _Nothing open — next items come from Medium._
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Real table vs. the app** — `tools/table-vs-app.js` puts people's app games (Export my games files, kept privately outside the repo) next to the club's Domino Tracker games, with 95% intervals: points per hand, hands per game, leading-team edge, zapatos, margins, and each person's app vs. table results. First run (2026-12-09, 19 app matches): no difference shows yet (no release)
 - [x] **Export my games opens the share sheet on phones** — on a phone or tablet the file goes straight to Messages, Mail or WhatsApp instead of Downloads; computers still download it — v1.28.1
 - [x] **Re-run the max-cerrado harness numbers** — with the match-ending hands counted, the maxima moved: rigged cooperative 92 → 99, rigged random 85 → 98 (4–5 pips short of the exhaustive 103, not 11), natural 74 adversarial / 82 cooperative (was 78 / 75). [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) §7 and the white paper (text, tables, Figures 2–3) updated (no release)
 - [x] **Chat in Multiplayer Games** — type a message (up to 100 characters) at the bottom of the 😀 menu or in the Room window; it pops up by your seat and goes in the game log, and the room keeps the last 20 lines across reloads — v1.27.0
