@@ -4,7 +4,8 @@ _Last updated: 2026-12-09 (Hybrid AI: human play data, step 1)_
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## 🔴 High
-_Nothing open — next items come from Medium._
+
+- [ ] **Play With Friends: Partner Name Color Flickers** — In Play with friends, the human partner's name color switches between blue and yellow, while their tiles stay consistently blue. `[bug]` 🤖 2026-12-10
 
 ## 🟡 Medium
 - [ ] **AI enhancements (0)** — validate any weight/strategy change with the A/B tournament harness. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
