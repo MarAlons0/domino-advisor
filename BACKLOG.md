@@ -6,6 +6,7 @@ _Last updated: 2026-12-09 (Hybrid AI: human play data, step 1)_
 ## 🔴 High
 
 - [ ] **Play With Friends: Partner Name Color Flickers** — In Play with friends, the human partner's name color switches between blue and yellow, while their tiles stay consistently blue. `[bug]` 🤖 2026-12-10
+- [ ] **Play With Friends: Pass Happens Automatically** — In Play with friends, a pass is made automatically instead of waiting for the human player to pass. `[bug]` 🤖 2026-12-10
 
 ## 🟡 Medium
 - [ ] **AI enhancements (0)** — validate any weight/strategy change with the A/B tournament harness. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
