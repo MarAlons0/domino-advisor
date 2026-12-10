@@ -64,7 +64,7 @@ test('Genín with only your information = Genín seeing the whole table', { time
         let pid;
         const route = () => { for (const o of room.drain()) if (o.to === 'all' || o.to === pid) client.receive(o.msg); };
         client.send = (msg) => { room.handle(pid, msg); route(); };
-        pid = room.connect({ name: 'Ana' }).playerId;            // the creator sits at server seat 0 = local seat 0
+        pid = room.connect({ name: 'Ana', tapsPass: true }).playerId;            // the creator sits at server seat 0 = local seat 0
         route();
         for (const seat of [1, 2, 3]) room.handle(pid, { type: 'setSeat', seat, kind: 'ai', level: 'beginner' });
         route();
@@ -111,6 +111,7 @@ test('Genín with only your information = Genín seeing the whole table', { time
         for (let step = 0; step < 5000 && room.meta.phase !== 'matchOver'; step++) {
             if (room.meta.phase === 'handOver') { client.newHand(); continue; }
             if (!client.isHumanTurn()) { await new Promise(r => setTimeout(r, 0)); continue; }
+            if (client.mustPass()) { client.pass(); continue; } // you tap Pass, as in single player
             const truthState = room.game.getState();             // the server is waiting for us: same position
             const myState = client.getState();
             assert.ok(myState.hands.slice(1).every(h => h.getTiles().length === 0), 'the browser never holds others\' tiles');
@@ -178,12 +179,13 @@ test("your analysis survives a lost connection and a reload; a rematch starts cl
     const route = () => { for (const o of room.drain()) if (o.to === 'all' || o.to === pid) client.receive(o.msg); };
     const attach = (g) => { g.send = (msg) => { room.handle(pid, msg); route(); }; };
     attach(client);
-    ({ playerId: pid, token } = room.connect({ name: 'Ana' })); route();
+    ({ playerId: pid, token } = room.connect({ name: 'Ana', tapsPass: true })); route();
     for (const seat of [1, 2, 3]) room.handle(pid, { type: 'setSeat', seat, kind: 'ai', level: 'beginner' });
     room.handle(pid, { type: 'start' }); route();
 
     let n = 0;
     const playOne = () => {
+        if (client.mustPass()) return client.pass();
         const mv = client.getValidMoves()[0];
         client.playTurn(mv.tile, mv.end, { aiRecommendation: { tile: mv.tile, end: mv.end, reasoning: 'r', score: 1 }, turnAnalysis: { marker: ++n, closeOutcome: null } });
     };
@@ -206,13 +208,13 @@ test("your analysis survives a lost connection and a reload; a rematch starts cl
 
     // Lost connection: the room re-sends the hand; your analysis stays on your plays.
     room.disconnect(pid);
-    room.connect({ name: 'Ana', token }); route(); await settleQueue();
+    room.connect({ name: 'Ana', token, tapsPass: true }); route(); await settleQueue();
     assert.deepEqual(markers(client), before, 'kept through a reconnect');
 
     // Reload: a fresh page with the saved record.
     client = new RemoteGame(); client.store = new MatchHistoryStore('KEEP'); attach(client);
     room.disconnect(pid);
-    room.connect({ name: 'Ana', token }); route(); await settleQueue();
+    room.connect({ name: 'Ana', token, tapsPass: true }); route(); await settleQueue();
     assert.deepEqual(markers(client), before, 'kept through a reload');
     const hand1 = client.getMatchHistory().hands[0];
     assert.ok(hand1.result && hand1.plays.some(p => p.evaluation), 'hand 1 restored with its result and grades');

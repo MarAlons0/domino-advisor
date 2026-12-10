@@ -1811,8 +1811,8 @@ class DominoApp {
     updateGeninAdviceVisibility(state) {
         if (!this.geninAdviceContainer) return;
 
-        // Multiplayer: the room passes for you, so ask for a playable tile instead of
-        // mustPass (getValidMoves is also empty while your move is in flight).
+        // Multiplayer: ask for a playable tile instead of !mustPass (getValidMoves
+        // is also empty while your move is in flight).
         const canPlay = this.multiplayer ? this.game.getValidMoves().length > 0 : !this.game.mustPass();
         const shouldShow = state.currentPlayer === 0 &&
                            state.gamePhase === 'playing' &&

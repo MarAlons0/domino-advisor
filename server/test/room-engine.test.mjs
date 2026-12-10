@@ -78,8 +78,8 @@ class Table {
             for (const b of targets) b.receive(o.msg);
         }
     }
-    join(name) { const b = new Bot(name); this.bots.push(b); const r = this.engine.connect({ name }); b.pid = r.playerId; this.deliver(); return b; }
-    send(b, msg) { this.engine.handle(b.pid, msg); this.deliver(); }
+    join(name, opts = {}) { const b = new Bot(name); this.bots.push(b); const r = this.engine.connect({ name, ...opts }); b.pid = r.playerId; this.deliver(); return b; }
+    send(b, msg) { if (msg.type === 'pass') b.passesSent = (b.passesSent || 0) + 1; this.engine.handle(b.pid, msg); this.deliver(); }
     reload() { this.engine = RoomEngine.fromSnapshot(this.engine.snapshot(), { now: () => this.clock }); }
     /** Humans act until the match ends (or a step limit). */
     playMatch({ reloadEvery = 0, maxSteps = 2000 } = {}) {
@@ -139,6 +139,26 @@ test('full matches: 2 humans + 2 AI and 4 humans; hands stay secret', () => {
             assert.equal(b.handEnds, t.engine.meta.deals.length, 'every hand ended for every player');
         }
     }
+});
+
+test('pass: the room waits for a Pass tap from apps that show the button, and passes for older apps', () => {
+    let tapped = 0, auto = 0;
+    for (let m = 0; m < 4; m++) {
+        const t = new Table();
+        const nu = [t.join('New0', { tapsPass: true }), t.join('Old1')];
+        const nu2 = [t.join('New2', { tapsPass: true }), t.join('Old3')];
+        const [n0, o1, n2, o3] = [nu[0], nu[1], nu2[0], nu2[1]];
+        t.send(n0, { type: 'start' });
+        t.playMatch();
+        for (const b of [n0, o1, n2, o3]) assert.deepEqual(b.errors, [], `${b.name} errors`);
+        // Every pass at a new app's seat was its own tap; an old app never needed to tap.
+        tapped += (n0.passesSent || 0) + (n2.passesSent || 0);
+        assert.equal((o1.passesSent || 0) + (o3.passesSent || 0), 0, 'the room passed for the older apps');
+        const log = t.engine.meta.log.filter(a => a.pass);
+        auto += log.filter(a => a.seat === o1.seat || a.seat === o3.seat).length;
+        assert.equal(log.filter(a => a.seat === n0.seat || a.seat === n2.seat).length, (n0.passesSent || 0) + (n2.passesSent || 0), 'new apps pass only by tapping');
+    }
+    assert.ok(tapped > 0 && auto > 0, `tapped ${tapped}, auto ${auto}`);
 });
 
 test('save/replay: reloading mid-match changes nothing', () => {

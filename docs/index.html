@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7 Fichas v1.28.1</title>
+    <title>7 Fichas v1.28.2</title>
     <meta name="theme-color" content="#00d4ff">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/styles.css?v=58">
+    <link rel="stylesheet" href="css/styles.css?v=59">
 </head>
 <body>
     <header class="app-header">
         <div class="brand">
-            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.28.1</span></h1>
+            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.28.2</span></h1>
             <p class="subtitle" data-i18n="app.subtitle">Partnership Dominoes vs. AI</p>
         </div>
         <p class="attribution"><span data-i18n="app.createdBy">Created by</span> <a href="https://looking4nature.com" target="_blank" rel="noopener">Mario Alonso</a></p>
@@ -330,7 +330,7 @@
                 <ul>
                     <li data-i18n="help.play.tile" data-i18n-html><strong>Play a tile</strong> - On your turn, the tiles you can play light up; tap one. If it fits only one end it plays right away; if it fits both, choose <em>Left</em> or <em>Right</em>.</li>
                     <li data-i18n="help.play.puntas" data-i18n-html><strong>The puntas</strong> - The two open ends of the chain, where the next tile has to match. They are shown under the table (<em>Open ends</em>).</li>
-                    <li data-i18n="help.play.pass" data-i18n-html><strong>Can't play?</strong> - If no tile fits, the <em>Pass</em> button turns on: tap it to pass. In a room with friends, the room passes for you.</li>
+                    <li data-i18n="help.play.pass" data-i18n-html><strong>Can't play?</strong> - If no tile fits, the <em>Pass</em> button turns on: tap it to pass. It works the same in a room with friends.</li>
                     <li data-i18n="help.play.whoPlayed" data-i18n-html><strong>Who played what</strong> - Tick <em>Show who played each tile</em> to tint each tile in the chain: white is you, blue your partner, red Opp 1 (right) and yellow Opp 2 (left). The <em>Game Log</em> lists every play and pass.</li>
                 </ul>
             </section>
@@ -398,7 +398,7 @@
                     <li data-i18n="help.multiplayer.create" data-i18n-html><strong>Create a room</strong> - Tap the two-people icon (👥) at the top, enter your name and tap <em>Create a room</em>. You get a 6-character room code and an invite link. The name is yours (what the others see); rooms don't have names.</li>
                     <li data-i18n="help.multiplayer.invite" data-i18n-html><strong>Invite</strong> - Send the link with <em>Copy invite link</em> (or <em>Share</em> on a phone). Your friends open it on their own phone or computer, enter their name once, and they're in. They can also tap 👥, type the code and tap <em>Join</em>.</li>
                     <li data-i18n="help.multiplayer.seats" data-i18n-html><strong>Seats</strong> - Your partner sits across from you. Anyone can tap <em>Sit here</em> to move to a free seat — to play as partners or as opponents. The host (who created the room) sets each empty seat to an AI level and taps <em>Start match</em>. Join before the match starts.</li>
-                    <li data-i18n="help.multiplayer.play" data-i18n-html><strong>Playing</strong> - You're always at the bottom, and only you see your tiles. When you can't play, the room passes for you. Genín coaches each player on their own: advice, the hand-end card and the debrief. (The Quiz Me predictions are single player only.)</li>
+                    <li data-i18n="help.multiplayer.play" data-i18n-html><strong>Playing</strong> - You're always at the bottom, and only you see your tiles. When you can't play, tap <em>Pass</em>. Genín coaches each player on their own: advice, the hand-end card and the debrief. (The Quiz Me predictions are single player only.)</li>
                     <li data-i18n="help.multiplayer.reconnect" data-i18n-html><strong>Lost connection</strong> - Open the invite link again to get your seat and your tiles back. If someone is away for more than 60 seconds, the host can tap <em>Give seat to AI</em>; the seat goes back to them when they return.</li>
                     <li data-i18n="help.multiplayer.extras" data-i18n-html><strong>Reactions, chat and timer</strong> - Tap 😀 to send a quick emoji or phrase, or type a message at the bottom of that menu (up to 100 characters) and tap <em>Send</em>. It pops up by your seat for everyone and goes in the <em>Game Log</em>. The <em>Room</em> window has the chat too, with the last 20 messages (still there after a reload), so you can talk while you wait to start. The host can set a turn timer (30 or 60 seconds) in the room: a countdown shows on the seat whose turn it is, and when it runs out the seat flashes as a reminder — nobody plays for you.</li>
                     <li data-i18n="help.multiplayer.rematch" data-i18n-html><strong>Rematch or leave</strong> - After the match, everyone taps <em>Rematch</em> (on the match-end card or in the debrief); the new match deals, same seats, once all have. The host can also <em>Start now</em> from the room. <em>Room</em> (top) lets you change seats first; <em>Leave room</em> takes you back to playing on your own.</li>
@@ -807,7 +807,7 @@
 
     <!-- Usage counter (see js/usage.js): a classic script, so it runs before main.js -->
     <script src="js/usage.js"></script>
-    <script type="module" src="js/main.js?v=61"></script>
+    <script type="module" src="js/main.js?v=62"></script>
     <script>
       if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
         // On the first visit after a release, the previous version's service worker may have

@@ -234,9 +234,13 @@ h1 .version {
     letter-spacing: 0.5px;
 }
 
+/* Whose turn: bold and underlined in the seat's own colour. (It used to turn
+   the name yellow, which read as Opp 2's colour; a person's long turn looked
+   like their name changing colour.) */
 .player-name.current-turn {
-    color: #ffd93d;
     font-weight: bold;
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
 }
 
 .thinking-indicator {

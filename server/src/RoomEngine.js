@@ -133,13 +133,14 @@ export class RoomEngine {
      * A socket says hello. Reconnects with a known token; otherwise joins as new.
      * @returns {{playerId: string, token: string}}
      */
-    connect({ name, token } = {}) {
+    connect({ name, token, tapsPass = false } = {}) {
         this.meta.lastActivity = this.now();
         let pid = token && Object.keys(this.meta.players).find(p => this.meta.players[p].token === token);
         if (pid) {
             const p = this.meta.players[pid];
             p.connected = true;
             p.disconnectedAt = null;
+            p.tapsPass = !!tapsPass;
             if (name) p.name = cleanName(name);
             // A seat handed to the AI while you were away comes back to you.
             const back = this.meta.seats.findIndex(s => s.replacedFrom === pid);
@@ -155,7 +156,7 @@ export class RoomEngine {
             }
         } else {
             pid = `p${this.meta.nextPlayerNum++}`;
-            this.meta.players[pid] = { token: this.newToken(), name: cleanName(name), seat: null, connected: true, disconnectedAt: null };
+            this.meta.players[pid] = { token: this.newToken(), name: cleanName(name), seat: null, connected: true, disconnectedAt: null, tapsPass: !!tapsPass };
             if (!this.meta.hostId) this.meta.hostId = pid;
             // In the lobby, sit new players in the first open seat (they can move).
             if (this.meta.phase === 'lobby') {
@@ -168,6 +169,7 @@ export class RoomEngine {
         this.out.push({ to: pid, msg: { type: 'welcome', playerId: pid, token: this.meta.players[pid].token, code: this.meta.code } });
         this._emitLobby();
         if (this.meta.phase !== 'lobby') this._pushSync([pid]);
+        if (this.meta.phase === 'playing') this._runAI(); // an older app at a forced pass
         if (this.meta.chat.length) this.out.push({ to: pid, msg: { type: 'chatLog', lines: this.meta.chat.slice() } });
         return { playerId: pid, token: this.meta.players[pid].token };
     }
@@ -498,26 +500,29 @@ export class RoomEngine {
         }
     }
 
-    /** Let AI seats move until it's a human's turn or the hand ends. */
+    /**
+     * Let AI seats move until it's a human's turn or the hand ends. A human with
+     * no legal move taps Pass themselves, as in single player. An app older than
+     * v1.28.2 has no Pass button in rooms (it doesn't say tapsPass in hello), so
+     * the room still passes for that player.
+     */
     _runAI() {
         for (let guard = 0; guard < 200 && this.meta.phase === 'playing'; guard++) {
             const s = this.game.getState();
             const seat = this.meta.seats[s.currentPlayer];
-            if (seat.kind !== 'ai') break;
-            const mv = this.ai.chooseMove(s, s.currentPlayer);
-            if (mv === null) this._apply({ h: this._h(), seat: s.currentPlayer, pass: true });
-            else this._apply({ h: this._h(), seat: s.currentPlayer, tile: mv.tile.toKey(), end: mv.end });
-        }
-        // A human with no legal move passes automatically, so nobody waits on a
-        // forced pass (single player asks you to tap Pass instead).
-        if (this.meta.phase === 'playing') {
-            const s = this.game.getState();
-            const seat = this.meta.seats[s.currentPlayer];
-            const moves = Rules.getValidMoves(s.hands[s.currentPlayer], s.chain, s.isFirstHand && s.chain.isEmpty());
-            if (seat.kind === 'human' && moves.length === 0) {
-                this._apply({ h: this._h(), seat: s.currentPlayer, pass: true });
-                return this._runAI();
+            if (seat.kind === 'ai') {
+                const mv = this.ai.chooseMove(s, s.currentPlayer);
+                if (mv === null) this._apply({ h: this._h(), seat: s.currentPlayer, pass: true });
+                else this._apply({ h: this._h(), seat: s.currentPlayer, tile: mv.tile.toKey(), end: mv.end });
+                continue;
             }
+            const p = seat.kind === 'human' ? this.meta.players[seat.playerId] : null;
+            const moves = Rules.getValidMoves(s.hands[s.currentPlayer], s.chain, s.isFirstHand && s.chain.isEmpty());
+            if (p && !p.tapsPass && moves.length === 0) {
+                this._apply({ h: this._h(), seat: s.currentPlayer, pass: true });
+                continue;
+            }
+            break;
         }
     }
 

@@ -58,7 +58,7 @@ export class GameRoom {
         try { msg = JSON.parse(raw); } catch { return; }
 
         if (msg.type === 'hello') {
-            const { playerId } = e.connect({ name: msg.name, token: msg.token });
+            const { playerId } = e.connect({ name: msg.name, token: msg.token, tapsPass: msg.tapsPass === true });
             // One live socket per player (a reload or second tab replaces the old one).
             for (const other of this.ctx.getWebSockets()) {
                 if (other !== ws && other.deserializeAttachment()?.playerId === playerId) other.close(4000, 'replaced');

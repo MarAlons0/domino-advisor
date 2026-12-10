@@ -3,6 +3,15 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.28.2] – 2026-12-10
+
+### Fixed
+- **Play with friends: you tap Pass yourself.** When no tile fits, the *Pass* button turns on and the room waits for you, as in single player, instead of passing for you. The help says so (English and Spanish).
+- **Play with friends: names keep their colour on their turn.** Whose turn it is used to turn the name yellow (close to Opp 2's colour), so a person's long turn looked like their name changing colour. Now the name stays in its seat colour, bold and underlined.
+
+### Under the hood
+- The app says `tapsPass: true` in its hello; the room (`RoomEngine._runAI`) waits for those players' Pass and still passes for an older app, which has no Pass button in rooms. `RemoteGame.mustPass` / `pass` are live (a pass in flight blocks a double tap). New room test mixes both kinds of app; the remote-game, Genín and e2e bots tap Pass.
+
 ## [1.28.1] – 2026-12-08
 
 ### Changed

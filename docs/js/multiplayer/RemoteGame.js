@@ -111,8 +111,8 @@ export class RemoteGame {
         return Rules.getValidMoves(s.hands[0], s.chain, s.isFirstHand && s.chain.isEmpty());
     }
 
-    /** The server passes for you automatically, so the Pass button never applies. */
-    mustPass() { return false; }
+    /** Your turn and no tile fits: the Pass button turns on (the room waits for it). */
+    mustPass() { return this.isHumanTurn() && this.getValidMoves().length === 0; }
 
     isHumanTurn() {
         return this.state.currentPlayer === 0 && this.state.gamePhase === 'playing'
@@ -132,7 +132,12 @@ export class RemoteGame {
         return true;
     }
 
-    pass() { this.send({ type: 'pass' }); return true; }
+    pass() {
+        if (!this.mustPass()) return false;
+        this.pending = true; // no double tap while the pass is in flight
+        this.send({ type: 'pass' });
+        return true;
+    }
 
     /** "Continue" after a hand: tell the room you're ready for the next one. */
     newHand() { this.send({ type: 'ready' }); }
@@ -291,6 +296,7 @@ export class RemoteGame {
         s.currentPlayer = local;
         s.recordPass();
         this.matchHistory.recordPlay({ player: local, tile: null, end: null, stateSnapshot: this._snapshot(), isHuman: local === 0 });
+        if (local === 0) this.pending = false;
         s.currentPlayer = (local + 1) % 4;
         if (!replay) {
             this.onPass?.({ player: local, consecutivePasses: s.consecutivePasses });

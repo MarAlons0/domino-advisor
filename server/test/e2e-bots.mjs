@@ -15,7 +15,7 @@ class NetBot {
     open() {
         return new Promise((resolve, reject) => {
             this.ws = new WebSocket(`${BASE.replace(/^http/, 'ws')}/rooms/${this.code}/ws`);
-            this.ws.onopen = () => { this.ws.send(JSON.stringify({ type: 'hello', name: this.name, token: this.token })); };
+            this.ws.onopen = () => { this.ws.send(JSON.stringify({ type: 'hello', tapsPass: true, name: this.name, token: this.token })); };
             this.ws.onmessage = (e) => { this.receive(JSON.parse(e.data)); if (this.pid) resolve(); };
             this.ws.onerror = (e) => reject(new Error(`${this.name} socket error`));
         });
@@ -42,7 +42,7 @@ class NetBot {
         const hand = new Hand(); for (const k of this.hand) hand.add(TILE.get(k));
         const chain = new Chain(); for (const p of this.plays) if (p.tile) chain.play(TILE.get(p.tile), p.end, p.seat);
         const moves = Rules.getValidMoves(hand, chain, this.firstHand && chain.isEmpty());
-        if (!moves.length) return false; // the server auto-passes
+        if (!moves.length) { this.turn = null; this.send({ type: 'pass' }); return true; }
         const m = moves[Math.floor(Math.random() * moves.length)];
         this.turn = null; // wait for the server's echo
         this.send({ type: 'play', tile: m.tile.toKey(), end: m.end });

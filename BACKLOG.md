@@ -1,12 +1,9 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-09 (Hybrid AI: human play data, step 1)_
+_Last updated: 2026-12-10 (v1.28.2: Play with friends fixes)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## 🔴 High
-
-- [ ] **Play With Friends: Partner Name Color Flickers** — In Play with friends, the human partner's name color switches between blue and yellow, while their tiles stay consistently blue. `[bug]` 🤖 2026-12-10
-- [ ] **Play With Friends: Pass Happens Automatically** — In Play with friends, a pass is made automatically instead of waiting for the human player to pass. `[bug]` 🤖 2026-12-10
 
 ## 🟡 Medium
 - [ ] **AI enhancements (0)** — validate any weight/strategy change with the A/B tournament harness. See [docs/DESIGN.md](docs/DESIGN.md). `[feature]`
@@ -46,6 +43,7 @@ _Last updated: 2026-12-09 (Hybrid AI: human play data, step 1)_
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Play with friends: tap Pass yourself; names keep their colour** — the room waits for your Pass tap (older apps still get passed for), and whose turn it is shows as bold + underline in the seat's colour instead of yellow — v1.28.2
 - [x] **Real table vs. the app** — `tools/table-vs-app.js` puts people's app games (Export my games files, kept privately outside the repo) next to the club's Domino Tracker games, with 95% intervals: points per hand, hands per game, leading-team edge, zapatos, margins, and each person's app vs. table results. First run (2026-12-09, 19 app matches): no difference shows yet (no release)
 - [x] **Export my games opens the share sheet on phones** — on a phone or tablet the file goes straight to Messages, Mail or WhatsApp instead of Downloads; computers still download it — v1.28.1
 - [x] **Re-run the max-cerrado harness numbers** — with the match-ending hands counted, the maxima moved: rigged cooperative 92 → 99, rigged random 85 → 98 (4–5 pips short of the exhaustive 103, not 11), natural 74 adversarial / 82 cooperative (was 78 / 75). [docs/MAX_CERRADO.md](docs/MAX_CERRADO.md) §7 and the white paper (text, tables, Figures 2–3) updated (no release)

@@ -7,7 +7,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Partnership Dominoes vs. AI',
-        'app.version': 'v1.28.1',
+        'app.version': 'v1.28.2',
         'app.createdBy': 'Created by',
         'app.usageNote': 'This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept.',
 
@@ -306,7 +306,7 @@ export const translations = {
         'help.play.title': 'Playing a Hand',
         'help.play.tile': '<strong>Play a tile</strong> - On your turn, the tiles you can play light up; tap one. If it fits only one end it plays right away; if it fits both, choose <em>Left</em> or <em>Right</em>.',
         'help.play.puntas': '<strong>The puntas</strong> - The two open ends of the chain, where the next tile has to match. They are shown under the table (<em>Open ends</em>).',
-        'help.play.pass': '<strong>Can\'t play?</strong> - If no tile fits, the <em>Pass</em> button turns on: tap it to pass. In a room with friends, the room passes for you.',
+        'help.play.pass': '<strong>Can\'t play?</strong> - If no tile fits, the <em>Pass</em> button turns on: tap it to pass. It works the same in a room with friends.',
         'help.play.whoPlayed': '<strong>Memory aids</strong> - The <em>Memory aids</em> switch under the table tints each tile in the chain by who played it (white is you, blue your partner, red Opp 1 on the right, yellow Opp 2 on the left) and keeps, by each seat, the numbers that player has passed on this hand, in red. Untick it to play from memory, as at a real table. Each device remembers it: it starts on for new players and off on a device that has already played. Either way, the <em>Game Log</em> lists every play and pass.',
         'help.scoring.domino': '<strong>Domino</strong> - When a player plays their last tile, their team scores all the pips left in the two opponents\' hands.',
         'help.scoring.cerrado': '<strong>Cerrado</strong> - When both puntas show the same number and every tile of that number has been played, nobody can play: the game is closed. Each team adds up the pips left in its two hands; the team with fewer scores the other team\'s pips. On a tie, the team that closed wins.',
@@ -353,7 +353,7 @@ export const translations = {
         'help.multiplayer.create': '<strong>Create a room</strong> - Tap the two-people icon (👥) at the top, enter your name and tap <em>Create a room</em>. You get a 6-character room code and an invite link. The name is yours (what the others see); rooms don\'t have names.',
         'help.multiplayer.invite': '<strong>Invite</strong> - Send the link with <em>Copy invite link</em> (or <em>Share</em> on a phone). Your friends open it on their own phone or computer, enter their name once, and they\'re in. They can also tap 👥, type the code and tap <em>Join</em>.',
         'help.multiplayer.seats': '<strong>Seats</strong> - Your partner sits across from you. Anyone can tap <em>Sit here</em> to move to a free seat — to play as partners or as opponents. The host (who created the room) sets each empty seat to an AI level and taps <em>Start match</em>. Join before the match starts.',
-        'help.multiplayer.play': '<strong>Playing</strong> - You\'re always at the bottom, and only you see your tiles. When you can\'t play, the room passes for you. Genín coaches each player on their own: advice, the hand-end card and the debrief. (The Quiz Me predictions are single player only.)',
+        'help.multiplayer.play': '<strong>Playing</strong> - You\'re always at the bottom, and only you see your tiles. When you can\'t play, tap <em>Pass</em>. Genín coaches each player on their own: advice, the hand-end card and the debrief. (The Quiz Me predictions are single player only.)',
         'help.multiplayer.reconnect': '<strong>Lost connection</strong> - Open the invite link again to get your seat and your tiles back. If someone is away for more than 60 seconds, the host can tap <em>Give seat to AI</em>; the seat goes back to them when they return.',
         'help.multiplayer.extras': '<strong>Reactions, chat and timer</strong> - Tap 😀 to send a quick emoji or phrase, or type a message at the bottom of that menu (up to 100 characters) and tap <em>Send</em>. It pops up by your seat for everyone and goes in the <em>Game Log</em>. The <em>Room</em> window has the chat too, with the last 20 messages (still there after a reload), so you can talk while you wait to start. The host can set a turn timer (30 or 60 seconds) in the room: a countdown shows on the seat whose turn it is, and when it runs out the seat flashes as a reminder — nobody plays for you.',
         'help.multiplayer.rematch': '<strong>Rematch or leave</strong> - After the match, everyone taps <em>Rematch</em> (on the match-end card or in the debrief); the new match deals, same seats, once all have. The host can also <em>Start now</em> from the room. <em>Room</em> (top) lets you change seats first; <em>Leave room</em> takes you back to playing on your own.',
@@ -840,7 +840,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Dominó de Parejas vs. AI',
-        'app.version': 'v1.28.1',
+        'app.version': 'v1.28.2',
         'app.createdBy': 'Creado por',
         'app.usageNote': 'Esta página cuenta las visitas con un identificador aleatorio guardado en tu navegador, sin cookies y sin guardar direcciones IP.',
 
@@ -1138,7 +1138,7 @@ export const translations = {
         'help.play.title': 'Jugando una mano',
         'help.play.tile': '<strong>Jugar una ficha</strong> - En tu turno se iluminan las fichas que puedes jugar; toca una. Si solo casa en una punta se juega enseguida; si casa en las dos, elige <em>Izquierda</em> o <em>Derecha</em>.',
         'help.play.puntas': '<strong>Las puntas</strong> - Los dos extremos abiertos de la cadena, donde tiene que casar la próxima ficha. Se ven debajo de la mesa (<em>Puntas abiertas</em>).',
-        'help.play.pass': '<strong>¿No llevas?</strong> - Si ninguna ficha casa, se activa el botón <em>Paso</em>: tócalo para pasar. En una sala con amigos, la sala pasa por ti.',
+        'help.play.pass': '<strong>¿No llevas?</strong> - Si ninguna ficha casa, se activa el botón <em>Paso</em>: tócalo para pasar. En una sala con amigos funciona igual.',
         'help.play.whoPlayed': '<strong>Ayudas de memoria</strong> - La casilla <em>Ayudas de memoria</em> debajo de la mesa colorea cada ficha de la cadena según quién la jugó (blanco eres tú, azul tu pareja, rojo Opo 1 a la derecha, amarillo Opo 2 a la izquierda) y guarda, junto a cada jugador, en rojo, los números a los que se ha pasado en esta mano. Desmárcala para jugar de memoria, como en una mesa de verdad. Cada dispositivo la recuerda: empieza marcada para jugadores nuevos y desmarcada en un dispositivo que ya ha jugado. De todos modos, el <em>Registro</em> muestra cada jugada y cada paso.',
         'help.scoring.domino': '<strong>Dominó</strong> - Cuando un jugador juega su última ficha, su pareja se anota todos los puntos que quedan en las manos de los dos rivales.',
         'help.scoring.cerrado': '<strong>Cerrado</strong> - Cuando las dos puntas muestran el mismo número y ya se jugaron todas las fichas de ese número, nadie puede jugar: el juego se cierra. Cada pareja suma los puntos que le quedan en sus dos manos; la que tenga menos se anota los puntos de la otra. Si empatan, gana la pareja que cerró.',
@@ -1185,7 +1185,7 @@ export const translations = {
         'help.multiplayer.create': '<strong>Crear una sala</strong> - Toca el ícono de dos personas (👥) arriba, escribe tu nombre y toca <em>Crear una sala</em>. Recibes un código de sala de 6 caracteres y un enlace de invitación. El nombre es el tuyo (el que ven los demás); las salas no llevan nombre.',
         'help.multiplayer.invite': '<strong>Invitar</strong> - Envía el enlace con <em>Copiar enlace de invitación</em> (o <em>Compartir</em> en el teléfono). Tus amigos lo abren en su propio teléfono o computadora, escriben su nombre una vez y ya están dentro. También pueden tocar 👥, escribir el código y tocar <em>Unirse</em>.',
         'help.multiplayer.seats': '<strong>Asientos</strong> - Tu pareja se sienta frente a ti. Cualquiera puede tocar <em>Sentarme aquí</em> para cambiarse a un asiento libre — para jugar como pareja o como rivales. El anfitrión (quien creó la sala) pone la IA en los asientos vacíos, con su nivel, y toca <em>Empezar la partida</em>. Entra antes de que empiece la partida.',
-        'help.multiplayer.play': '<strong>Jugando</strong> - Siempre estás abajo, y solo tú ves tus fichas. Cuando no llevas, la sala pasa por ti. Genín aconseja a cada jugador por separado: consejos, la tarjeta de fin de mano y el resumen. (Las predicciones de Probar son solo para un jugador.)',
+        'help.multiplayer.play': '<strong>Jugando</strong> - Siempre estás abajo, y solo tú ves tus fichas. Cuando no llevas, toca <em>Paso</em>. Genín aconseja a cada jugador por separado: consejos, la tarjeta de fin de mano y el resumen. (Las predicciones de Probar son solo para un jugador.)',
         'help.multiplayer.reconnect': '<strong>Conexión perdida</strong> - Abre el enlace de invitación otra vez para recuperar tu asiento y tus fichas. Si alguien está ausente más de 60 segundos, el anfitrión puede tocar <em>Pasar el asiento a la IA</em>; el asiento vuelve a esa persona cuando regresa.',
         'help.multiplayer.extras': '<strong>Reacciones, chat y tiempo</strong> - Toca 😀 para mandar un emoji o una frase rápida, o escribe un mensaje abajo en ese menú (hasta 100 caracteres) y toca <em>Enviar</em>. Aparece junto a tu asiento para todos y queda en el <em>Registro</em>. La ventana <em>Sala</em> también tiene el chat, con los últimos 20 mensajes (siguen ahí si recargas), para hablar mientras esperan para empezar. El anfitrión puede poner tiempo por turno (30 o 60 segundos) en la sala: se ve la cuenta regresiva en el asiento al que le toca, y cuando se acaba el asiento parpadea como recordatorio — nadie juega por ti.',
         'help.multiplayer.rematch': '<strong>Revancha o salir</strong> - Al terminar la partida, todos tocan <em>Revancha</em> (en la tarjeta del final o en el resumen); la nueva partida se reparte, con los mismos asientos, cuando todos lo han hecho. El anfitrión también puede <em>Empezar ya</em> desde la sala. <em>Sala</em> (arriba) te deja cambiar de asiento antes; <em>Salir de la sala</em> te devuelve a jugar solo.',

@@ -74,7 +74,8 @@ export class MultiplayerSession {
         this.ws = ws;
         ws.onopen = () => {
             this.attempt = 0;
-            ws.send(JSON.stringify({ type: 'hello', name: MultiplayerSession.savedName, token: StorageService.get(this.tokenKey) }));
+            // tapsPass: this app shows the Pass button in rooms (v1.28.2+), so the room waits for it.
+            ws.send(JSON.stringify({ type: 'hello', name: MultiplayerSession.savedName, token: StorageService.get(this.tokenKey), tapsPass: true }));
             this._setStatus('open');
         };
         ws.onmessage = (e) => {
