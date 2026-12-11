@@ -3,6 +3,19 @@
 All notable changes to 7 Fichas are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [SemVer](https://semver.org/) — see [VERSIONING.md](VERSIONING.md).
 
+## [1.29.0] – 2026-12-11
+
+### Added
+- **Named AI players.** The computer players have names that work as a memory aid:
+  - **The letter follows the order of play:** *A*bel plays right after you (Opp 1), *B*eto is your partner, *C*arla plays right before you (Opp 2).
+  - **The form gives the level:** a kid's name for Beginner (Abelito, Betito, Carlita), the plain name for Experienced, Don/Doña for Master (Don Abel, Don Beto, Doña Carla).
+  - The names show on the table, in the log, the hand-end cards, the Debrief, the analyzer, Genín's notes and the Quiz buttons. Settings shows who sits at each seat under each level; the colour legend still says Opp 1 / Partner / Opp 2.
+  - In Play with friends, an AI seat's name goes by the room's seat, so everyone sees the same name (the fourth seat is Dalia, and the letters still run in the order of play around the table).
+  - Help explains it (English and Spanish).
+
+### Under the hood
+- New `docs/js/models/aiNames.js` (`AI_NAMES`, `aiName(level, seat)`); single player sets `GameState.nameOverrides` from the saved levels, rooms add AI seats to the overrides in `_applyTableLabels`. `HandTracker` and `DebriefUI` now take names from `GameState.getPlayerName`. Tests in `server/test/ai-names.test.mjs`.
+
 ## [1.28.2] – 2026-12-10
 
 ### Fixed

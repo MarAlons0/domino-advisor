@@ -1,5 +1,6 @@
 import { Game } from './engine/Game.js';
 import { GameState } from './models/GameState.js';
+import { aiName } from './models/aiNames.js';
 import { SmartAI } from './ai/SmartAI.js';
 import { HandTracker } from './ai/HandTracker.js';
 import { PlayerView, WITHHELD_DOUBLE } from './ai/PlayerView.js';
@@ -189,6 +190,39 @@ class DominoApp {
         if (MultiplayerSession.savedName) s.connect();
     }
 
+    /**
+     * Show a seat's name on the table and on the Quiz target buttons; null puts
+     * back the role label ("Opp 1"), which then follows the language. @private
+     */
+    _setSeatName(local, name) {
+        const els = [this.playerNames[local], document.querySelector(`.target-btn[data-player="${local}"]`)];
+        for (const el of els) {
+            if (!el) continue;
+            if (el.dataset.i18nOrig === undefined) el.dataset.i18nOrig = el.getAttribute('data-i18n') || '';
+            if (name) {
+                el.removeAttribute('data-i18n');
+                el.textContent = name;
+            } else if (el.dataset.i18nOrig) {
+                el.setAttribute('data-i18n', el.dataset.i18nOrig);
+                el.textContent = t(el.dataset.i18nOrig);
+            }
+        }
+    }
+
+    /** Single player: each AI seat goes by its level's name (models/aiNames.js). @private */
+    _applySoloNames() {
+        if (this.multiplayer || this.roomCode) return;
+        const saved = StorageService.get('7fichas_difficulty') || {};
+        const levels = [null, saved.opp1 || 'master', saved.partner || 'master', saved.opp2 || 'master'];
+        const names = levels.map((level, seat) => (seat === 0 ? null : aiName(level, seat)));
+        for (let seat = 1; seat < 4; seat++) {
+            this._setSeatName(seat, names[seat]);
+            const inSettings = document.getElementById(`diff-name-${seat}`);
+            if (inSettings) inSettings.textContent = names[seat];
+        }
+        GameState.nameOverrides = names;
+    }
+
     /** Names and AI-level badges at each seat, from your point of view. @private */
     _applyTableLabels() {
         const lobby = this.multiplayer?.lobby;
@@ -198,17 +232,9 @@ class DominoApp {
         for (let local = 0; local < 4; local++) {
             const seat = lobby.seats[(local + me) % 4];
             if (local !== 0 && seat.kind === 'human') names[local] = seat.name;
-            const el = this.playerNames[local];
-            if (el && local !== 0) {
-                if (el.dataset.i18nOrig === undefined) el.dataset.i18nOrig = el.getAttribute('data-i18n') || '';
-                if (names[local]) {
-                    el.removeAttribute('data-i18n');
-                    el.textContent = names[local];
-                } else if (el.dataset.i18nOrig) {
-                    el.setAttribute('data-i18n', el.dataset.i18nOrig);
-                    el.textContent = t(el.dataset.i18nOrig);
-                }
-            }
+            // An AI seat is named by its level and the room's seat, the same for everyone.
+            if (local !== 0 && seat.kind === 'ai') names[local] = aiName(seat.level, (local + me) % 4);
+            if (local !== 0) this._setSeatName(local, names[local]);
             const badge = document.getElementById(`diff-badge-${local}`);
             if (badge) {
                 if (seat.kind === 'ai') {
@@ -500,7 +526,9 @@ class DominoApp {
         applyDifficulty(3, savedDiff.opp2);
         this.settingsUI.onDifficultyChange = (playerIndex, level) => {
             applyDifficulty(playerIndex, level);
+            this._applySoloNames(); // a new level is a different player
         };
+        this._applySoloNames();
 
         // Initialize stats UI
         this.statsUI.init();

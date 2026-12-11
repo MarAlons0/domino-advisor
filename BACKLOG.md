@@ -1,5 +1,5 @@
 # Domino Coach — Backlog
-_Last updated: 2026-12-10 (v1.28.2: Play with friends fixes)_
+_Last updated: 2026-12-11 (v1.29.0: Named AI players)_
 
 > Deep specs (stats schemas, AI/ML experiments, UX details) live in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -17,8 +17,8 @@ _Last updated: 2026-12-10 (v1.28.2: Play with friends fixes)_
   - Design in [docs/POSITION_ANALYZER.md](docs/POSITION_ANALYZER.md): positions are entered as the hand's move list (passes and signals drive the hand-reading), analyzed with the Master grading search; Debrief "Analyze" buttons first (an AI seat's move from that seat, with its real hand), then setup by hand, then imports. Three open questions in §10.
 - [ ] 🚧 **Hybrid AI: learn from human play** — keep Master's search and heuristics and feed them how real people play: fit the test harness's personas to real players, then a small human-move model the search uses for people's seats (Master plans against how people play; Genín accounts for a human partner). Data: friends' Export my games files, kept privately outside the repo. See [docs/HUMAN_DATA.md](docs/HUMAN_DATA.md). `[feature]`
   - Step 1 done (2026-12-09): `tools/human-data/build.js` replays every file into one row per decision (768 so far, 504 with a choice) and reports habit rates against Genín. Next: more players' files; then replace the persona placeholders, then the human-move model (needs a few thousand decisions).
-- [ ] **Named AI players (UX-B)** — give the AI opponents names. `[feature]`
 - [ ] **Commercial version of 7 Fichas** — I want to assess whether it would be a good idea to launch a version of 7 Fichas in the App Store.  How can we assess the potential and what needs to be true. How does it compare to existing apps `[idea]`
+  - First assessment done (2026-12-10), kept privately outside the repo. Next: measure interest on the web, then test willingness to pay, then a TestFlight beta.
 
 ## 🟢 Low / Nice to have
 - [ ] **Cross-device record extras (P3)** — a QR code for the sync link, a "new code" option, deleting records nobody has synced for 2 years, and keeping several open tabs in step (`storage` event). See [docs/CROSS_DEVICE_STATS.md](docs/CROSS_DEVICE_STATS.md). `[feature]`
@@ -43,6 +43,7 @@ _Last updated: 2026-12-10 (v1.28.2: Play with friends fixes)_
 
 ## ✅ Shipped
 _Full history in [CHANGELOG.md](CHANGELOG.md). Notable:_
+- [x] **Named AI players (UX-B)** — names as a memory aid: the letter follows the order of play (Abel after you, Beto your partner, Carla before you) and the form gives the level (Abelito / Abel / Don Abel); same names for everyone in a room — v1.29.0
 - [x] **Play with friends: tap Pass yourself; names keep their colour** — the room waits for your Pass tap (older apps still get passed for), and whose turn it is shows as bold + underline in the seat's colour instead of yellow — v1.28.2
 - [x] **Real table vs. the app** — `tools/table-vs-app.js` puts people's app games (Export my games files, kept privately outside the repo) next to the club's Domino Tracker games, with 95% intervals: points per hand, hands per game, leading-team edge, zapatos, margins, and each person's app vs. table results. First run (2026-12-09, 19 app matches): no difference shows yet (no release)
 - [x] **Export my games opens the share sheet on phones** — on a phone or tablet the file goes straight to Messages, Mail or WhatsApp instead of Downloads; computers still download it — v1.28.1

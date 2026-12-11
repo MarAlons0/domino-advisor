@@ -7,7 +7,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Partnership Dominoes vs. AI',
-        'app.version': 'v1.28.2',
+        'app.version': 'v1.29.0',
         'app.createdBy': 'Created by',
         'app.usageNote': 'This page counts visits with a random ID kept in your browser, no cookies and no IP addresses kept.',
 
@@ -335,7 +335,7 @@ export const translations = {
         'help.debrief.predictions': '<strong>Predictions</strong> - Your <a href="#help-quiz">Quiz Me</a> results.',
         'help.debrief.analysis': '<strong>Play Style Analysis</strong> - At the bottom of the Overview, <em>Analyze My Play Style</em> asks Claude for a personal analysis of how you play. Nothing to set up.',
         'help.settings.title': 'Settings, Language & Stats',
-        'help.settings.difficulty': '<strong>AI strength</strong> - In Settings (⚙), set each AI player — your partner and both opponents — to Beginner, Experienced or Master. With friends, the host sets the AI seats in the room.',
+        'help.settings.difficulty': '<strong>AI strength</strong> - In Settings (⚙), set each AI player — your partner and both opponents — to Beginner, Experienced or Master. Each AI player has a name that tells you who they are: the letter follows the order of play (<em>A</em>bel plays right after you, <em>B</em>eto is your partner, <em>C</em>arla plays right before you), and the form tells the level (Abelito is a Beginner, Abel Experienced, Don Abel a Master). With friends, the host sets the AI seats in the room.',
         'help.settings.language': '<strong>Language</strong> - Tap <em>EN / ES</em> at the top to switch between English and Spanish.',
         'help.settings.stats': '<strong>Stats &amp; badges</strong> - Tap the trophy for your lifetime results — matches, hands, cerrados, your agreement with Genín — and the badges you\'ve earned. Matches with friends count too. <em>Your signals</em> shows how much your leads, new numbers and cuadrars tell the table about your hand, compared with Master. <em>Reset stats</em> at the bottom starts the count over; badges stay. <em>Your devices</em> keeps one record across your phone, tablet and computer — see <a href="#help-devices">Play on more than one device</a>.',
         'help.settings.visits': '<strong>Visit counter</strong> - The page counts visits for the organizers, with a random ID kept in your browser. No cookies, and no IP addresses are kept. To leave this device out, tick <em>Don\'t count my visits on this device</em> at the bottom of Settings. On iPhone and iPad, an app on the Home Screen counts apart from Safari, so tick it there too.',
@@ -436,7 +436,7 @@ export const translations = {
         // Settings modal
         'settings.title': 'Settings',
         'settings.difficulty.title': 'Player Difficulty',
-        'settings.difficulty.description': 'Set the skill level for each AI player.',
+        'settings.difficulty.description': 'Set the skill level for each AI player. Each level is a different player, with their own name.',
         'settings.usageOptOut': 'Don\'t count my visits on this device',
         'settings.difficulty.beginner': 'Beginner',
         'settings.difficulty.experienced': 'Experienced',
@@ -840,7 +840,7 @@ export const translations = {
         // App branding
         'app.title': '7 Fichas',
         'app.subtitle': 'Dominó de Parejas vs. AI',
-        'app.version': 'v1.28.2',
+        'app.version': 'v1.29.0',
         'app.createdBy': 'Creado por',
         'app.usageNote': 'Esta página cuenta las visitas con un identificador aleatorio guardado en tu navegador, sin cookies y sin guardar direcciones IP.',
 
@@ -1167,7 +1167,7 @@ export const translations = {
         'help.debrief.predictions': '<strong>Predicciones</strong> - Tus resultados de <a href="#help-quiz">Pruébame</a>.',
         'help.debrief.analysis': '<strong>Análisis de estilo de juego</strong> - Al final del Resumen, <em>Analizar Mi Estilo de Juego</em> le pide a Claude un análisis personal de cómo juegas. No hay que configurar nada.',
         'help.settings.title': 'Configuración, idioma y estadísticas',
-        'help.settings.difficulty': '<strong>Fuerza de la IA</strong> - En Configuración (⚙), pon a cada jugador de la IA — tu pareja y los dos rivales — en Principiante, Experimentado o Maestro. Con amigos, el anfitrión elige los asientos de la IA en la sala.',
+        'help.settings.difficulty': '<strong>Fuerza de la IA</strong> - En Configuración (⚙), pon a cada jugador de la IA — tu pareja y los dos rivales — en Principiante, Experimentado o Maestro. Cada jugador de la IA tiene un nombre que dice quién es: la letra sigue el orden del juego (<em>A</em>bel juega justo después de ti, <em>B</em>eto es tu pareja, <em>C</em>arla juega justo antes de ti), y la forma dice el nivel (Abelito es Principiante, Abel Experimentado, Don Abel Maestro). Con amigos, el anfitrión elige los asientos de la IA en la sala.',
         'help.settings.language': '<strong>Idioma</strong> - Toca <em>EN / ES</em> arriba para cambiar entre inglés y español.',
         'help.settings.stats': '<strong>Estadísticas e insignias</strong> - Toca el trofeo para ver tus resultados de siempre — partidas, manos, cerrados, tu coincidencia con Genín — y las insignias que has ganado. Las partidas con amigos también cuentan. <em>Tus señales</em> muestra cuánto dicen tus salidas, los números nuevos que sacas y tus cuadres sobre tu mano, comparado con Maestro. <em>Reiniciar estadísticas</em>, al final, empieza la cuenta de nuevo; las insignias se quedan. <em>Tus dispositivos</em> lleva un solo historial en tu teléfono, tableta y computadora — mira <a href="#help-devices">Jugar en más de un dispositivo</a>.',
         'help.settings.visits': '<strong>Contador de visitas</strong> - La página cuenta las visitas para los organizadores, con un identificador aleatorio guardado en tu navegador. Sin cookies y sin guardar direcciones IP. Para dejar fuera este dispositivo, marca <em>No contar mis visitas en este dispositivo</em> al final de Configuración. En iPhone y iPad, la app de la pantalla de inicio cuenta aparte de Safari, así que márcalo también allí.',
@@ -1268,7 +1268,7 @@ export const translations = {
         // Settings modal
         'settings.title': 'Configuración',
         'settings.difficulty.title': 'Dificultad de Jugadores',
-        'settings.difficulty.description': 'Elige el nivel de cada jugador de IA.',
+        'settings.difficulty.description': 'Elige el nivel de cada jugador de IA. Cada nivel es un jugador distinto, con su propio nombre.',
         'settings.usageOptOut': 'No contar mis visitas en este dispositivo',
         'settings.difficulty.beginner': 'Principiante',
         'settings.difficulty.experienced': 'Experimentado',

@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7 Fichas v1.28.2</title>
+    <title>7 Fichas v1.29.0</title>
     <meta name="theme-color" content="#00d4ff">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/styles.css?v=59">
+    <link rel="stylesheet" href="css/styles.css?v=60">
 </head>
 <body>
     <header class="app-header">
         <div class="brand">
-            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.28.2</span></h1>
+            <h1><span data-i18n="app.title">7 Fichas</span> <span class="version" data-i18n="app.version">v1.29.0</span></h1>
             <p class="subtitle" data-i18n="app.subtitle">Partnership Dominoes vs. AI</p>
         </div>
         <p class="attribution"><span data-i18n="app.createdBy">Created by</span> <a href="https://looking4nature.com" target="_blank" rel="noopener">Mario Alonso</a></p>
@@ -408,7 +408,7 @@
             <section class="help-section" id="help-settings">
                 <h3><span data-i18n="help.settings.title">Settings, Language &amp; Stats</span><a href="#help-index" class="help-top" data-i18n="help.toIndex">↑ Index</a></h3>
                 <ul>
-                    <li data-i18n="help.settings.difficulty" data-i18n-html><strong>AI strength</strong> - In Settings (⚙), set each AI player — your partner and both opponents — to Beginner, Experienced or Master. With friends, the host sets the AI seats in the room.</li>
+                    <li data-i18n="help.settings.difficulty" data-i18n-html><strong>AI strength</strong> - In Settings (⚙), set each AI player — your partner and both opponents — to Beginner, Experienced or Master. Each AI player has a name that tells you who they are: the letter follows the order of play (<em>A</em>bel plays right after you, <em>B</em>eto is your partner, <em>C</em>arla plays right before you), and the form tells the level (Abelito is a Beginner, Abel Experienced, Don Abel a Master). With friends, the host sets the AI seats in the room.</li>
                     <li data-i18n="help.settings.language" data-i18n-html><strong>Language</strong> - Tap <em>EN / ES</em> at the top to switch between English and Spanish.</li>
                     <li data-i18n="help.settings.stats" data-i18n-html><strong>Stats &amp; badges</strong> - Tap the trophy for your lifetime results — matches, hands, cerrados, your agreement with Genín — and the badges you've earned. Matches with friends count too.</li>
                     <li data-i18n="help.settings.visits" data-i18n-html><strong>Visit counter</strong> - The page counts visits for the organizers, with a random ID kept in your browser. No cookies, and no IP addresses are kept. To leave this device out, tick <em>Don't count my visits on this device</em> at the bottom of Settings. On iPhone and iPad, an app on the Home Screen counts apart from Safari, so tick it there too.</li>
@@ -467,10 +467,10 @@
             <div class="settings-section">
                 <h3 data-i18n="settings.difficulty.title">Player Difficulty</h3>
                 <p class="settings-description" data-i18n="settings.difficulty.description">
-                    Set the skill level for each AI player.
+                    Set the skill level for each AI player. Each level is a different player, with their own name.
                 </p>
                 <div class="difficulty-row">
-                    <span class="difficulty-label" data-i18n="settings.difficulty.opp1">Opp 1</span>
+                    <span class="difficulty-who"><span class="difficulty-label" data-i18n="settings.difficulty.opp1">Opp 1</span><span class="difficulty-name player-color-1" id="diff-name-1"></span></span>
                     <div class="difficulty-buttons">
                         <button class="diff-btn" data-player="1" data-level="beginner" data-i18n="settings.difficulty.beginner">Beginner</button>
                         <button class="diff-btn" data-player="1" data-level="experienced" data-i18n="settings.difficulty.experienced">Experienced</button>
@@ -478,7 +478,7 @@
                     </div>
                 </div>
                 <div class="difficulty-row">
-                    <span class="difficulty-label" data-i18n="settings.difficulty.partner">Partner</span>
+                    <span class="difficulty-who"><span class="difficulty-label" data-i18n="settings.difficulty.partner">Partner</span><span class="difficulty-name player-color-2" id="diff-name-2"></span></span>
                     <div class="difficulty-buttons">
                         <button class="diff-btn" data-player="2" data-level="beginner" data-i18n="settings.difficulty.beginner">Beginner</button>
                         <button class="diff-btn" data-player="2" data-level="experienced" data-i18n="settings.difficulty.experienced">Experienced</button>
@@ -486,7 +486,7 @@
                     </div>
                 </div>
                 <div class="difficulty-row">
-                    <span class="difficulty-label" data-i18n="settings.difficulty.opp2">Opp 2</span>
+                    <span class="difficulty-who"><span class="difficulty-label" data-i18n="settings.difficulty.opp2">Opp 2</span><span class="difficulty-name player-color-3" id="diff-name-3"></span></span>
                     <div class="difficulty-buttons">
                         <button class="diff-btn" data-player="3" data-level="beginner" data-i18n="settings.difficulty.beginner">Beginner</button>
                         <button class="diff-btn" data-player="3" data-level="experienced" data-i18n="settings.difficulty.experienced">Experienced</button>
@@ -807,7 +807,7 @@
 
     <!-- Usage counter (see js/usage.js): a classic script, so it runs before main.js -->
     <script src="js/usage.js"></script>
-    <script type="module" src="js/main.js?v=62"></script>
+    <script type="module" src="js/main.js?v=63"></script>
     <script>
       if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
         // On the first visit after a release, the previous version's service worker may have

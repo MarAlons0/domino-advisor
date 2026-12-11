@@ -104,7 +104,8 @@ export class GameState {
      * @returns {string}
      */
     static getPlayerName(player) {
-        // Multiplayer: other humans show by their chosen names (null → role label).
+        // Other people (in a room) by their chosen names, AI seats by their level's
+        // name (models/aiNames.js); null → role label.
         const override = GameState.nameOverrides?.[player];
         if (override) return override;
         const keys = ['player.you', 'player.opponent1', 'player.partner', 'player.opponent2'];

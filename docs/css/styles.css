@@ -1471,6 +1471,19 @@ button:disabled {
     flex-shrink: 0;
 }
 
+/* The role, and under it the AI player who sits there at that level. */
+.difficulty-who {
+    display: flex;
+    flex-direction: column;
+    min-width: 78px;
+    flex-shrink: 0;
+}
+.difficulty-name {
+    font-size: 11px;
+    font-weight: 600;
+}
+.difficulty-name:empty { display: none; }
+
 .difficulty-buttons {
     display: flex;
     gap: 4px;

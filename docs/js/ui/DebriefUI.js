@@ -829,8 +829,7 @@ export class DebriefUI {
      * @private
      */
     _getPlayerName(playerIndex) {
-        const names = [t('player.you'), t('player.opp1'), t('player.partner'), t('player.opp2')];
-        return names[playerIndex] || `Player ${playerIndex}`;
+        return playerIndex >= 0 && playerIndex < 4 ? GameState.getPlayerName(playerIndex) : `Player ${playerIndex}`;
     }
 
     /**

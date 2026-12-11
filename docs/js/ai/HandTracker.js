@@ -1,5 +1,6 @@
 import { Tile } from '../models/Tile.js';
 import { t } from '../i18n/i18n.js';
+import { GameState } from '../models/GameState.js';
 
 /**
  * HandTracker - Maintains tile probability distributions for each player.
@@ -558,8 +559,7 @@ export class HandTracker {
      * @returns {string}
      */
     getPlayerName(player) {
-        const keys = ['player.you', 'player.opponent1', 'player.partner', 'player.opponent2'];
-        return keys[player] ? t(keys[player]) : `Player ${player}`;
+        return player >= 0 && player < 4 ? GameState.getPlayerName(player) : `Player ${player}`;
     }
 
     /**
